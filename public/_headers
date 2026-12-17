@@ -1,0 +1,20 @@
+# Security headers for static asset responses.
+#
+# The worker sets the same headers in src/server.ts for everything it answers
+# itself, but Cloudflare serves prerendered pages and assets straight from the
+# asset binding without passing them through the worker, so those responses
+# need the headers here or the pages go out bare. Keep the two lists identical:
+# the CSP is the one in src/server.ts, built from the origins the site loads.
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.githubusercontent.com https://*.googleusercontent.com https://i.ytimg.com https://avatars.githubusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com https://accounts.google.com; frame-src https://challenges.cloudflare.com https://accounts.google.com; worker-src 'self' blob:; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# The font files carry a version in the name (cairo-arabic-v1.woff2), so one URL can
+# never mean two different files. They are served straight from the asset binding,
+# before the worker runs, so the header has to be here as well as in server.ts.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>لوحة تحكم Vektario | Vektario Admin</title>
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>@font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/cairo-arabic-v1.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/cairo-latin-v1.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+20AC,U+2190,U+2192}</style>
+<style>
+:root{color-scheme:dark;--bg:#050d16;--bg2:#0a1826;--card:#0d1f31;--card2:#12293f;--line:#1b3a57;--tx:#e8f2fb;--mu:#8ba5bd;--pr:#1ab3f0;--pr2:#0b7fb0;--ok:#2ecc8f;--wa:#f5b942;--er:#ef5b6b;--vi:#8b7cf6}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,system-ui,sans-serif}
+body{min-height:100vh}a{color:var(--pr);text-decoration:none}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,#071524,#050d16);border-inline-end:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:block;font-weight:800;font-size:19px;padding:6px 10px 16px;color:inherit;text-decoration:none}a.brand:hover .lg{opacity:.85}
+.brand img.lg{height:24px;width:auto;display:block;margin-bottom:6px}
+.brand small{display:block;font-weight:600;font-size:11px;color:var(--mu)}
+nav button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--mu);font:600 14px Cairo;padding:11px 12px;border-radius:10px;cursor:pointer;text-align:start;margin-bottom:3px}
+nav button:hover{background:var(--card)}nav button.on{background:rgba(26,179,240,.14);color:var(--pr)}
+nav svg{width:18px;height:18px;flex:none}
+main{padding:22px 26px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:24px}.top p{margin:2px 0 0;color:var(--mu);font-size:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--tx);font:600 13px Cairo;padding:8px 14px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:var(--pr)}.btn.pr{background:var(--pr2);border-color:var(--pr)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.dg{border-color:#7a2a36;color:#ffb3bc}
+select,input[type=text],input[type=search]{background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:8px 12px;font:600 13px Cairo}
+input[type=date]{background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:7px 10px;font:600 12.5px Cairo}
+.rngbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.rngbar .btn{padding:6px 12px}
+.banner{background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.4);color:#ffd991;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:16px;line-height:1.7}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g21{grid-template-columns:2fr 1fr}
+.card{background:linear-gradient(180deg,var(--card),#0a1a2a);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.card h3{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.b-real{background:rgba(46,204,143,.15);color:var(--ok);border:1px solid rgba(46,204,143,.4)}
+.b-sample{background:rgba(245,185,66,.13);color:var(--wa);border:1px solid rgba(245,185,66,.45)}
+.kpi .lb{color:var(--mu);font-size:12.5px;display:flex;justify-content:space-between;align-items:center}
+.kpi .v{font-size:30px;font-weight:800;margin:6px 0 2px;direction:ltr;text-align:start}
+.kpi .d{font-size:12px;color:var(--ok)}.kpi .d.dn{color:var(--er)}
+svg.ch{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--mu);font-weight:600;text-align:start;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid rgba(27,58,87,.5)}tr:hover td{background:rgba(26,179,240,.04)}
+.pill{padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700}
+.p-pub{background:rgba(46,204,143,.15);color:var(--ok)}.p-pen{background:rgba(245,185,66,.15);color:var(--wa)}.p-rej{background:rgba(239,91,107,.15);color:var(--er)}.p-info{background:rgba(26,179,240,.15);color:var(--pr)}
+.bar{height:8px;background:var(--bg2);border-radius:9px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--pr2),var(--pr))}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px}.row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .c{direction:ltr;color:var(--mu);width:64px;text-align:end}
+.form{display:grid;gap:12px;max-width:560px}.form label{display:grid;gap:5px;font-size:13px;color:var(--mu)}
+.logo-prev{width:96px;height:96px;border-radius:18px;border:1px dashed var(--line);display:grid;place-items:center;background:var(--bg2);overflow:hidden}
+.logo-prev img{max-width:100%;max-height:100%}
+.modal{position:fixed;inset:0;background:rgba(2,8,14,.7);display:none;place-items:center;z-index:50;padding:16px}.modal.on{display:grid}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:420px;width:100%}
+.modal h4{margin:0 0 8px;font-size:17px}.modal p{color:var(--mu);font-size:13.5px;line-height:1.8;margin:0 0 16px}.modal .act{display:flex;gap:8px;justify-content:flex-end}
+.pager{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;color:var(--mu);font-size:13px}
+.muted{color:var(--mu)}.empty{padding:30px;text-align:center;color:var(--mu)}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g21{grid-template-columns:1fr}}
+.navtog{display:none}@media(max-width:760px){.app{display:block}aside{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;height:auto;padding:8px 10px;border-inline-end:0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#071524,#050d16)}.brand{display:flex;align-items:center;gap:8px;padding:0;margin:0;font-size:13px}.brand img.lg{height:20px;margin:0}.brand small{display:none}.navtog{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-inline-start:0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer}.brand{margin-inline-end:auto;order:1}.navtog{order:2}nav{order:3;flex-basis:100%}nav{display:none;width:100%;flex-direction:column;gap:2px;max-height:64vh;overflow-y:auto;padding-top:4px}body.navopen nav{display:flex}nav button{width:100%;margin-bottom:2px;padding:11px 12px;font-size:14px;white-space:normal}main{padding:12px}.top{gap:8px;margin-bottom:12px;align-items:flex-start}.top h1{font-size:19px}.tools{gap:6px;flex-wrap:nowrap}.tools .btn,.tools select{padding:7px 10px;font-size:12px}.g4{grid-template-columns:1fr 1fr}.g3,.g21,.g2{grid-template-columns:1fr}.card{padding:12px;border-radius:14px;overflow-x:auto}.kpi .v{font-size:24px}table{min-width:600px}.modal .box{padding:18px}}
+textarea{background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:8px 12px;font:600 13px Cairo}
+.lock{padding:26px;text-align:center;color:var(--mu);background:var(--bg2);border:1px dashed var(--line);border-radius:14px;font-size:13.5px;line-height:1.9}
+.inp{background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:7px 10px;font:600 13px Cairo;width:100%;margin-top:4px}
+.mini{font-size:12px;padding:6px 10px}
+.usrc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.usrc button{text-align:start}
+td.dir-out{color:#9df0cf}
+.okline{color:var(--ok);font-size:12.5px}
+.errline{color:var(--er);font-size:12.5px}
+select option{background:#0d1f31;color:#e8f2fb}
+
+.spinwrap{display:grid;place-items:center;padding:34px 0}
+.spin{width:36px;height:36px;border-radius:50%;border:3px solid rgba(26,179,240,.16);border-top-color:#1ab3f0;animation:vkspin .8s linear infinite}
+@keyframes vkspin{to{transform:rotate(360deg)}}
+.sup{display:flex;flex-direction:column;gap:12px}
+.supg{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(10,26,42,.5)}
+.suph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.supn{font-weight:800;font-size:14px}
+.supm{display:flex;align-items:center;gap:8px;font-size:12px}
+.supb{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:92%;border-radius:12px;padding:8px 11px;font-size:13px;line-height:1.7}
+.msg .mt{font-size:11px;opacity:.75;margin-bottom:3px}
+.msg .mb{white-space:pre-wrap;word-break:break-word}
+.msg.in{background:var(--bg2);border:1px solid var(--line);align-self:flex-start}
+.msg.out{background:rgba(26,179,240,.12);border:1px solid rgba(26,179,240,.35);align-self:flex-end}
+.supg .btn.mini{margin-top:10px}
+</style><style>.form input[type=file]{width:100%;max-width:100%;font:600 12px Cairo;color:#8ba5bd;background:#12293f;border:1px solid #1b3a57;border-radius:10px;padding:8px 10px;cursor:pointer}.form input[type=file]::file-selector-button{font:700 12px Cairo;color:#04202e;background:#1ab3f0;border:0;border-radius:8px;padding:7px 12px;margin-inline-end:10px;cursor:pointer;font-family:Cairo}.form input[type=file]::-webkit-file-upload-button{font:700 12px Cairo;color:#04202e;background:#1ab3f0;border:0;border-radius:8px;padding:7px 12px;margin-inline-end:10px;cursor:pointer}.form label>div{flex-wrap:wrap;min-width:0}.form label>div>div{min-width:0}.form input,.form select,.form textarea{max-width:100%}<style id="upzcss">
+.modal .nbox{max-width:620px;max-height:88vh;overflow:auto;padding:0;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.modal .nbox>h4{margin:0;padding:18px 22px 15px;border-bottom:1px solid var(--line);font-size:17px;letter-spacing:.2px;background:linear-gradient(180deg,rgba(26,179,240,.06),transparent)}
+.modal .nbox>.form{padding:18px 22px 6px}
+.modal .nbox>.act{margin:0;padding:14px 22px 16px;border-top:1px solid var(--line);background:var(--card);position:sticky;bottom:0}
+.form label>span{font-weight:600;font-size:12.5px;letter-spacing:.2px;color:#9fb6cc}
+.form .inp{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.form .inp:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 3px rgba(26,179,240,.13)}
+.upz{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:14px;display:grid;gap:10px}
+.upmodes{display:flex;gap:8px;flex-wrap:wrap}
+.upmodes button{flex:1 1 0;min-width:88px;font:700 12.5px Cairo;color:#9fb6cc;background:#0d2135;border:1px solid var(--line);border-radius:11px;padding:9px 10px;cursor:pointer;transition:.15s}
+.upmodes button:hover{border-color:#2a5f86;color:#cfe6f5}
+.upmodes button.on{background:rgba(26,179,240,.16);border-color:var(--pr);color:#eaf7ff}
+.upf{position:relative;border:1px dashed #29506f;border-radius:12px;padding:18px 14px;text-align:center;background:rgba(7,21,36,.5);cursor:pointer}
+.upf:hover{border-color:var(--pr);background:rgba(26,179,240,.06)}
+.upf input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upf .upl{font:600 12.5px Cairo;color:#8ba5bd;pointer-events:none}
+.upf .upl b{color:#cfe6f5}
+.chipfile{display:flex;align-items:center;gap:8px;background:#0d2135;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:600 12px Cairo;color:#cfe6f5;margin-top:8px}
+.chipfile span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chipfile button{background:transparent;border:0;color:#8ba5bd;cursor:pointer;font:700 14px Cairo;line-height:1}
+.uperr{font:600 12px Cairo;color:var(--er);background:rgba(239,91,107,.1);border:1px solid rgba(239,91,107,.35);border-radius:10px;padding:8px 10px}
+.uperr.ok{color:var(--ok);background:rgba(46,204,143,.1);border-color:rgba(46,204,143,.35)}
+#ntext{width:100%;resize:vertical;font:600 12.5px Cairo;line-height:1.9}.modal .nbox{display:flex;flex-direction:column;max-height:92vh}.modal .nbox>.form{overflow-y:auto;flex:1 1 auto;min-height:0}.modal .nbox{max-height:92vh}.form{gap:10px}.modal .nbox>.form textarea.inp{min-height:42px}.modal .nbox>h4{padding:15px 22px 13px}.upf{padding:14px 12px}.form #covz{position:relative;border:1px dashed #29506f;border-radius:12px;padding:14px;text-align:center;background:rgba(7,21,36,.5);cursor:pointer}.form #covz:hover{border-color:var(--pr)}.form #covz input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.form #covz .upl{font:600 12.5px Cairo;color:#8ba5bd}.form #covz .upl b{color:#cfe6f5}
+</style><script src="/vendor/pdf.min.js"></script><script>window.__vkPdfWorker="/vendor/pdf.worker.min.js";</script></head><body>
+<div class="app">
+<aside><a class="brand" href="/" title="Vektario"><img class="lg" src="/brand/vektario-logo-sm.png" alt="Vektario"><small id="sub"></small></a><nav id="nav"></nav></aside>
+<main><div class="top"><div><h1 id="h1"></h1><p id="sp"></p></div>
+<div class="tools"><a class="btn" id="gos" href="/">المنصة</a><select id="period"><option value="7">7</option><option value="14">14</option><option value="30" selected>30</option></select><button class="btn" id="lang">EN</button><button class="btn" id="refresh">↻</button></div></div>
+<div id="view"></div></main></div>
+<div class="modal" id="nmodal" style="padding:14px"><div class="box nbox"><h4 id="nt"></h4><div class="form" style="max-width:none"><label><span id="nl1"></span><input type="text" id="ntitle" class="inp" maxlength="200"></label><label><span id="nl2"></span><textarea id="ndara" class="inp" rows="2"></textarea></label><label><span id="nl3"></span><textarea id="nden" class="inp" rows="2"></textarea></label><label><span id="nl4"></span><select id="ncat" class="inp"></select></label><label><span id="nl5"></span><div class="upf" id="covz"><input type="file" id="ncover" accept="image/png,image/jpeg,image/webp"><div class="upl" id="covl"></div></div></label><label><span id="nl6"></span><div id="nup" class="upz"><div id="nupmode" class="upmodes" hidden><button type="button" data-mode="txt">TXT</button><button type="button" data-mode="pdf">PDF</button><button type="button" data-mode="text">نص</button></div><div id="nupfile" class="upf"><input type="file" id="nfile"><div class="upl" id="nupl"></div></div><div id="nchip" class="chipfile" hidden><span id="nchipn"></span><button type="button" id="nchipx">✕</button></div><textarea id="ntext" class="inp" rows="7" hidden></textarea><div id="nuperr" class="uperr" hidden></div></div></label><p class="muted" id="nhint" style="font-size:12px;margin:6px 0 0"></p><p id="nmsg" style="font-size:12.5px;margin:8px 0 0"></p><div class="act" style="margin-top:10px;position:sticky;bottom:-22px;background:var(--card);padding:10px 0 4px"><button type="button" class="btn" id="nc"></button><button type="button" class="btn pr" id="ns"></button></div></div></div></div>
+<div class="modal" id="emodal" style="padding:14px"><div class="box" style="max-width:560px;max-height:88vh;overflow:auto"><h4 id="emt"></h4><div class="form" style="max-width:none"><label><span id="eml1"></span><input type="text" id="emtitle" class="inp" maxlength="200"></label><label><span id="eml2"></span><textarea id="emdara" class="inp" rows="2"></textarea></label><label><span id="eml3"></span><textarea id="emden" class="inp" rows="2"></textarea></label><label><span id="eml4"></span><input type="file" id="emcover" accept="image/png,image/jpeg,image/webp"></label><label><span id="eml5"></span><input type="file" id="emfile"></label><p class="muted" id="emhint" style="font-size:12px;margin:6px 0 0"></p><p id="emmsg" style="font-size:12.5px;margin:8px 0 0"></p><div class="act" style="margin-top:10px;position:sticky;bottom:-22px;background:var(--card);padding:10px 0 4px"><button type="button" class="btn" id="emc"></button><button type="button" class="btn pr" id="ems"></button></div></div></div></div>
+<div class="modal" id="modal"><div class="box"><h4 id="mt"></h4><p id="mp"></p><div class="act"><button class="btn" id="mc"></button><button class="btn pr" id="mo"></button></div></div></div>
+<script>
+
+const SB='https://biffkfwbnhlmwziasypq.supabase.co/rest/v1',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpZmZrZndibmhsbXd6aWFzeXBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTM4NTQsImV4cCI6MjExMTQ4OTg1NH0.m7CvjQ-OpYza_34FMCy2rAUMW4vux2eYtuzR0kFkLuQ';
+const T={ar:{
+sub:'لوحة التحكم',nav:{overview:'نظرة عامة',resources:'الموارد',users:'المستخدمون',community:'المجتمع',reports:'البلاغات',notif:'الإشعارات',support:'الدعم',subs:'طلبات الرفع',audit:'سجل العمليات',settings:'الإعدادات'},
+sp:'التوقيت: القاهرة',period:'يوم',
+real:'حقيقي',needAdm:'يحتاج دخول المدير',lockT:'هذه اللوحة للمدير فقط',lockP:'سجّل دخول بحساب المدير (vektario) من صفحة الدخول ثم ارجع هنا.',login:'تسجيل الدخول',
+kv:{res:'إجمالي الموارد المنشورة',fonts:'خطوط',mock:'موك أب',pending:'بلاغات مفتوحة',vis:'الزوار',dl:'التنزيلات',su:'التسجيلات',tick:'رسائل الدعم',acc:'الحسابات',banned:'محظورين'},
+c:{cat:'الموارد حسب التصنيف',up:'الموارد المضافة يوميًا',st:'حالة الموارد',typ:'أنواع الملفات',vis:'الزوار يوميًا',dl:'التنزيلات يوميًا',su:'التسجيلات يوميًا',sup:'رسائل الدعم يوميًا',top:'الأكثر تنزيلًا',recent:'آخر الموارد المضافة'},
+rs:{search:'ابحث بالاسم',all:'الكل',title:'الاسم',cat:'التصنيف',type:'النوع',status:'الحالة',date:'التاريخ',act:'إجراء',view:'عرض',hide:'إخفاء من المكتبة',show:'إظهار في المكتبة',of:'من',prev:'السابق',next:'التالي'},
+rp:{note:'البلاغ على مورد مابيخفيهوش. المورد يفضل ظاهر في المكتبة لحد ما إنت تاخد إجراء.',res:'المورد',by:'المُبلِّغ',why:'السبب',up:'صاحب المورد',open:'مفتوح',keep:'إبقاء (لا مخالفة)',hide:'إخفاء المورد',notify:'إشعار الرافع بالتعديل',ban:'حظر الحساب',days:'عدد الأيام',what:'المطلوب تعديله',whatP:'اكتب بالتحديد اللي يعدله (مثلا: الرخصة ناقصة)',vis:'ظاهر',hidden:'مخفي',cnt:'البلاغات',keepP:'هيتقفل البلاغ بدون مخالفة والمورد يفضل ظاهر، والمُبلِّغ هيوصله إشعار بالنتيجة.',hideP:'المورد هيتخفى من المكتبة (مش حذف) ويمكن إرجاعه، والمُبلِّغ وصاحب المورد هيوصلهم إشعار.',notP:'هيوصل للرافع إشعار بالتعديل المطلوب والمورد يفضل ظاهر.',banP:'الحساب هيتحظر عدد الأيام المحدد وبعدها يرجع تلقائيا.',banBtn:'حظر',unban:'رفع الحظر',until:'محظور حتى',none:'لا توجد بلاغات.',rsn:'السبب',rsnP:'سبب القرار (يظهر في السجل)',keepT:'تمت مراجعة البلاغ',keepB:'شكرًا لك. راجعنا بلاغك ولم نجد مخالفة، والمحتوى ما زال متاحًا.',hideT:'تم تأكيد البلاغ',hideB:'راجعنا بلاغك وتم اتخاذ إجراء على المحتوى المخالف.',ownT:'تم إخفاء موردك مؤقتًا',ownB:'بعد مراجعة بلاغ، تم إخفاء موردك من المكتبة مؤقتًا. السبب: ',fixT:'مطلوب تعديل على موردك',st:'حالة البلاغ'},
+nt:{from:'المرسل',fromV:'Vektario (حساب موثّق)',to:'المستلم',one:'مستخدم واحد',all:'كل المستخدمين',user:'المستخدم',userP:'ابحث بالاسم',title:'عنوان الإشعار',titleP:'مثال: تحديث مهم',msg:'نص الإشعار',msgP:'اكتب الرسالة اللي عاوزها',send:'إرسال',prev:'معاينة',hist:'آخر الإشعارات',when:'الوقت',cnt:'المستلمين',confOne:'إرسال الإشعار؟',confAll:'إرسال لكل المستخدمين؟',confAllP:'هيوصل الإشعار لكل مستخدمي الموقع مرة واحدة ولا يمكن سحبه. راجع النص كويس.',confOneP:'هيوصل الإشعار للمستخدم المحدد من حساب Vektario الموثّق.',tick:'أكد إنك راجعت النص',pick:'اختر من النتائج:',sent:'تم الإرسال',noUser:'اختر مستخدمًا من النتائج الأول'},
+hideT:'إخفاء مورد من المكتبة؟',hideP:'هيتم إخفاء المورد من المكتبة (مش حذف) ويمكن إرجاعه في أي وقت.',showT:'إظهار المورد في المكتبة؟',showP:'هيرجع المورد يظهر في المكتبة.',
+conf:'تأكيد',cancel:'إلغاء',done:'تم',fail:'فشل: ',
+users:{name:'المستخدم',uname:'اسم المستخدم',joined:'انضم',role:'الدور',active:'نشط',susp:'موقوف',disab:'معطّل',admin:'مدير',member:'عضو',st:'الحالة',tot:'الإجمالي',search:'ابحث بالاسم',more:'المزيد'},
+st:{published:'منشور',pending:'قيد المراجعة',rejected:'مخفي'},
+sup:{from:'من',msg:'الرسالة',time:'الوقت',st:'الحالة',dir:'الاتجاه',din:'وارد',dout:'صادر',note:'رسائل الدعم بتيجي من بوت تيليجرام المربوط بالموقع. الرد من هنا بيوصل للمستخدم على تيليجرام فورًا.',noName:'اسم غير محفوظ',reply:'رد',replyP:'اكتب الرد (هيوصل للمستخدم على تيليجرام)',send:'إرسال الرد',sent:'تم إرسال الرد',none:'لا توجد رسائل دعم.',stNew:'جديد',stAck:'تم الاستلام',stRep:'تم الرد',stEsc:'تصعيد'},
+comm:{posts:'منشورات',comments:'تعليقات',reports:'بلاغات',note:'بلاغات المجتمع (منشورات وتعليقات) من قاعدة البيانات. لإدارة المنشورات نفسها استخدم لوحة الإجراءات الحالية.',open:'/admin'},
+sub2:{note:'الموارد قيد المراجعة والمرفوضة من قاعدة البيانات الفعلية.',none:'لا توجد موارد قيد المراجعة الآن.',accept:'قبول ونشر',reject:'رفض',accP:'هيتم نشر المورد في المكتبة وصاحبه هيوصله إشعار.',rejP:'هيتم رفض المورد ولن يظهر في المكتبة، وصاحبه هيوصله إشعار بالسبب.',accT:'تم نشر موردك',accB:'مبروك! موردك اتقبل وأصبح متاحًا في المكتبة.',rejT:'تم رفض موردك',rejB:'للأسف موردك لم يُقبل. السبب: ',del:'حذف نهائي',delP:'هيتم حذف المورد نهائيًا: صفّه، ملفاته، وأصوله على GitHub. اكتب اسم المورد بالظبط للتأكيد: {t}',delType:'اسم المورد',delBad:'الاسم مش مطابق، ما اتحذفش حاجة.',delOk:'اتحذف نهائيًا'},
+set:{logo:'شعار المنصة',logoH:'اختر PNG أو SVG أو JPG (حد أقصى ~300KB). يُحفظ في قاعدة البيانات.',name:'اسم المنصة',contact:'رابط تيليجرام (زر التواصل)',maint:'وضع الصيانة',maintOn:'شغال',maintOff:'مطفي',save:'حفظ الإعدادات',saveT:'حفظ إعدادات المنصة؟',saveP:'القيم هتتحفظ فورًا في قاعدة البيانات وتظهر في سجل العمليات. تطبيق الشعار على الموقع نفسه يحتاج تحديث صغير للتطبيق.',saved:'تم الحفظ في قاعدة البيانات',big:'الملف كبير (الحد ~300KB)',pick:'اختر ملف',cur:'المحفوظ حاليًا'},
+aud:{when:'الوقت',admin:'المدير',what:'العملية',target:'الهدف',why:'السبب',none:'لا توجد عمليات مسجلة بعد.'},
+err:'تعذر تحميل البيانات',loading:'…'},
+en:{sub:'Admin console',nav:{overview:'Overview',resources:'Resources',users:'Users',community:'Community',reports:'Reports',notif:'Notifications',support:'Support',subs:'Submissions',audit:'Audit log',settings:'Settings'},
+sp:'Time zone: Cairo',period:'days',
+real:'Real',needAdm:'Needs admin sign-in',lockT:'This panel is admin-only',lockP:'Sign in with the admin account (vektario) on the sign-in page, then come back here.',login:'Sign in',
+kv:{res:'Published resources',fonts:'Fonts',mock:'Mockups',pending:'Open reports',vis:'Visitors',dl:'Downloads',su:'Signups',tick:'Support messages',acc:'Accounts',banned:'Banned'},
+c:{cat:'Resources by category',up:'Resources added per day',st:'Resource status',typ:'File types',vis:'Visitors per day',dl:'Downloads per day',su:'Signups per day',sup:'Support messages per day',top:'Most downloaded',recent:'Recently added'},
+rs:{search:'Search by title',all:'All',title:'Title',cat:'Category',type:'Type',status:'Status',date:'Date',act:'Action',view:'View',hide:'Hide from library',show:'Show in library',of:'of',prev:'Prev',next:'Next'},
+rp:{note:'A report does not hide a resource. It stays visible in the library until you act.',res:'Resource',by:'Reported by',why:'Reason',up:'Uploader',open:'Open',keep:'Keep (no violation)',hide:'Hide resource',notify:'Ask uploader to fix',ban:'Ban account',days:'Days',what:'What must be fixed',whatP:'Be specific (e.g. licence info is missing)',vis:'Visible',hidden:'Hidden',cnt:'Reports',keepP:'The report is closed with no violation, the resource stays visible, and the reporter is notified.',hideP:'The resource is hidden from the library (not deleted) and can be restored. Reporter and uploader are notified.',notP:'The uploader gets a notification with the requested fix. The resource stays visible.',banP:'The account is banned for the set number of days, then returns automatically.',banBtn:'Ban',unban:'Lift ban',until:'Banned until',none:'No reports.',rsn:'Reason',rsnP:'Decision reason (kept in the log)',keepT:'Report reviewed',keepB:'Thank you. We reviewed your report and found no violation; the content stays available.',hideT:'Report confirmed',hideB:'We reviewed your report and took action on the reported content.',ownT:'Your resource was hidden',ownB:'After a report review, your resource was temporarily hidden from the library. Reason: ',fixT:'A fix is needed on your resource',st:'Report status'},
+nt:{from:'From',fromV:'Vektario (verified account)',to:'To',one:'One user',all:'All users',user:'User',userP:'Search by name',title:'Notification title',titleP:'e.g. Important update',msg:'Notification text',msgP:'Write your message',send:'Send',prev:'Preview',hist:'Recent notifications',when:'Time',cnt:'Recipients',confOne:'Send this notification?',confAll:'Send to ALL users?',confAllP:'Every user of the site gets this at once and it cannot be recalled. Check the text carefully.',confOneP:'The selected user gets this from the verified Vektario account.',tick:'I checked the text',pick:'Pick from results:',sent:'Sent',noUser:'Pick a user from the results first'},
+hideT:'Hide this resource from the library?',hideP:'The resource will be hidden from the library (not deleted) and can be restored any time.',showT:'Show this resource in the library?',showP:'The resource will be visible in the library again.',
+conf:'Confirm',cancel:'Cancel',done:'Done',fail:'Failed: ',
+users:{name:'User',uname:'Username',joined:'Joined',role:'Role',active:'Active',susp:'Suspended',disab:'Disabled',admin:'Admin',member:'Member',st:'Status',tot:'Total',search:'Search by name',more:'More'},
+st:{published:'Published',pending:'Pending',rejected:'Hidden'},
+sup:{from:'From',msg:'Message',time:'Time',st:'Status',dir:'Direction',din:'In',dout:'Out',note:'Support messages arrive through the Telegram bot linked to the site. Replying here reaches the user on Telegram instantly.',noName:'Name not stored',reply:'Reply',replyP:'Write the reply (reaches the user on Telegram)',send:'Send reply',sent:'Reply sent',none:'No support messages.',stNew:'New',stAck:'Acknowledged',stRep:'Replied',stEsc:'Escalated'},
+comm:{posts:'Posts',comments:'Comments',reports:'Reports',note:'Community reports (posts and comments) from the database. To manage posts themselves use the current action panel.',open:'/admin'},
+sub2:{note:'Pending and rejected resources from the live database.',none:'No resources are pending review right now.',accept:'Accept & publish',reject:'Reject',accP:'The resource will be published in the library and its owner notified.',rejP:'The resource will be rejected and hidden, and its owner notified with the reason.',accT:'Your resource is live',accB:'Congrats! Your resource was accepted and is now in the library.',rejT:'Your resource was rejected',rejB:'Unfortunately your resource was not accepted. Reason: ',del:'Delete permanently',delP:'This removes the submission for good: its row, its files and its GitHub assets. Type the resource title exactly to confirm: {t}',delType:'Resource title',delBad:'The title does not match. Nothing was deleted.',delOk:'Deleted'},
+set:{logo:'Platform logo',logoH:'Pick a PNG, SVG or JPG (max ~300KB). Saved in the database.',name:'Platform name',contact:'Telegram link (contact button)',maint:'Maintenance mode',maintOn:'On',maintOff:'Off',save:'Save settings',saveT:'Save platform settings?',saveP:'Values are saved to the database right away and appear in the audit log. Applying the logo to the site itself needs a small app update.',saved:'Saved to the database',big:'File too large (max ~300KB)',pick:'Choose file',cur:'Currently saved'},
+aud:{when:'Time',admin:'Admin',what:'Action',target:'Target',why:'Reason',none:'No actions logged yet.'},
+err:'Could not load data',loading:'…'}};
+let L=localStorage.getItem('vk_admin_lang')||'ar',view='overview',DATA=null,period=30,rpage=0,rq='',rcat='all',rst='all';
+let ADM=undefined,UPAGE=0,UQ='',NTUID=null,NTUNAME='',SETV=null;
+const $=s=>document.querySelector(s),t=()=>T[L];
+
+const ICON={overview:'<path d="M3 3v18h18M7 15l4-4 3 3 5-6"/>',resources:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 0 0 0-6M22 20c0-3-2-5-4-5.5"/>',reports:'<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',notif:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',community:'<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/>',support:'<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v5H5a1 1 0 0 1-1-1zM20 13h-3v5h2a1 1 0 0 0 1-1z"/>',subs:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',audit:'<path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12l2-1-1-3-2 .5-1.5-1.5.5-2-3-1-1 2h-2l-1-2-3 1 .5 2L6 8.5 4 8l-1 3 2 1v0l-2 1 1 3 2-.5L7.5 17l-.5 2 3 1 1-2h2l1 2 3-1-.5-2 1.5-1.5 2 .5 1-3z"/>'};
+const nf=n=>Number(n).toLocaleString('en-US');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dayLabels(n){const a=[],d=new Date();for(let i=n-1;i>=0;i--){const x=new Date(d-i*864e5);a.push((x.getMonth()+1)+'/'+x.getDate())}return a}
+function line(vals,labels,color){const W=640,H=200,p=28,mx=Math.max(1,...vals),n=vals.length,x=i=>p+i*(W-2*p)/Math.max(1,n-1),y=v=>H-p-(v/mx)*(H-2*p);
+const pts=vals.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+const dots=vals.map((v,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.6" fill="${color}"><title>${labels[i]}: ${nf(v)}</title></circle>`).join('');
+return `<svg class="ch" viewBox="0 0 ${W} ${H}"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2"/>${dots}${labels.map((l,i)=>i%Math.ceil(n/7)===0?`<text x="${x(i).toFixed(1)}" y="${H-8}" font-size="9" fill="var(--mu)" text-anchor="middle">${l}</text>`:'').join('')}</svg>`}
+function bars(items,color){const mx=Math.max(1,...items.map(i=>i[1]));return items.map(([n,v])=>`<div class="row"><span class="n">${esc(n)}</span><div class="bar" style="flex:2"><i style="width:${(v/mx*100).toFixed(1)}%;${color?'background:'+color:''}"></i></div><span class="c">${nf(v)}</span></div>`).join('')||'<div class="empty">—</div>'}
+function donut(items){const cols=['#1ab3f0','#2ecc8f','#f5b942','#ef5b6b','#8b7cf6'],tot=items.reduce((a,b)=>a+b[1],0)||1;let acc=0,R=54,C=2*Math.PI*R;
+const arcs=items.map((it,i)=>{const f=it[1]/tot,s=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${cols[i%5]}" stroke-width="20" stroke-dasharray="${(f*C).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-acc*C).toFixed(2)}" transform="rotate(-90 70 70)"/>`;acc+=f;return s}).join('');
+return `<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><svg width="140" height="140" viewBox="0 0 140 140">${arcs}<text x="70" y="74" text-anchor="middle" font-size="17" font-weight="800" fill="var(--tx)">${nf(tot)}</text></svg><div>${items.map((it,i)=>`<div class="row" style="margin:5px 0"><span style="width:10px;height:10px;border-radius:3px;background:${cols[i%5]};flex:none"></span><span class="n">${esc(it[0])}</span><span class="c">${nf(it[1])}</span></div>`).join('')}</div></div>`}
+const bg=k=>'';
+const card=(title,b,body,cls)=>`<div class="card ${cls||''}"><h3><span>${title}</span>${b?bg(b):''}</h3>${body}</div>`;
+const kpi=(lb,v,b,d,dn)=>`<div class="card kpi"><div class="lb"><span>${lb}</span>${b?bg(b):''}</div><div class="v">${v}</div><div class="d ${dn?'dn':''}">${d||'&nbsp;'}</div></div>`;
+const lock=()=>`<div class="lock"><b>${t().lockT}</b><br>${t().lockP}<br><br><a class="btn pr" href="/auth">${t().login}</a></div>`;
+const stLabel=s=>t().st[s]||s,stCls=s=>s==='published'?'p-pub':s==='pending'?'p-pen':s==='rejected'?'p-rej':'p-info';
+async function rest(path,extra){const r=await fetch(SB+'/'+path,{headers:Object.assign({apikey:KEY,Authorization:'Bearer '+KEY},extra||{})});if(!r.ok)throw new Error(r.status);return r}
+async function cnt(q){const r=await rest('resources?select=id'+(q?'&'+q:''),{Prefer:'count=exact',Range:'0-0'});return +(r.headers.get('content-range')||'0/0').split('/')[1]}
+
+/* ---- date range + true counts ---- */
+const RGT={ar:{day:'يوم',week:'أسبوع',month:'شهر',year:'سنة',all:'الكل',custom:'مخصص',from:'من',to:'إلى',range:'الفترة',gen:'أُنشئ في',totals:'إجمالي الفترة المختارة',byCat:'حسب التصنيف',byStatus:'حسب الحالة',byType:'حسب النوع',pdf:'تنزيل PDF',csv:'تنزيل CSV',pdfW:'جاري التجهيز…',rows:'مورد',showing:'أحدث',of:'من',cat:'التصنيف',st:'الحالة',title:'العنوان',type:'النوع',date:'التاريخ',act:'إجراء',note:'الجدول يعرض نتائج البحث والفلاتر داخل الفترة المختارة.',agg:{title:'تقرير المنصة',res:'الموارد',pub:'منشور',pen:'قيد المراجعة',rej:'مرفوض',dl:'التنزيلات',acc:'الحسابات',rep:'بلاغات مفتوحة',sup:'رسائل الدعم',visits:'الزيارات',since:'التسجيل بدأ من',brk:'التوزيعات',newest:'أحدث الموارد',days:'يوم'}},
+en:{day:'Day',week:'Week',month:'Month',year:'Year',all:'All',custom:'Custom',from:'From',to:'To',range:'Range',gen:'Generated',totals:'Totals for the selected range',byCat:'By category',byStatus:'By status',byType:'By type',pdf:'Download PDF',csv:'Download CSV',pdfW:'Preparing…',rows:'resources',showing:'Newest',of:'of',cat:'Category',st:'Status',title:'Title',type:'Type',date:'Date',act:'Action',note:'The table shows the search and filter results inside the selected range.',agg:{title:'Platform report',res:'Resources',pub:'Published',pen:'Pending review',rej:'Rejected',dl:'Downloads',acc:'Accounts',rep:'Open reports',sup:'Support messages',visits:'Visits',since:'Recording started',brk:'Breakdowns',newest:'Newest resources',days:'days'}}};
+let rng={p:'month',f:'',t:''};
+function fmtD(iso){if(!iso)return'';const d=new Date(iso);if(isNaN(d))return'';return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function rngBounds(){const p=rng.p;if(p==='all')return{from:null,to:null};
+ if(p==='custom'){let f=null,t=null;if(rng.f){const d=new Date(rng.f+'T00:00:00');if(!isNaN(d))f=d.toISOString()}
+  if(rng.t){const d=new Date(rng.t+'T00:00:00');if(!isNaN(d))t=new Date(d.getTime()+864e5).toISOString()}
+  return{from:f,to:t}}
+ const days={day:1,week:7,month:30,year:365}[p]||30;return{from:new Date(Date.now()-days*864e5).toISOString(),to:null}}
+function rngQ(){const b=rngBounds();let q='';if(b.from)q+='&created_at=gte.'+encodeURIComponent(b.from);if(b.to)q+='&created_at=lt.'+encodeURIComponent(b.to);return q}
+function rngLabel(){const b=rngBounds(),R=RGT[L];if(!b.from&&!b.to)return R.all;
+ if(rng.p==='custom'){const f=b.from?fmtD(b.from):'…',t=b.to?fmtD(new Date(new Date(b.to).getTime()-864e5).toISOString()):'…';return f+' → '+t}
+ return R[rng.p]}
+async function rpcAnon(fn,args){const r=await fetch(SB+'/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'content-type':'application/json'},body:JSON.stringify(args||{})});if(!r.ok)throw new Error(fn+' '+r.status);return r.json()}
+async function resCounts(){const b=rngBounds();return rpcAnon('admin_resource_counts',{_from:b.from,_to:b.to})}
+function listQuery(){let q='resources?select=id,title,category,type,status,created_at&order=created_at.desc,id.asc'+rngQ();
+ if(rq)q+='&title=ilike.*'+encodeURIComponent(rq)+'*';
+ if(rcat!=='all')q+='&category=eq.'+encodeURIComponent(rcat);
+ if(rst!=='all')q+='&status=eq.'+rst;return q}
+
+async function load(){if(DATA)return DATA;const WIN=Math.max(1,+(period||30)),since=new Date(Date.now()-WIN*864e5).toISOString();
+const [tot,pub,fonts,mock]=await Promise.all([cnt(''),cnt('status=eq.published'),cnt('category=eq.Fonts'),cnt('category=eq.Mockups')]);
+const r=await rest('resources?select=id,title,category,type,status,created_at&created_at=gte.'+since+'&order=created_at.desc&limit=1000');
+const rows=await r.json();DATA={rows,tot,pub,fonts,mock,since,WIN};return DATA}
+function count(rows,k){const m={};rows.forEach(r=>m[r[k]||'-']=(m[r[k]||'-']||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function perDay(rows,n){const m={};rows.forEach(r=>{const d=r.created_at.slice(0,10);m[d]=(m[d]||0)+1});const out=[],lab=[];for(let i=n-1;i>=0;i--){const d=new Date(Date.now()-i*864e5),k=d.toISOString().slice(0,10);out.push(m[k]||0);lab.push((d.getMonth()+1)+'/'+d.getDate())}return[out,lab]}
+function tok(){try{for(const k of Object.keys(localStorage)){if(/^sb-.*-auth-token$/.test(k)){const j=JSON.parse(localStorage.getItem(k));const a=j&&(j.access_token||(j.currentSession&&j.currentSession.access_token));if(a)return a}}}catch(e){}return null}
+async function rpcA(fn,args){const r=await fetch(SB+'/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+(tok()||KEY),'content-type':'application/json'},body:JSON.stringify(args||{})});if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(fn+' '+r.status+(m?' · '+m:''))}return r.json()}
+async function adminInit(){if(ADM!==undefined)return ADM;ADM={state:'nol'};if(!tok())return ADM;try{const ok=await rpcA('is_vector_admin',{});if(!ok){ADM={state:'notadm'};return ADM}ADM={state:'ok'};rpcA('lift_expired_bans',{}).catch(()=>{})}catch(e){ADM={state:'nol',err:e.message}}return ADM}
+const isAdm=()=>ADM&&ADM.state==='ok';
+function admBar(){return ''}
+function uuid(){return crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}
+async function reportExec(action,type,id,reason,title,body,dest){const pv=await rpcA('admin_action_preview',{_action:action,_type:type,_id:id});return rpcA('admin_execute_action',{_request:uuid(),_action:action,_type:type,_id:id,_reason:reason,_recipient:pv.recipientId,_destinations:dest||['platform'],_title:title,_body:body})}
+
+async function overview(D){const rows=D.rows,pd=perDay(rows,period),up=pd[0],ul=pd[1];const lab=dayLabels(period);let cats=count(rows,'category'),stt=count(rows,'status'),ty=count(rows,'type');try{const oc=await rpcAnon('admin_resource_counts',{_from:new Date(Date.now()-Math.max(1,period)*864e5).toISOString(),_to:null});cats=(oc.category||[]).map(x=>[x.k,x.n]);stt=(oc.status||[]).map(x=>[x.k,x.n]);ty=(oc.type||[]).map(x=>[x.k,x.n])}catch(e){}
+const pub=(D.pub!==undefined?D.pub:rows.filter(r=>r.status==='published').length),f=(D.fonts!==undefined?D.fonts:rows.filter(r=>r.category==='Fonts').length),m=(D.mock!==undefined?D.mock:rows.filter(r=>r.category==='Mockups').length);
+let h=isAdm()?`<div class="tools" style="justify-content:flex-end;margin-bottom:12px"><button class="btn pr" id="apdf">${RGT[L].pdf}</button></div>`:'';
+h+=`<div class="grid g4">${kpi(t().kv.res,nf(pub),'real')}${kpi(t().kv.fonts,nf(f),'real')}${kpi(t().kv.mock,nf(m),'real')}`;
+if(isAdm()){const ov=await rpcA('admin_overview',{_days:period});const tt=ov.totals,days=ov.days||[];
+const sm=k=>days.reduce((a,d)=>a+(d[k]||0),0);
+h+=`${kpi(t().kv.pending,nf(tt.reports_open),'real')}</div><div class="grid g4" style="margin-top:14px">${kpi(t().kv.vis,nf(tt.visitors),'real')}${kpi(t().kv.dl,nf(tt.downloads),'real')}${kpi(t().kv.acc,nf(tt.accounts),'real')}${kpi(t().kv.banned,nf(tt.banned),'real')}</div>`;
+h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.vis,'real',line(days.map(d=>d.visitors),days.map(d=>d.d.slice(5)),'#8b7cf6'))}${card(t().c.dl,'real',line(days.map(d=>d.downloads),days.map(d=>d.d.slice(5)),'#2ecc8f'))}</div>`;
+h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.su,'real',line(days.map(d=>d.signups),days.map(d=>d.d.slice(5)),'#f5b942'))}${card(t().c.sup,'real',line(days.map(d=>d.support),days.map(d=>d.d.slice(5)),'#ef5b6b'))}</div>`;
+h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.top,'real',bars((ov.top||[]).map(x=>[x.title,x.n])))}${card(t().c.recent,'real','<table><tbody>'+rows.slice(0,7).map(r=>`<tr><td>${esc(r.title)}</td><td class="muted">${esc(r.category)}</td><td class="muted" dir="ltr">${r.created_at.slice(0,10)}</td></tr>`).join('')+'</tbody></table>')}</div>`;
+h+=`<div class="grid g3" style="margin-top:14px">${card(t().c.cat,'real',donut(cats))}${card(t().c.st,'real',donut(stt))}${card(t().c.typ,'real',bars(ty))}</div><p class="muted" style="font-size:12px;margin:6px 2px 0">${L==='ar'?'آخر '+period+' يوم':'last '+period+' days'}</p>`;
+h+=`<div class="grid g2" style="margin-top:14px">${card(t().kv.tick,nf(tt.support_in),'real')} ${card(t().kv.su,nf(tt.accounts),'real')}</div>`;
+}else{h+=`${kpi(t().kv.pending,'—','need')}</div><div class="grid g4" style="margin-top:14px">${kpi(t().kv.vis,'—','need')}${kpi(t().kv.dl,'—','need')}${kpi(t().kv.acc,'—','need')}${kpi(t().kv.banned,'—','need')}</div>`;
+h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.up,'real',line(up,ul,'#1ab3f0'))}${card(t().c.recent,'real','<table><tbody>'+rows.slice(0,7).map(r=>`<tr><td>${esc(r.title)}</td><td class="muted">${esc(r.category)}</td><td class="muted" dir="ltr">${r.created_at.slice(0,10)}</td></tr>`).join('')+'</tbody></table>')}</div>`;
+h+=`<div class="grid g3" style="margin-top:14px">${card(t().c.cat,'real',donut(cats))}${card(t().c.st,'real',donut(stt))}${card(t().c.typ,'real',bars(ty))}</div><p class="muted" style="font-size:12px;margin:6px 2px 0">${L==='ar'?'آخر '+period+' يوم':'last '+period+' days'}</p>`}
+return h}
+/* ---- PDF export: laid out and rendered by the browser so Arabic is shaped ---- */
+async function exportCsv(btn){const R=RGT[L],old=btn.textContent;btn.disabled=true;btn.textContent=R.pdfW;
+ try{
+  const CH=1000,rows=[];
+  for(let off=0;off<200000;off+=CH){const rr=await rest(listQuery(),{Range:off+'-'+(off+CH-1)});const part=await rr.json();rows.push(...part);if(part.length<CH)break}
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const out=[[R.title,R.cat,R.type,R.st,R.date,'ID'].map(q).join(',')];
+  rows.forEach(r=>out.push([r.title,r.category,r.type,stLabel(r.status),String(r.created_at).replace('T',' ').slice(0,19),r.id].map(q).join(',')));
+  const csv='\ufeff'+out.join('\r\n')+'\r\n';
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='vektario-resources-'+fmtD(new Date().toISOString())+'.csv';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ }catch(e){ask(t().fail.slice(0,-2),String(e.message||e),null)}
+ finally{btn.disabled=false;btn.textContent=old}}
+async function exportPdf(btn){const R=RGT[L],old=btn.textContent;btn.disabled=true;btn.textContent=R.pdfW;
+ try{
+  const c=await resCounts();
+  const rr=await rest(listQuery(),{Prefer:'count=exact',Range:'0-499'});
+  const total=+(rr.headers.get('content-range')||'0/0').split('/')[1];
+  const rows=await rr.json();
+  try{await document.fonts.ready}catch(e){}
+  const pages=pdfPages(rows,c,total);
+  const bytes=await pdfBytes(pages);
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+  const a=document.createElement('a');a.href=url;a.download='vektario-resources-'+fmtD(new Date().toISOString())+'.pdf';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ }catch(e){ask(t().fail.slice(0,-2),String(e.message||e),null)}
+ finally{btn.disabled=false;btn.textContent=old}}
+/* ---- aggregate report: real figures + newest 60, follows the console period ---- */
+const VISIT_SINCE='2026-12-09';
+async function aggData(){const WIN=Math.max(1,+(period||30)),from=new Date(Date.now()-WIN*864e5);
+ const [c,ov]=await Promise.all([rpcAnon('admin_resource_counts',{_from:from.toISOString(),_to:null}),rpcA('admin_overview',{_days:WIN})]);
+ const rr=await rest('resources?select=id,title,category,type,status,created_at&created_at=gte.'+encodeURIComponent(from.toISOString())+'&order=created_at.desc,id.asc',{Range:'0-59',Prefer:'count=exact'});
+ const inRange=+(rr.headers.get('content-range')||'0/0').split('/')[1];const rows=await rr.json();
+ return{WIN,from,to:new Date(),c,tt:(ov&&ov.totals)||{},rows,shown:Math.min(60,inRange)}}
+function loadLogo(){return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='/brand/vektario-logo-sm.png'})}
+async function exportAggPdf(btn){const R=RGT[L],old=btn.textContent;btn.disabled=true;btn.textContent=R.pdfW;
+ try{const agg=await aggData();try{await document.fonts.ready}catch(e){}const logo=await loadLogo();
+  const bytes=await pdfBytes(aggPages(agg,logo));
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+  const a=document.createElement('a');a.href=url;a.download='vektario-report-'+fmtD(new Date().toISOString())+'.pdf';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ }catch(e){ask(t().fail.slice(0,-2),String(e.message||e),null)}
+ finally{btn.disabled=false;btn.textContent=old}}
+function aggPages(agg,logo){const S=2,PW=620*S,PH=877*S,M=34*S,W=PW-M*2,R=RGT[L],AR=L==='ar',A=R.agg;
+ const pages=[];let cv,ctx,y=0;
+ const F=(sz,w)=>`${Math.round(w||600)} ${Math.round(sz*S)}px Cairo, system-ui, sans-serif`;
+ const txt=(str,x,yy,sz,w,col,al)=>{ctx.font=F(sz,w);ctx.fillStyle=col||'#0d1f31';ctx.textAlign=al||(AR?'right':'left');ctx.fillText(String(str),x,yy)};
+ const fit=(str,max,sz,w)=>{ctx.font=F(sz,w);let s2=String(str);if(ctx.measureText(s2).width<=max)return s2;while(s2.length>1&&ctx.measureText(s2+'…').width>max)s2=s2.slice(0,-1);return s2+'…'};
+ const num=v=>(v==null||v===''?'—':Number(v).toLocaleString('en-US'));
+ const rangeTxt=fmtD(agg.from.toISOString())+' - '+fmtD(agg.to.toISOString())+'  ·  '+(AR?'آخر ':'last ')+agg.WIN+' '+A.days;
+ function head(){cv=document.createElement('canvas');cv.width=PW;cv.height=PH;ctx=cv.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);ctx.direction=AR?'rtl':'ltr';ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#0d1f31';ctx.fillRect(0,0,PW,84*S);
+  txt(A.title,AR?PW-M:M,38*S,18,800,'#fff');
+  const nw=new Date(),stamp=fmtD(nw.toISOString())+' '+String(nw.getHours()).padStart(2,'0')+':'+String(nw.getMinutes()).padStart(2,'0');
+  txt(R.range+': '+rangeTxt+'   ·   '+R.gen+': '+stamp,AR?PW-M:M,62*S,9.5,600,'#9fb8ce');
+  if(logo&&logo.width){const lw=112*S,lh=lw*(logo.height/logo.width);ctx.drawImage(logo,AR?M:PW-M-lw,42*S-lh/2,lw,lh)}
+  y=104*S}
+ const kcard=(lab,val,x,yy,w,h)=>{ctx.fillStyle='#f5f9fc';ctx.fillRect(x,yy,w,h);ctx.strokeStyle='#e3edf5';ctx.lineWidth=1*S;ctx.strokeRect(x,yy,w,h);
+  const px=AR?x+w-10*S:x+10*S;txt(lab,px,yy+15*S,8.5,600,'#6b7f92');txt(val,px,yy+h-11*S,17,800,'#0d1f31')};
+ function cards(items){const gap=9*S,cw=(W-3*gap)/4,ch=48*S;
+  items.forEach((it,i)=>{const x=AR?PW-M-(i+1)*cw-i*gap:M+i*(cw+gap);kcard(it[0],it[1],x,y,cw,ch)});
+  y+=ch+12*S}
+ function bars3(lists){const colW=(W-2*14*S)/3;let maxRows=1;
+  lists.forEach((ls,i)=>{const x=AR?PW-M-i*(colW+14*S)-colW:M+i*(colW+14*S);
+   txt(ls[0],AR?x+colW:x,y+4*S,9,700,'#0d1f31');let yy=y+18*S;const mx=Math.max(1,...ls[1].map(a=>a[1]));maxRows=Math.max(maxRows,ls[1].length);
+   ls[1].forEach(([k,v])=>{txt(fit(k,colW-40*S,8.5,600),AR?x+colW:x,yy+6*S,8.5,600,'#3c5568');
+    txt(num(v),AR?x:x+colW,yy+6*S,8.5,700,'#0d1f31',AR?'left':'right');
+    ctx.fillStyle='#e6eef5';ctx.fillRect(x,yy+9.5*S,colW,2.4*S);ctx.fillStyle='#1ab3f0';
+    const bw=colW*(v/mx);ctx.fillRect(AR?x+colW-bw:x,yy+9.5*S,bw,2.4*S);yy+=17*S})});
+  y+=maxRows*17*S+18*S}
+ const COLS=[R.title,R.cat,R.type,R.st,R.date],FR=[0.40,0.15,0.11,0.17,0.17];
+ function thead(){ctx.fillStyle='#eef4f9';ctx.fillRect(M,y,W,20*S);let x=AR?PW-M:M;const __tb=ctx.textBaseline;ctx.textBaseline='middle';
+  COLS.forEach((lb,i)=>{const w=W*FR[i];txt(lb,AR?x-6*S:x+6*S,y+10*S,8.5,700,'#41596d');x+=AR?-w:w});ctx.textBaseline=__tb;y+=31*S}
+ function endPage(){ctx.direction='ltr';ctx.font=F(8.5,600);ctx.fillStyle='#8ba5bd';ctx.textAlign='left';ctx.fillText('Vektario',M,PH-13*S);ctx.textAlign='center';ctx.fillText(String(pages.length+1)+' / …',PW/2,PH-13*S);pages.push(cv)}
+ function row(r){if(y>PH-M-18*S){endPage();head();thead()}
+  let x=AR?PW-M:M;const vals=[r.title,r.category||'',r.type||'',stLabel(r.status),String(r.created_at).slice(0,10)];
+  vals.forEach((v,i)=>{const w=W*FR[i];txt(fit(v,w-12*S,8.5,i===0?700:500),AR?x-6*S:x+6*S,y,8.5,i===0?700:500,i===0?'#0d1f31':'#4a6376');x+=AR?-w:w});
+  ctx.strokeStyle='#eaf0f5';ctx.lineWidth=0.6*S;ctx.beginPath();ctx.moveTo(M,y+5*S);ctx.lineTo(PW-M,y+5*S);ctx.stroke();y+=16*S}
+ head();
+ const st={};(agg.c.status||[]).forEach(x=>st[x.k]=x.n);
+ cards([[A.res,num(agg.c.total)],[A.pub,num(st.published||0)],[A.pen,num(st.pending||0)],[A.rej,num(st.rejected||0)]]);
+ cards([[A.dl,num(agg.tt.downloads)],[A.acc,num(agg.tt.accounts)],[A.rep,num(agg.tt.reports_open)],[A.sup,num(agg.tt.support_in)]]);
+ ctx.fillStyle='#eef4f9';ctx.fillRect(M,y,W,26*S);
+ txt(A.visits+': '+num(agg.tt.visitors),AR?PW-M-10*S:M+10*S,y+17*S,9.5,600,'#41596d');
+ y+=26*S+20*S;
+ txt(A.brk,AR?PW-M:M,y,11,800,'#0d1f31');y+=24*S;
+ bars3([[R.byCat,(agg.c.category||[]).map(x=>[x.k,x.n])],[R.byStatus,(agg.c.status||[]).map(x=>[stLabel(x.k),x.n])],[R.byType,(agg.c.type||[]).map(x=>[x.k,x.n])]]);
+ txt(A.newest+' · '+num(agg.shown),AR?PW-M:M,y,11,800,'#0d1f31');y+=14*S;
+ thead();agg.rows.forEach(row);endPage();
+ const n=pages.length;
+ pages.forEach((p2,i)=>{const g=p2.getContext('2d');g.direction='ltr';g.font=F(8.5,600);g.fillStyle='#8ba5bd';g.textAlign='center';g.fillStyle='#fff';g.fillRect(PW/2-40*S,PH-22*S,80*S,12*S);g.fillStyle='#8ba5bd';g.fillText((i+1)+' / '+n,PW/2,PH-13*S)});
+ return pages}
+function pdfPages(rows,c,total){const S=2,PW=620*S,PH=877*S,M=30*S,R=RGT[L],AR=L==='ar';
+ const pages=[];let cv,ctx,y=0;
+ const F=(sz,w)=>`${Math.round((w||600))} ${Math.round(sz*S)}px Cairo, system-ui, sans-serif`;
+ const W=PW-M*2,COLS=[R.title,R.cat,R.type,R.st,R.date],FR=[0.40,0.15,0.11,0.17,0.17];
+ const txt=(str,x,yy,sz,w,col,al)=>{ctx.font=F(sz,w);ctx.fillStyle=col||'#0d1f31';ctx.textAlign=al||(AR?'right':'left');ctx.fillText(String(str),x,yy)};
+ const fit=(str,max,sz,w)=>{ctx.font=F(sz,w);let s2=String(str);if(ctx.measureText(s2).width<=max)return s2;while(s2.length>1&&ctx.measureText(s2+'…').width>max)s2=s2.slice(0,-1);return s2+'…'};
+ function head(){cv=document.createElement('canvas');cv.width=PW;cv.height=PH;ctx=cv.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);ctx.direction=AR?'rtl':'ltr';ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#0d1f31';ctx.fillRect(0,0,PW,80*S);
+  txt(AR?'تقرير الموارد':'Resources report',AR?PW-M:M,36*S,17,800,'#fff');
+  txt(R.range+': '+rngLabel()+'   ·   '+R.gen+': '+new Date().toLocaleString('en-GB'),AR?PW-M:M,60*S,9.5,600,'#9fb8ce');
+  y=96*S}
+ function summary(){const lists=[[R.byCat,(c.category||[]).map(x=>[x.k,x.n])],[R.byStatus,(c.status||[]).map(x=>[stLabel(x.k),x.n])],[R.byType,(c.type||[]).map(x=>[x.k,x.n])]];
+  txt((c.total||0).toLocaleString('en-US'),AR?PW-M:M,y+26*S,26,800,'#0d1f31');
+  txt(R.totals+' · '+R.range+': '+rngLabel(),AR?PW-M:M,y+44*S,9.5,600,'#6b7f92');
+  y+=62*S;const colW=(W-2*16*S)/3;let maxRows=1;
+  lists.forEach((ls,i)=>{const x=AR?PW-M-i*(colW+16*S)-colW:M+i*(colW+16*S);
+   txt(ls[0],AR?x+colW:x,y,9,700,'#0d1f31');let yy=y+13*S;const mx=Math.max(1,...ls[1].map(a=>a[1]));maxRows=Math.max(maxRows,ls[1].length);
+   ls[1].forEach(([k,v])=>{txt(k,AR?x+colW:x,yy+6.5*S,8.5,600,'#3c5568');
+    txt(v.toLocaleString('en-US'),AR?x:x+colW,yy+6.5*S,8.5,700,'#0d1f31',AR?'left':'right');
+    ctx.fillStyle='#e6eef5';ctx.fillRect(x,yy+9.5*S,colW,2.4*S);ctx.fillStyle='#1ab3f0';
+    const bw=colW*(v/mx);ctx.fillRect(AR?x+colW-bw:x,yy+9.5*S,bw,2.4*S);yy+=17*S});
+  });
+  y+=maxRows*17*S+34*S}
+ function thead(){ctx.fillStyle='#eef4f9';ctx.fillRect(M,y,W,20*S);let x=AR?PW-M:M;const __tb=ctx.textBaseline;ctx.textBaseline='middle';
+  COLS.forEach((lb,i)=>{const w=W*FR[i];txt(lb,AR?x-6*S:x+6*S,y+10*S,8.5,700,'#41596d');x+=AR?-w:w});ctx.textBaseline=__tb;y+=31*S}
+ function endPage(){ctx.direction='ltr';ctx.font=F(8.5,600);ctx.fillStyle='#8ba5bd';ctx.textAlign='left';ctx.fillText('Vektario',M,PH-13*S);ctx.textAlign='center';ctx.fillText(String(pages.length+1)+' / …',PW/2,PH-13*S);pages.push(cv)}
+ function row(r){if(y>PH-M-18*S){endPage();head();thead()}
+  let x=AR?PW-M:M;const vals=[r.title,r.category||'',r.type||'',stLabel(r.status),String(r.created_at).slice(0,10)];
+  vals.forEach((v,i)=>{const w=W*FR[i];txt(fit(v,w-12*S,8.5,i===0?700:500),AR?x-6*S:x+6*S,y,8.5,i===0?700:500,i===0?'#0d1f31':'#4a6376');x+=AR?-w:w});
+  ctx.strokeStyle='#eaf0f5';ctx.lineWidth=0.6*S;ctx.beginPath();ctx.moveTo(M,y+5*S);ctx.lineTo(PW-M,y+5*S);ctx.stroke();y+=16*S}
+ head();summary();
+ if(total>rows.length)txt(R.showing+' '+nf(rows.length)+' '+R.of+' '+nf(total),AR?PW-M:M,y,9,600,'#6b7f92');
+ y+=14*S;thead();rows.forEach(row);endPage();
+ const n=pages.length;
+ pages.forEach((p2,i)=>{const g=p2.getContext('2d');g.direction='ltr';g.font=F(8.5,600);g.fillStyle='#8ba5bd';g.textAlign='center';g.fillStyle='#fff';g.fillRect(PW/2-40*S,PH-22*S,80*S,12*S);g.fillStyle='#8ba5bd';g.fillText((i+1)+' / '+n,PW/2,PH-13*S)});
+ return pages}
+async function pdfBytes(pages){const imgs=[];for(const p of pages){const blob=await new Promise(r=>p.toBlob(r,'image/jpeg',0.92));imgs.push({b:new Uint8Array(await blob.arrayBuffer()),w:p.width,h:p.height})}
+ const enc=new TextEncoder(),out=[];let len=0;const push=b=>{out.push(b);len+=b.length};const s2=x=>push(enc.encode(x));
+ s2('%PDF-1.4\n');const n=imgs.length,offs=[],total=2+3*n;
+ const obj=(num,h,stream)=>{offs[num]=len;s2(num+' 0 obj\n'+h+'\n');if(stream){s2('stream\n');push(stream);s2('\nendstream\n')}s2('endobj\n')};
+ const kids=[];for(let i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>');
+ const Wpt=595.28,Hpt=841.89;
+ for(let i=0;i<n;i++){const pg=3+i*3,ct=pg+1,im=pg+2,img=imgs[i];
+  obj(pg,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+Wpt+' '+Hpt+'] /Resources << /XObject << /Im0 '+im+' 0 R >> >> /Contents '+ct+' 0 R >>');
+  const cs='q '+Wpt+' 0 0 '+Hpt+' 0 0 cm /Im0 Do Q';
+  obj(ct,'<< /Length '+cs.length+' >>',enc.encode(cs));
+  obj(im,'<< /Type /XObject /Subtype /Image /Width '+img.w+' /Height '+img.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.b.length+' >>',img.b)}
+ const xref=len;s2('xref\n0 '+(total+1)+'\n0000000000 65535 f \n');
+ for(let i=1;i<=total;i++)s2(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+ s2('trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+ const buf=new Uint8Array(len);let o=0;for(const b of out){buf.set(b,o);o+=b.length}return buf}
+async function resourcesView(){const PS=15,R=RGT[L];
+const c=await resCounts();
+const cats=(c.category||[]).map(x=>[x.k,x.n]),sts=(c.status||[]).map(x=>[stLabel(x.k),x.n]),tys=(c.type||[]).map(x=>[x.k,x.n]);
+const catNames=(c.category||[]).map(x=>x.k);
+const r=await rest(listQuery(),{Prefer:'count=exact',Range:(rpage*PS)+'-'+(rpage*PS+PS-1)});
+const tot=+(r.headers.get('content-range')||'0/0').split('/')[1],rows=await r.json();
+const acts=x=>{if(!isAdm())return '';const EB=` <button class="btn mini" data-edit="${esc(x.id)}" data-ti="${esc(x.title)}">${L==='ar'?'تعديل':'Edit'}</button>`;return EB+(x.status==='published'?` <button class="btn dg mini" data-hide="${esc(x.id)}" data-ti="${esc(x.title)}">${t().rs.hide}</button>`:` <button class="btn mini" data-show="${esc(x.id)}" data-ti="${esc(x.title)}">${t().rs.show}</button>`);}
+const pres=[['day',R.day],['week',R.week],['month',R.month],['year',R.year],['all',R.all],['custom',R.custom]].map(([k,lab])=>`<button class="btn ${rng.p===k?'pr':''}" data-rp="${k}">${lab}</button>`).join('');
+const cust=rng.p==='custom'?`<span style="display:inline-flex;gap:6px;align-items:center"><input type="date" id="rfrom" value="${esc(rng.f)}"><span class="muted">→</span><input type="date" id="rto" value="${esc(rng.t)}"></span>`:'';
+return card(t().nav.resources,'real',`<div class="rngbar">${pres}${cust}</div>
+<div class="tools" style="margin-bottom:14px"><button class="btn pr" id="rnew">${L==='ar'?'إضافة مورد':'Add resource'}</button><input type="search" id="rq" placeholder="${t().rs.search}" value="${esc(rq)}"><select id="rcat"><option value="all">${t().rs.all}</option>${catNames.map(k=>`<option value="${esc(k)}" ${k===rcat?'selected':''}>${esc(k)}</option>`).join('')}</select><select id="rst">${['all','published','pending','rejected'].map(st=>`<option value="${st}" ${st===rst?'selected':''}>${stLabel(st)==='all'?t().rs.all:stLabel(st)}</option>`).join('')}</select><button class="btn" id="rcsv">${R.csv}</button></div>
+<div class="grid g3" style="margin-bottom:14px">
+<div><div class="muted" style="font-size:12px;margin-bottom:8px">${R.byCat}</div>${bars(cats)}</div>
+<div><div class="muted" style="font-size:12px;margin-bottom:8px">${R.byStatus}</div>${bars(sts)}</div>
+<div><div class="muted" style="font-size:12px;margin-bottom:8px">${R.byType}</div>${bars(tys)}</div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin:0 2px 12px"><b style="font-size:22px" dir="ltr">${nf(c.total||0)}</b><span class="muted" style="font-size:12.5px">${R.rows} · ${R.totals} · ${R.range}: ${esc(rngLabel())}</span></div>
+<table><thead><tr><th>${t().rs.title}</th><th>${t().rs.cat}</th><th>${t().rs.status}</th><th>${t().rs.date}</th><th>${t().rs.act}</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.title)}</td><td class="muted">${esc(x.category)}</td><td><span class="pill ${stCls(x.status)}">${stLabel(x.status)}</span></td><td class="muted" dir="ltr">${x.created_at.slice(0,10)}</td><td style="white-space:nowrap"><a class="btn mini" href="/library/resource/${encodeURIComponent(x.id)}" target="_blank">${t().rs.view}</a>${acts(x)}</td></tr>`).join('')||`<tr><td colspan="5" class="empty">—</td></tr>`}</tbody></table>
+<div class="pager"><button class="btn" id="pp" ${rpage===0?'disabled':''}>${t().rs.prev}</button><span>${nf(tot)} · ${t().rs.of} ${Math.max(1,Math.ceil(tot/PS))} · ${rpage+1}</span><button class="btn" id="np" ${(rpage+1)*PS>=tot?'disabled':''}>${t().rs.next}</button></div>
+<p class="muted" style="font-size:11.5px;margin:8px 2px 0">${R.note}</p>`)}
+async function usersView(){if(!isAdm())return lock();const U=t().users;const r=await rpcA('admin_users',{_search:UQ,_offset:UPAGE*50});const items=r.items||[];
+const stPill=u=>{const s=u.status==='active'?'active':u.status;const lb=s==='active'?U.active:s==='suspended'?U.susp:U.disab;const cl=s==='active'?'p-pub':s==='suspended'?'p-pen':'p-rej';return `<span class="pill ${cl}">${lb}</span>${u.until&&s!=='active'?` <span class="muted" style="font-size:11px" dir="ltr">${t().rp.until} ${String(u.until).slice(0,10)}</span>`:''}`};
+const act=u=>{if(u.is_admin)return '<span class="muted" style="font-size:12px">—</span>';if(u.status&&u.status!=='active')return `<button class="btn mini" data-unban="${u.id}" data-nm="${esc(u.display_name||'')}">${t().rp.unban}</button>`;return `<input type="number" min="1" max="365" value="3" class="inp" style="width:60px;display:inline-block" data-days="${u.id}"> <button class="btn dg mini" data-ban="${u.id}" data-nm="${esc(u.display_name||'')}">${t().rp.banBtn}</button>`};
+return card(t().nav.users,'real',`<div class="tools" style="margin-bottom:12px"><input type="search" id="uq" placeholder="${U.search}" value="${esc(UQ)}"></div><p class="muted" style="font-size:13px">${U.tot}: ${nf(r.total)}</p><table><thead><tr><th>${U.name}</th><th>${U.uname}</th><th>${U.st}</th><th>${U.role}</th><th>${U.joined}</th><th>${t().rs.act}</th></tr></thead><tbody>${items.map(u=>`<tr><td>${esc(u.display_name||'-')}</td><td class="muted" dir="ltr">${esc(u.username||'-')}</td><td>${stPill(u)}</td><td class="muted">${u.is_admin?U.admin:U.member}</td><td class="muted" dir="ltr">${(u.created_at||'').slice(0,10)}</td><td style="white-space:nowrap">${act(u)}</td></tr>`).join('')||`<tr><td colspan="6" class="empty">—</td></tr>`}</tbody></table><div class="pager"><button class="btn" id="uprev" ${UPAGE===0?'disabled':''}>${t().rs.prev}</button><span></span><button class="btn" id="unext" ${items.length<50?'disabled':''}>${t().rs.next}</button></div>`)}
+
+async function reportsView(onlyComm){if(!isAdm())return lock();const P=t().rp;const r=await rpcA('admin_reports',{});let items=(r.items||[]).filter(x=>x.target_type==='resource');const comm=(r.items||[]).filter(x=>x.target_type!=='resource');
+if(onlyComm)items=comm;
+const open=items.filter(x=>x.status==='open').length,vis=items.filter(x=>x.resource_status==='published').length,hid=items.filter(x=>x.resource_status&&x.resource_status!=='published').length;
+const stP=s=>`<span class="pill ${s==='open'?'p-pen':'p-info'}">${s==='open'?P.open:esc(s)}</span>`;
+const acts=x=>{if(x.status!=='open')return '<span class="muted" style="font-size:12px">—</span>';let h=`<button class="btn mini" data-rp="keep" data-id="${x.id}">${P.keep}</button>`;if(x.target_type==='resource'&&x.resource_status==='published')h+=`<button class="btn dg mini" data-rp="hide" data-id="${x.id}" data-rid="${esc(x.target_id)}" data-own="${x.target_owner_id||''}">${P.hide}</button>`;if(x.target_owner_id)h+=`<button class="btn mini" data-rp="notify" data-id="${x.id}" data-rid="${esc(x.target_id)}" data-own="${x.target_owner_id}">${P.notify}</button><button class="btn dg mini" data-rp="ban" data-own="${x.target_owner_id}" data-nm="${esc(x.owner_name||'')}">${P.ban}</button>`;return h};
+const tbl=`<table><thead><tr><th>${P.res}</th><th>${P.up}</th><th>${P.by}</th><th>${P.why}</th><th>${P.st}</th><th>${t().rs.act}</th></tr></thead><tbody>${items.map(x=>`<tr><td>${esc(x.target_label||x.target_id)} <span class="muted">· ${esc(x.target_type)}</span></td><td class="muted">${esc(x.owner_name||'-')}</td><td class="muted">${esc(x.reporter_name||'-')}</td><td>${esc(x.reason||'')}${x.details?` <span class="muted" style="font-size:12px">${esc(x.details)}</span>`:''}</td><td>${stP(x.status)}</td><td><div class="tools">${acts(x)}</div></td></tr>`).join('')||`<tr><td colspan="6" class="empty">${P.none}</td></tr>`}</tbody></table>`;
+return `<div class="grid g3">${kpi(P.cnt,nf(items.length),'real')}${kpi(P.vis,nf(vis),'real')}${kpi(P.hidden,nf(hid),'real')}</div><div style="margin-top:14px">`+card(onlyComm?t().nav.community:t().nav.reports,'real',`<p class="muted" style="font-size:13px">${onlyComm?t().comm.note:P.note}</p>${tbl}`)+`</div>`}
+async function notifView(){if(!isAdm())return lock();const N=t().nt;const I='class="inp"';const h=await rpcA('admin_notifications_history',{});
+return `<div class="grid g21"><div>`+card(t().nav.notif,'real',`<div class="form" style="max-width:none"><label>${N.from}<div class="pill p-info" style="display:inline-block;width:fit-content;margin-top:4px">✔ ${N.fromV}</div></label><label>${N.to}<select id="nto" ${I}><option value="one">${N.one}</option><option value="all">${N.all}</option></select></label><label id="nuw">${N.user}<input type="search" id="nu" placeholder="${N.userP}" ${I}><div class="usrc" id="nus"></div></label><label>${N.title}<input type="text" id="ntt" maxlength="200" placeholder="${N.titleP}" ${I}></label><label>${N.msg}<textarea id="nm" rows="5" maxlength="4000" placeholder="${N.msgP}" ${I}></textarea></label><div><button class="btn pr" id="nsend">${N.send}</button> <span id="nmsg" style="font-size:12.5px"></span></div></div>`)+`</div><div>`+card(N.prev,'',`<div style="background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:9px;background:var(--pr2);display:grid;place-items:center;font-weight:800">V</span><b>Vektario</b><span class="pill p-info">✔</span></div><b id="npt" style="display:block;margin-bottom:4px"></b><div id="npv" class="muted" style="min-height:48px;white-space:pre-wrap;font-size:13.5px;line-height:1.8">${N.msgP}</div></div>`)+`</div></div><div style="margin-top:14px">`+card(N.hist,'real',`<table><thead><tr><th>${N.when}</th><th>${N.to}</th><th>${N.cnt}</th><th>${N.title}</th></tr></thead><tbody>${(h.items||[]).map(x=>`<tr><td class="muted" dir="ltr">${(x.created_at||'').replace('T',' ').slice(0,16)}</td><td>${x.action==='broadcast'?(L==='ar'?'كل المستخدمين':'All users'):esc(x.target_label||'-')}</td><td dir="ltr">${nf(x.recipients)}</td><td>${esc(x.title||'')}</td></tr>`).join('')||`<tr><td colspan="4" class="empty">—</td></tr>`}</tbody></table>`)+`</div>`}
+function communityView(){return reportsView(true)}
+
+async function supportView(){if(!isAdm())return lock();const S=t().sup;const r=await rpcA('admin_support_list',{});const rows=(r.items||[]).slice();
+const whoOf=x=>{const n=(x.tg_name||'').trim(),u=(x.tg_username||'').trim();const id=x.tg_chat_id||x.tg_id||x.chat_id||'';return {name:n,user:u,id:id?String(id):''}};
+const keyOf=x=>{const w=whoOf(x);return w.id?('c:'+w.id):(w.user?('u:'+w.user):(w.name?('n:'+w.name):'x'))};
+const mergeWho=g=>{const w={name:'',user:'',id:''};g.items.forEach(x=>{const t=whoOf(x);if(!w.name&&t.name)w.name=t.name;if(!w.user&&t.user)w.user=t.user;if(!w.id&&t.id)w.id=t.id});return w};
+const gs=new Map();rows.forEach(x=>{const k=keyOf(x);if(!gs.has(k))gs.set(k,{who:whoOf(x),items:[]});gs.get(k).items.push(x)});
+const list=[...gs.values()].map(g=>{g.items.sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at)));g.who=mergeWho(g);g.last=g.items[g.items.length-1];return g}).sort((a,b)=>String(b.last.created_at).localeCompare(String(a.last.created_at)));
+const fmt=s=>(s||'').replace('T',' ').slice(0,16);
+const stL=s=>({new:S.stNew,ack:S.stAck,reply:S.stRep,escalated:S.stEsc}[s])||s;
+const stC=s=>s==='new'?'p-pen':s==='reply'?'p-pub':'p-info';
+const body=list.map(g=>{const w=g.who;const nm=w.name?esc(w.name):(w.user?'@'+esc(w.user):(w.id?('ID '+esc(w.id)):S.noName));
+ const sub=[];if(w.user)sub.push('@'+esc(w.user));if(w.id)sub.push('ID '+esc(w.id));
+ const lastIn=[...g.items].reverse().find(x=>x.direction==='in');
+ return `<div class="supg"><div class="suph"><div><div class="supn">${nm}</div><div class="muted" dir="ltr" style="font-size:12px">${sub.join(' · ')}</div></div><div class="supm"><span class="pill ${stC(g.last.status)}">${stL(g.last.status)}</span><span class="muted" dir="ltr">${fmt(g.last.created_at)}</span></div></div><div class="supb">${g.items.map(x=>`<div class="msg ${x.direction==='out'?'out':'in'}"><div class="mt">${x.direction==='out'?S.dout:S.din} · <span dir="ltr">${fmt(x.created_at)}</span></div><div class="mb">${esc(x.body)}</div></div>`).join('')}</div>${lastIn?`<button class="btn mini pr" data-reply="${lastIn.id}">${S.reply}</button>`:''}</div>`}).join('');
+ return card(t().nav.support,'real',`<p class="muted" style="font-size:13px">${S.note}</p><div class="sup">${body||`<div class="empty">${S.none}</div>`}</div>`)}
+async function subsView(){let q='resources?select=id,title,category,status,created_at,owner_id&status=in.(pending,rejected)&order=created_at.desc&limit=50';const r=await fetch(SB+'/'+q,{headers:{apikey:KEY,Authorization:'Bearer '+(tok()||KEY)}});const rows=await r.json();
+const acts=x=>{if(!isAdm())return '';const del=(x.status==='pending'||x.status==='rejected')?` <button class="btn dg mini" data-del="${esc(x.id)}" data-ti="${esc(x.title)}">${t().sub2.del}</button>`:'';if(x.status==='pending')return `<button class="btn mini pr" data-acc="${esc(x.id)}" data-own="${x.owner_id||''}">${t().sub2.accept}</button> <button class="btn dg mini" data-rej="${esc(x.id)}" data-own="${x.owner_id||''}">${t().sub2.reject}</button>`+del;return `<button class="btn mini" data-show="${esc(x.id)}" data-ti="${esc(x.title)}">${t().rs.show}</button>`+del};
+return card(t().nav.subs,'real',`<p class="muted" style="font-size:13px">${t().sub2.note}</p>`+(rows.length?`<table><thead><tr><th>${t().rs.title}</th><th>${t().rs.cat}</th><th>${t().rs.status}</th><th>${t().rs.date}</th><th>${t().rs.act}</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.title)}</td><td class="muted">${esc(x.category)}</td><td><span class="pill ${stCls(x.status)}">${stLabel(x.status)}</span></td><td class="muted" dir="ltr">${x.created_at.slice(0,10)}</td><td style="white-space:nowrap">${acts(x)}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">${t().sub2.none}</div>`))}
+async function auditView(){if(!isAdm())return lock();const A=t().aud;const r=await rpcA('admin_audit_list',{});const rows=r.items||[];
+return card(t().nav.audit,'real',`<table><thead><tr><th>${A.when}</th><th>${A.admin}</th><th>${A.what}</th><th>${A.target}</th><th>${A.why}</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="muted" dir="ltr">${(x.created_at||'').replace('T',' ').slice(0,16)}</td><td>${esc(x.admin_name||'-')}</td><td><span class="pill p-info">${esc(x.action)}</span></td><td>${esc(x.target_label||x.target_id||'-')} <span class="muted">${esc(x.target_type||'')}</span></td><td class="muted" style="max-width:280px">${esc(x.reason||'')}</td></tr>`).join('')||`<tr><td colspan="5" class="empty">${A.none}</td></tr>`}</tbody></table>`)}
+async function settingsView(){if(!isAdm())return lock();const S=t().set;SETV=await rpcA('admin_get_settings',{});
+const v=k=>esc(SETV[k]||'');
+const logo=SETV.logo_data?`<img alt="" src="${SETV.logo_data.startsWith('data:')?SETV.logo_data:''}">`:'';
+return card(t().nav.settings,'real',`<div class="form"><label>${S.logo}<div style="display:flex;gap:14px;align-items:center"><div class="logo-prev" id="lp">${logo||'<b style="font-size:34px;color:#1ab3f0">V</b>'}</div><div><input type="file" id="lf" accept="image/png,image/svg+xml,image/jpeg"><p class="muted" style="font-size:12px;margin:6px 0 0">${S.logoH}</p></div></div></label>
+<label>${S.name}<input type="text" id="sname" class="inp" maxlength="80" value="${v('platform_name')}"></label>
+<label>${S.contact}<input type="text" id="stg" class="inp" maxlength="200" dir="ltr" value="${v('telegram_url')}"></label>
+<label>${S.maint}<select id="smaint" class="inp"><option value="off" ${SETV.maintenance!=='on'?'selected':''}>${S.maintOff}</option><option value="on" ${SETV.maintenance==='on'?'selected':''}>${S.maintOn}</option></select></label>
+<div><button class="btn pr" id="sv">${S.save}</button> <span id="smsg" style="font-size:12.5px"></span></div>
+<p class="muted" style="font-size:12px">${S.saveP}</p></div>`)}
+
+function ask(title,msg,ok){$('#mt').textContent=title;$('#mp').innerHTML='';$('#mp').append(msg);$('#mc').textContent=t().cancel;$('#mo').textContent=t().conf;$('#mo').disabled=false;$('#modal').classList.add('on');$('#mc').onclick=()=>$('#modal').classList.remove('on');$('#mo').onclick=async()=>{$('#modal').classList.remove('on');if(ok)await ok()}}
+function askF(title,msg,fields,needTick,ok){$('#mt').textContent=title;$('#mp').innerHTML='';$('#mp').append(msg);if(fields){const d=document.createElement('div');d.style.cssText='margin-top:12px;display:grid;gap:8px';d.innerHTML=fields;$('#mp').append(d)}$('#mc').textContent=t().cancel;$('#mo').textContent=t().conf;const okb=$('#mo');okb.disabled=!!needTick;const tk=$('#mp').querySelector('#tick');if(tk)tk.onchange=()=>okb.disabled=!tk.checked;$('#modal').classList.add('on');$('#mc').onclick=()=>$('#modal').classList.remove('on');okb.onclick=async()=>{const v={};$('#mp').querySelectorAll('[data-f]').forEach(i=>v[i.dataset.f]=i.value);$('#modal').classList.remove('on');if(ok)await ok(v)}}
+function fld(lb,ph,ta){return `<label class="muted" style="font-size:13px">${lb}${ta?`<textarea data-f="v" rows="3" placeholder="${ph}" class="inp"></textarea>`:`<input data-f="v" type="text" placeholder="${ph}" class="inp">`}</label>`}
+function fld2(lb,ph){return `<label class="muted" style="font-size:13px">${lb}<input data-f="days" type="number" min="1" max="365" value="3" class="inp"></label>`}
+async function run(fn){try{await fn();render()}catch(e){ask(t().fail.slice(0,-2),String(e.message||e),null)}}
+const banFlow=(uid,nm)=>{const P=t().rp;askF(P.ban+' · '+(nm||''),P.banP,fld2(P.days)+fld(P.rsn,'',1),0,v=>run(()=>rpcA('admin_ban_user',{_user:uid,_days:+v.days||3,_reason:v.v||'admin action'})))};
+const unbanFlow=(uid,nm)=>{const P=t().rp;askF(P.unban+' · '+(nm||''),'',fld(P.rsn,'',1),0,v=>run(()=>rpcA('admin_unban_user',{_user:uid,_reason:v.v||'admin action'})))};
+const hideFlow=(id,ti)=>{askF(t().hideT,t().hideP,fld(t().rp.rsn,'',1),0,v=>run(()=>rpcA('admin_set_resource_visibility',{_id:id,_visible:false,_reason:v.v||'hidden by admin'})))};
+const showFlow=(id)=>{askF(t().showT,t().showP,fld(t().rp.rsn,'',1),0,v=>run(()=>rpcA('admin_set_resource_visibility',{_id:id,_visible:true,_reason:v.v||'restored by admin'})))};
+const rpFlow=(k,b)=>{const P=t().rp;const id=b.dataset.id,rid=b.dataset.rid,own=b.dataset.own,nm=b.dataset.nm;
+if(k==='keep')askF(P.keep,P.keepP,fld(P.rsn,P.rsnP,1),0,v=>run(async()=>{await reportExec('report_no_violation','report',id,v.v||'reviewed: no violation',P.keepT,P.keepB)}));
+else if(k==='hide')askF(P.hide,P.hideP,fld(P.rsn,P.rsnP,1),0,v=>run(async()=>{await reportExec('report_remove','report',id,v.v||'violation confirmed',P.hideT,P.hideB);if(own)await rpcA('admin_notify_user',{_user:own,_title:P.ownT,_body:P.ownB+(v.v||''),_resource:rid||null}).catch(()=>{})}));
+else if(k==='notify')askF(P.notify,P.notP,fld(P.what,P.whatP,1),0,v=>run(()=>rpcA('admin_notify_user',{_user:own,_title:P.fixT,_body:v.v,_resource:rid||null,_kind:'fix_request'})));
+else if(k==='ban')banFlow(own,nm)};
+const supReply=id=>{const S=t().sup;askF(S.reply,S.replyP,fld(S.replyP,'',1),0,v=>run(async()=>{const r=await fetch('/api/admin/support-reply',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok()},body:JSON.stringify({id:+id,text:v.v})});if(!r.ok)throw new Error('reply '+r.status)}))};
+function bind(){
+document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>rpFlow(b.dataset.rp,b));
+document.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>banFlow(b.dataset.ban,b.dataset.nm));
+document.querySelectorAll('[data-unban]').forEach(b=>b.onclick=()=>unbanFlow(b.dataset.unban,b.dataset.nm));
+document.querySelectorAll('[data-hide]').forEach(b=>b.onclick=()=>hideFlow(b.dataset.hide,b.dataset.ti));
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>showFlow(b.dataset.show));
+document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editFlow(b.dataset.edit));
+const rnb=$('#rnew');if(rnb)rnb.onclick=()=>createFlow();
+document.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>supReply(b.dataset.reply));
+document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const S=t().sub2;ask(S.accept,S.accP,()=>run(()=>reportExec('resource_accept','resource',b.dataset.acc,'accepted',S.accT,S.accB)))});
+document.querySelectorAll('[data-rej]').forEach(b=>b.onclick=()=>{const S=t().sub2;askF(S.reject,S.rejP,fld(t().rp.rsn,'',1),0,v=>run(()=>reportExec('resource_reject','resource',b.dataset.rej,v.v||'rejected',S.rejT,S.rejB+(v.v||''))))});
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const S=t().sub2,ti=b.dataset.ti||'';askF(S.del+' · '+ti,S.delP.replace('{t}',ti),fld(S.delType,''),0,async v=>{if((v.v||'').trim()!==ti){ask(S.del,S.delBad);return}await run(async()=>{const r=await fetch('/api/admin/resource-delete',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok()},body:JSON.stringify({id:b.dataset.del})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error||'delete')+' '+r.status);});});});
+const N=t().nt,nto=$('#nto');
+if(nto){const nm=$('#nm'),ntt=$('#ntt');NTUID=null;NTUNAME='';const pv=()=>{$('#npv').textContent=nm.value||N.msgP;$('#npt').textContent=ntt.value||''};nm.oninput=pv;ntt.oninput=pv;
+nto.onchange=()=>{$('#nuw').style.display=nto.value==='one'?'':'none'};
+const nu=$('#nu');let tm2;nu.oninput=()=>{clearTimeout(tm2);tm2=setTimeout(async()=>{const q=nu.value.trim();const box=$('#nus');if(q.length<2){box.innerHTML='';return}try{const r=await rpcA('admin_users',{_search:q,_offset:0});box.innerHTML=(r.items||[]).slice(0,6).map(u=>`<button class="btn mini" data-uid="${u.id}" data-unm="${esc(u.display_name||'')}">${esc(u.display_name||'-')} <span class="muted" dir="ltr">${esc(u.username||'')}</span></button>`).join('');box.querySelectorAll('[data-uid]').forEach(x=>x.onclick=()=>{NTUID=x.dataset.uid;NTUNAME=x.dataset.unm;box.querySelectorAll('button').forEach(y=>y.classList.remove('pr'));x.classList.add('pr')})}catch(e){box.innerHTML=''}},400)};
+$('#nsend').onclick=()=>{const all=nto.value==='all';const title=ntt.value.trim(),body=nm.value.trim();if(!title||!body)return;if(!all&&!NTUID){$('#nmsg').textContent=N.noUser;$('#nmsg').className='errline';return}
+askF(all?N.confAll:N.confOne,all?N.confAllP:N.confOneP,all?`<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="tick"> ${N.tick}</label>`:'',all,()=>run(async()=>{const r=all?await rpcA('admin_broadcast',{_title:title,_body:body}):await rpcA('admin_notify_user',{_user:NTUID,_title:title,_body:body});$('#nmsg').textContent=N.sent+(r&&r.recipients?' ('+nf(r.recipients)+')':'');$('#nmsg').className='okline'}))}}
+const q=$('#rq');if(q){let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{rq=q.value;rpage=0;render().then(()=>{const e=$('#rq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}})},400)};$('#rcat').onchange=e=>{rcat=e.target.value;rpage=0;render()};const rs=$('#rst');if(rs)rs.onchange=e=>{rst=e.target.value;rpage=0;render()};$('#pp').onclick=()=>{rpage--;render()};$('#np').onclick=()=>{rpage++;render()};document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{rng.p=b.dataset.rp;rpage=0;render()});const rf=$('#rfrom');if(rf)rf.onchange=()=>{rng.f=rf.value;rpage=0;render()};const rt2=$('#rto');if(rt2)rt2.onchange=()=>{rng.t=rt2.value;rpage=0;render()};const cb=$('#rcsv');if(cb)cb.onclick=()=>exportCsv(cb)}const apb=$('#apdf');if(apb)apb.onclick=()=>exportAggPdf(apb);
+const uq=$('#uq');if(uq){let tm3;uq.oninput=()=>{clearTimeout(tm3);tm3=setTimeout(()=>{UQ=uq.value;UPAGE=0;render().then(()=>{const e=$('#uq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}})},400)};$('#uprev').onclick=()=>{UPAGE--;render()};$('#unext').onclick=()=>{UPAGE++;render()}}
+const lf=$('#lf');if(lf){let logoData=null;lf.onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>300000){$('#smsg').textContent=t().set.big;$('#smsg').className='errline';lf.value='';return}const rd=new FileReader();rd.onload=()=>{logoData=rd.result;$('#lp').innerHTML='<img alt="" src="'+logoData+'">'};rd.readAsDataURL(f)};
+$('#sv').onclick=()=>{const S=t().set;ask(S.saveT,S.saveP,()=>run(async()=>{const jobs=[['platform_name',$('#sname').value.trim()],['telegram_url',$('#stg').value.trim()],['maintenance',$('#smaint').value]];if(logoData)jobs.push(['logo_data',logoData]);for(const[k,vv]of jobs)if((SETV[k]||'')!==vv){try{await rpcA('admin_set_setting',{_key:k,_value:vv})}catch(_e){}}try{await fetch('/api/platform/settings',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+(tok()||'')},body:JSON.stringify({platform_name:$('#sname').value.trim(),telegram_url:$('#stg').value.trim(),maintenance:$('#smaint').value,logo_data:logoData||(SETV&&SETV.logo_data)||''})})}catch(e){}SETV=null;$('#smsg').textContent=S.saved;$('#smsg').className='okline'}))}}}
+let RT=0;
+async function render(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';$('#lang').textContent=L==='ar'?'EN':'ع';var gs=$('#gos');if(gs)gs.textContent=L==='ar'?'المنصة':'Site';$('#sub').textContent=t().sub;$('#sp').textContent=t().sp;$('#h1').textContent=t().nav[view];
+$('#nav').innerHTML=Object.keys(t().nav).map(k=>`<button data-v="${k}" class="${k===view?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${t().nav[k]}</button>`).join('');
+const my=++RT;const V=$('#view');V.innerHTML='';delete V.dataset.ready;const SP=setTimeout(function(){if(my===RT&&!V.dataset.ready)V.innerHTML='<div class="spinwrap"><div class="spin"></div></div>'},180);
+try{await adminInit();if(my!==RT)return;if(!isAdm()){V.innerHTML='<div class="card" style="max-width:560px"><h3>'+t().lockT+'</h3><p style="color:var(--mu);font-size:13.5px;line-height:1.8;margin:8px 0 0">'+t().lockP+'</p><a class="btn pr" href="/auth" style="display:inline-block;margin-top:14px;text-decoration:none">'+t().login+'</a></div>';return}await load();if(my!==RT)return;let h=admBar();
+if(view==='overview')h+=await overview(DATA);else if(view==='resources')h+=await resourcesView();else if(view==='users')h+=await usersView();else if(view==='reports')h+=await reportsView(false);else if(view==='notif')h+=await notifView();else if(view==='community')h+=await communityView();else if(view==='support')h+=await supportView();else if(view==='subs')h+=await subsView();else if(view==='audit')h+=await auditView();else h+=await settingsView();
+if(my!==RT)return;clearTimeout(SP);V.dataset.ready='1';V.innerHTML=h;bind()}catch(e){if(my===RT)V.innerHTML='<div class="empty">'+t().err+'<br><span dir="ltr" style="font-size:12px">'+esc(e.message||'')+'</span></div>'}}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;render()}};
+$('#lang').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('vk_admin_lang',L);render()};
+$('#refresh').onclick=()=>{DATA=null;render()};
+$('#period').onchange=e=>{period=+e.target.value;render()};
+async function freshTok(){try{const k=Object.keys(localStorage).find(x=>/^sb-.*-auth-token$/.test(x));if(!k)return tok();let s=JSON.parse(localStorage.getItem(k)||'{}');const c=s.currentSession||s;if(!c||!c.access_token)return tok();if(!c.expires_at||c.expires_at>Math.floor(Date.now()/1000)+120)return c.access_token;const r=await fetch(SB.replace('/rest/v1','')+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'content-type':'application/json'},body:JSON.stringify({refresh_token:c.refresh_token})});const nb=await r.json().catch(()=>null);if(!nb||!nb.access_token)return c.access_token;const ns=Object.assign({},c,nb);if(s.currentSession)s.currentSession=ns;else s=ns;localStorage.setItem(k,JSON.stringify(s));return ns.access_token}catch(e){return tok()}}
+async function editFlow(id){const AR=L==='ar';const S=AR?{t:'تعديل المورد',ti:'العنوان',da:'الوصف بالعربي',den:'الوصف بالإنجليزي',cv:'الغلاف (صورة)',fl:'الملف',hint:'سيب الحقل فاضي لو مش عايز تغيّره. الملف القديم بيفضل محفوظ في المستودع.',sv:'حفظ',cn:'إلغاء',wr:'جاري الحفظ…',no:'مفيش حاجة اتغيّرت.',ok:'تم الحفظ',er:'فشل الحفظ',op:'مش قادر أفتح المورد',noimg:'الغلاف لازم يكون صورة.'}:{t:'Edit resource',ti:'Title',da:'Description (Arabic)',den:'Description (English)',cv:'Cover (image)',fl:'File',hint:'Leave a field empty to keep the current value. The previous file stays in the repository.',sv:'Save',cn:'Cancel',wr:'Saving…',no:'Nothing changed.',ok:'Saved',er:'Save failed',op:'Could not open the resource',noimg:'The cover must be an image.'};
+const md=$('#emodal');let d;try{const r=await fetch('/api/admin/resource-edit?id='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+(await freshTok()||'')}});if(!r.ok)throw new Error('HTTP '+r.status);d=await r.json()}catch(e){ask(S.op,String(e.message||e),null);return}
+$('#emt').textContent=S.t;$('#eml1').textContent=S.ti;$('#eml2').textContent=S.da;$('#eml3').textContent=S.den;$('#eml4').textContent=S.cv;$('#eml5').textContent=S.fl;$('#emhint').textContent=S.hint;$('#emc').textContent=S.cn;$('#ems').textContent=S.sv;$('#emmsg').textContent='';
+$('#emtitle').value=d.title||'';$('#emdara').value=d.description_ar||'';$('#emden').value=d.description_en||'';$('#emcover').value='';$('#emfile').value='';$('#ems').disabled=false;
+$('#emc').onclick=()=>md.classList.remove('on');
+$('#ems').onclick=async()=>{const fd=new FormData();fd.append('id',id);const tv=$('#emtitle').value.trim(),da=$('#emdara').value.trim(),dn=$('#emden').value.trim();if(tv)fd.append('title',tv);if(da)fd.append('description_ar',da);if(dn)fd.append('description_en',dn);const cv=$('#emcover').files[0],fl=$('#emfile').files[0];if(cv){if(!/^image\//.test(cv.type)){$('#emmsg').textContent=S.noimg;return}fd.append('cover',cv)}if(fl)fd.append('file',fl);if(d.files&&d.files[0])fd.append('file_id',d.files[0].id);
+if(!cv&&!fl&&!tv&&!da&&!dn){$('#emmsg').textContent=S.no;return}
+$('#ems').disabled=true;$('#emmsg').textContent=S.wr;
+try{const res=await fetch('/api/admin/resource-edit',{method:'POST',headers:{Authorization:'Bearer '+(await freshTok()||'')},body:fd});let j={};try{j=await res.json()}catch(e){}if(!res.ok){$('#emmsg').textContent=S.er+' · '+((j&&j.error)||res.status);$('#ems').disabled=false;return}
+const kb=Math.round(((j&&j.added_bytes)||0)/1024);$('#emmsg').textContent=S.ok+' · +'+kb+' KB';setTimeout(()=>{md.classList.remove('on');DATA=null;render()},1000)}catch(e){$('#emmsg').textContent=String(e.message||e);$('#ems').disabled=false}}
+md.classList.add('on');}
+function vkSlug(s){return String(s||'prompt').trim().replace(/[^\w\u0600-\u06FF-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'prompt';}
+function vkPromptPdf(title,text){
+  var W=1240,H=1754,ML=110,MR=110,MT=120,MB=110,LH=44,FS=26;
+  var c=document.createElement('canvas');c.width=W;c.height=H;
+  var x=c.getContext('2d');
+  var font='600 '+FS+'px Cairo, "Noto Sans", sans-serif';
+  x.font=font;
+  var maxW=W-ML-MR;
+  var paras=String(text).replace(/\r\n/g,'\n').split('\n');
+  var lines=[];
+  for(var pi=0;pi<paras.length;pi++){
+    var p=paras[pi];
+    if(!p.trim()){lines.push('');continue;}
+    var words=p.split(/\s+/),cur='';
+    for(var wi=0;wi<words.length;wi++){
+      var t=cur?cur+' '+words[wi]:words[wi];
+      if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[wi];}
+      else cur=t;
+    }
+    if(cur)lines.push(cur);
+  }
+  var perPage=Math.floor((H-MT-MB-60)/LH);
+  var pages=[];
+  for(var i=0;i<lines.length;i+=perPage)pages.push(lines.slice(i,i+perPage));
+  if(!pages.length)pages=[['']];
+  var imgs=[];
+  for(var pg=0;pg<pages.length;pg++){
+    x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+    x.fillStyle='#0B1A2A';x.fillRect(0,0,W,66);
+    x.fillStyle='#19B2F0';x.fillRect(0,66,W,5);
+    x.fillStyle='#ffffff';x.font='700 24px Cairo, sans-serif';x.textAlign='left';
+    x.fillText(String(title||'Vektario'),ML,44);
+    x.textAlign='right';x.fillStyle='#8FA2B5';x.font='600 18px Cairo, sans-serif';
+    x.fillText('Vektario',W-MR,44);
+    x.textAlign='left';x.fillStyle='#1C2A3F';x.font=font;
+    var y=MT;
+    for(var li=0;li<pages[pg].length;li++){x.fillText(pages[pg][li],ML,y);y+=LH;}
+    x.fillStyle='#94A5B5';x.font='600 16px Cairo, sans-serif';x.textAlign='center';
+    x.fillText(String(pg+1)+' / '+pages.length,W/2,H-46);
+    imgs.push(c.toDataURL('image/jpeg',0.92));
+  }
+  function b64(d){return d.slice(d.indexOf(',')+1);}
+  function bin(u){var s=atob(b64(u)),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
+  var objs=[],kids=[];
+  objs.push('<< /Type /Catalog /Pages 2 0 R >>');
+  var pageIds=[],contentIds=[],imgIds=[];
+  var next=3;
+  for(var i2=0;i2<imgs.length;i2++){pageIds.push(next++);contentIds.push(next++);imgIds.push(next++);}
+  var kidsStr=pageIds.map(function(n){return n+' 0 R';}).join(' ');
+  objs.push('<< /Type /Pages /Kids ['+kidsStr+'] /Count '+imgs.length+' >>');
+  var pageObjs={},contentObjs={},imgObjs={};
+  for(var k=0;k<imgs.length;k++){
+    pageObjs[pageIds[k]]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 '+imgIds[k]+' 0 R >> >> /Contents '+contentIds[k]+' 0 R >>';
+    var stream='q 595 0 0 842 0 0 cm /Im0 Do Q';
+    contentObjs[contentIds[k]]='<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream';
+    imgObjs[imgIds[k]]={dict:'<< /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ',data:bin(imgs[k])};
+  }
+  var out=[],offsets=[],pos=0;
+  function push(str){out.push(str);pos+=str.length;}
+  function pushBytes(u8){out.push(u8);pos+=u8.length;}
+  push('%PDF-1.4\n');
+  var total=next-1;
+  for(var n=1;n<=total;n++){
+    offsets[n]=pos;
+    if(n<=2)push(n+' 0 obj\n'+objs[n-1]+'\nendobj\n');
+    else if(pageObjs[n])push(n+' 0 obj\n'+pageObjs[n]+'\nendobj\n');
+    else if(contentObjs[n])push(n+' 0 obj\n'+contentObjs[n]+'\nendobj\n');
+    else if(imgObjs[n]){
+      var o=imgObjs[n];
+      push(n+' 0 obj\n'+o.dict+o.data.length+' >>\nstream\n');
+      pushBytes(o.data);
+      push('\nendstream\nendobj\n');
+    }
+  }
+  var xrefPos=pos;
+  var xref='xref\n0 '+total+'\n0000000000 65535 f \n';
+  for(var n2=1;n2<=total;n2++)xref+=('0000000000'+offsets[n2]).slice(-10)+' 00000 n \n';
+  push(xref);
+  push('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF');
+  var parts=[],len=0;
+  for(var i3=0;i3<out.length;i3++){var p=out[i3];if(typeof p==='string'){var e=new TextEncoder().encode(p);parts.push(e);len+=e.length;}else{parts.push(p);len+=p.length;}}
+  var all=new Uint8Array(len),off=0;
+  for(var i4=0;i4<parts.length;i4++){all.set(parts[i4],off);off+=parts[i4].length;}
+  return new File([all],vkSlug(title)+'.pdf',{type:'application/pdf'});
+}
+function vkTxtFile(title,text){return new File([new TextEncoder().encode(String(text))],vkSlug(title)+'.txt',{type:'text/plain'});}
+async function vkPdfText(file){
+  if(!window.pdfjsLib)throw new Error('no-pdfjs');
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc=window.__vkPdfWorker||'';
+  var buf=new Uint8Array(await file.arrayBuffer());
+  var doc=await window.pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise;
+  var out=[];
+  for(var p=1;p<=doc.numPages;p++){
+    var page=await doc.getPage(p);
+    var tc=await page.getTextContent();
+    var last=null,line='';
+    for(var i=0;i<tc.items.length;i++){
+      var it=tc.items[i];
+      if(last&&it.transform&&last.transform&&Math.abs(it.transform[5]-last.transform[5])>2){out.push(line);line='';}
+      line+=(it.str||'');
+      if(it.hasEOL){out.push(line);line='';}
+      last=it;
+    }
+    if(line)out.push(line);
+    if(p<doc.numPages)out.push('');
+  }
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+async function createFlow(){const AR=L==='ar';
+const S=AR?{t:'إضافة مورد',ti:'العنوان',da:'الوصف بالعربي',den:'الوصف بالإنجليزي',ct:'التصنيف',cv:'صورة المعاينة (اختياري)',fl:'الملف',hint:'الملف وصورة المعاينة بيترفعوا على المستودع (GitHub) وبينزلوا من نفس زر التحميل. المورد الجديد بيبدأ «قيد المراجعة» لحد ما تنشره من طلبات الرفع.',cr:'إنشاء',cn:'إلغاء',wr:'جاري الإنشاء…',ok:'تم الإنشاء · قيد المراجعة',er:'فشل الإنشاء',need:'العنوان والتصنيف وملف واحد على الأقل مطلوبين.',noimg:'صورة المعاينة لازم تكون PNG أو JPG أو WebP.',pick:'اختر ملف',drop:'اسحب الملف هنا أو اضغط للاختيار',phint:'البرومبت بيتحفظ زي ما هو بالظبط. لو اخترت PDF بنقرا النص ونوريه لك تراجعه قبل الحفظ، وبعدها المنصة بتعمل TXT و PDF من النص اللي وافقت عليه.',textph:'اكتب نص البرومبت هنا كما هو',mTxt:'ملف TXT',mPdf:'ملف PDF',mText:'كتابة النص',badpdf:'مقدرناش نقرا نص الـ PDF ده. الصق النص في الصندوق تحت.',reading:'بنقرا نص الـ PDF…',needtxt:'اختار ملف TXT الأول.',needpdf:'اختار ملف PDF الأول.',needtext:'اكتب نص البرومبت الأول.',confirm:'راجع النص اللي اتقرا من الـ PDF وعدّله لو محتاج، وبعدها اضغط إنشاء.'}:{t:'Add resource',ti:'Title',da:'Description (Arabic)',den:'Description (English)',ct:'Category',cv:'Preview image (optional)',fl:'File',hint:'The file and the preview image go to the repository (GitHub) and download from the same button. A new resource starts as pending review until you publish it from upload requests.',cr:'Create',cn:'Cancel',wr:'Creating…',ok:'Created · pending review',er:'Create failed',need:'Title, category and at least one file are required.',noimg:'The preview must be PNG, JPG or WebP.',pick:'Choose file',drop:'Drop the file here or click to choose',phint:'A prompt is stored exactly as written. Choose a PDF and the text is read out for you to review before saving; the TXT and PDF are then built from the text you approved.',textph:'Type the prompt text exactly as it should be stored',mTxt:'TXT file',mPdf:'PDF file',mText:'Type text',badpdf:'That PDF could not be read. Paste the text into the box below.',reading:'Reading the PDF…',needtxt:'Choose a TXT file first.',needpdf:'Choose a PDF file first.',needtext:'Type the prompt first.',confirm:'Review the text read from the PDF, fix it if needed, then press Create.'};
+const md=$('#nmodal'),CATS=['Prompts','Fonts','Mockups','Icons','Textures','Templates','UI Kits','Illustrations','Presets'];
+$('#nt').textContent=S.t;$('#nl1').textContent=S.ti;$('#nl2').textContent=S.da;$('#nl3').textContent=S.den;$('#nl4').textContent=S.ct;$('#nl5').textContent=S.cv;$('#nl6').textContent=S.fl;$('#nhint').textContent=S.hint;$('#nc').textContent=S.cn;$('#ns').textContent=S.cr;$('#nmsg').textContent='';
+$('#ncat').innerHTML=CATS.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+$('#ntitle').value='';$('#ndara').value='';$('#nden').value='';$('#ncover').value='';$('#nfile').value='';$('#ntext').value='';$('#ns').disabled=false;
+var chosen=null,upMode='txt',pdfText=null,pdfBusy=false;
+function err(m,ok){var e=$('#nuperr');if(!m){e.hidden=true;e.textContent='';return}e.hidden=false;e.textContent=m;e.className='uperr'+(ok?' ok':'');}
+function chip(){var c=$('#nchip');if(!chosen){c.hidden=true;return}c.hidden=false;$('#nchipn').textContent=chosen.name+' · '+Math.max(1,Math.round(chosen.size/1024))+' KB';}
+function isPrompt(){return $('#ncat').value==='Prompts';}
+function paint(){
+  var p=isPrompt();
+  $('#nupmode').hidden=!p;
+  var btns=$('#nupmode').querySelectorAll('button');
+  for(var i=0;i<btns.length;i++){btns[i].classList.toggle('on',btns[i].dataset.mode===upMode);}
+  $('#nupfile').hidden=(p&&upMode==='text');
+  $('#ntext').hidden=!(p&&(upMode==='text'||upMode==='pdf'));
+  $('#ntext').placeholder=S.textph;
+  $('#nfile').setAttribute('accept',p?(upMode==='pdf'?'.pdf':'application/pdf'.length?'.txt':''):'');
+  if(p&&upMode==='pdf')$('#nfile').setAttribute('accept','.pdf');
+  else if(p&&upMode==='txt')$('#nfile').setAttribute('accept','.txt');
+  else if(!p)$('#nfile').removeAttribute('accept');
+  $('#nupl').innerHTML=chosen?('<b>'+chosen.name.replace(/[<>&]/g,'')+'</b>'):('<b>'+S.pick+'</b> · '+S.drop);
+  $('#nhint').textContent=p?S.phint:S.hint;
+  chip();
+}
+$('#ncat').onchange=function(){if(isPrompt())upMode='txt';chosen=null;$('#nfile').value='';$('#ntext').value='';pdfText=null;err('');paint();};
+var mb=$('#nupmode').querySelectorAll('button');
+for(var mi=0;mi<mb.length;mi++){mb[mi].onclick=function(){upMode=this.dataset.mode;chosen=null;$('#nfile').value='';pdfText=null;$('#ntext').value='';err('');paint();};}
+$('#nchipx').onclick=function(ev){ev.preventDefault();chosen=null;$('#nfile').value='';pdfText=null;if(upMode!=='text')$('#ntext').value='';err('');paint();};
+$('#nfile').onchange=async function(){
+  var f=this.files&&this.files[0];if(!f){return}
+  var p=isPrompt();
+  if(p&&upMode==='txt'&&!/\.txt$/i.test(f.name)){err(S.needtxt);chosen=null;paint();return}
+  if(p&&upMode==='pdf'&&!/\.pdf$/i.test(f.name)){err(S.needpdf);chosen=null;paint();return}
+  chosen=f;pdfText=null;err('');paint();
+  if(p&&upMode==='pdf'){
+    pdfBusy=true;err(S.reading,true);
+    try{var t=await vkPdfText(f);pdfText=t;$('#ntext').value=t;err(S.confirm,true);}
+    catch(e){err(S.badpdf);$('#ntext').value='';}
+    pdfBusy=false;paint();
+  }
+};
+function covPaint(){var f=$('#ncover').files&&$('#ncover').files[0];$('#covl').innerHTML=f?('<b>'+f.name.replace(/[<>&]/g,'')+'</b>'):('<b>'+S.pick+'</b> · '+S.drop);}
+$('#ncover').onchange=covPaint;
+covPaint();
+paint();
+$('#nc').onclick=()=>md.classList.remove('on');
+$('#ns').onclick=async()=>{const tv=$('#ntitle').value.trim(),ct=$('#ncat').value,da=$('#ndara').value.trim(),dn=$('#nden').value.trim();
+if(!ct){$('#nmsg').textContent=S.need;return}
+var files=[];
+if(isPrompt()){
+  if(pdfBusy){$('#nmsg').textContent=S.reading;return}
+  var txt='';
+  if(upMode==='text'){txt=$('#ntext').value;}
+  else if(!chosen){$('#nmsg').textContent=(upMode==='pdf'?S.needpdf:S.needtxt);return}
+  else if(upMode==='txt'){txt=await chosen.text();}
+  else{txt=$('#ntext').value;if(pdfText!==null&&!txt.trim()){$('#nmsg').textContent=S.confirm;return}}
+  if(!txt.trim()){$('#nmsg').textContent=S.needtext;return}
+  try{files=[vkTxtFile(tv,txt),vkPromptPdf(tv,txt)];}catch(e){$('#nmsg').textContent=String(e.message||e);return}
+}else{
+  if(!chosen){$('#nmsg').textContent=S.need;return}
+  files=[chosen];
+}
+if(!tv||!files.length){$('#nmsg').textContent=S.need;return}
+const cv=$('#ncover').files[0];if(cv&&!/^image\/(png|jpeg|webp)$/.test(cv.type)){$('#nmsg').textContent=S.noimg;return}
+const fd=new FormData();fd.append('title',tv);fd.append('category',ct);if(da)fd.append('description_ar',da);if(dn)fd.append('description_en',dn);if(cv)fd.append('cover',cv);files.forEach(f=>fd.append('files',f,f.name));
+$('#ns').disabled=true;$('#nmsg').textContent=S.wr;
+try{const res=await fetch('/api/admin/resource-create',{method:'POST',headers:{Authorization:'Bearer '+(await freshTok()||'')},body:fd});let j={};try{j=await res.json()}catch(e){}if(!res.ok){$('#nmsg').textContent=S.er+' · '+((j&&j.error)||res.status);$('#ns').disabled=false;return}
+const kb=Math.round(((j&&j.added_bytes)||0)/1024);$('#nmsg').textContent=S.ok+' · +'+kb+' KB';setTimeout(()=>{md.classList.remove('on');DATA=null;render()},1200)}catch(e){$('#nmsg').textContent=String(e.message||e);$('#ns').disabled=false}}
+md.classList.add('on');}
+render();
+
+
+(function(){var a=document.querySelector('aside');if(!a)return;
+var b=document.createElement('button');b.className='navtog';b.type='button';b.setAttribute('aria-label','Menu');
+b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+a.appendChild(b);
+b.addEventListener('click',function(){document.body.classList.toggle('navopen')});
+var n=document.querySelector('#nav');if(n)n.addEventListener('click',function(){document.body.classList.remove('navopen')});
+window.addEventListener('resize',function(){if(window.innerWidth>760)document.body.classList.remove('navopen')});
+})();
+
+</script></body></html>

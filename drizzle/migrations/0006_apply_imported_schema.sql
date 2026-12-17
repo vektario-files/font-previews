@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.community_posts IS 'Community feed posts';

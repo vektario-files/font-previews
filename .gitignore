@@ -1,0 +1,17 @@
+node_modules
+.output
+.wrangler
+.env
+.env.local
+dist
+*.log
+
+# build output
+.output/
+.wrangler/
+src/lib/file-records.generated.json
+src/lib/file-records.generated.ts
+public/assets/catalogue-v1.json
+src/lib/catalogue-file.generated.ts
+public/assets/catalogue-*.json
+public/file-records/

@@ -1,0 +1,4 @@
+CREATE POLICY "Users view own Vector images" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'vector-chat-images' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Users upload own Vector images" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'vector-chat-images' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Users update own Vector images" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'vector-chat-images' AND (storage.foldername(name))[1] = auth.uid()::text) WITH CHECK (bucket_id = 'vector-chat-images' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Users delete own Vector images" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'vector-chat-images' AND (storage.foldername(name))[1] = auth.uid()::text);

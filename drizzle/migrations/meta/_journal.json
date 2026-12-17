@@ -1,0 +1,111 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791096639184,
+      "tag": "0000_resource_likes_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791096650587,
+      "tag": "0001_vector_chats",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791096661707,
+      "tag": "0002_vector_images_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791183965127,
+      "tag": "0003_noop_apply_existing",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791192521539,
+      "tag": "0004_add_vector_message_response_parts",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791440551940,
+      "tag": "0005_community",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1791701963041,
+      "tag": "0006_apply_imported_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1791702370347,
+      "tag": "0007_community_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1791703030979,
+      "tag": "0008_profiles_v2",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1791703041592,
+      "tag": "0009_profiles_guard_invoker",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1791873309222,
+      "tag": "0010_bio_limit_160",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1792136243695,
+      "tag": "0011_resource_saves_downloads",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793546356191,
+      "tag": "0012_vector_administration",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794120629258,
+      "tag": "0013_secure_resource_interaction_ownership",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1794121063124,
+      "tag": "0014_restrict_community_reads_to_signed_in",
+      "breakpoints": true
+    }
+  ]
+}

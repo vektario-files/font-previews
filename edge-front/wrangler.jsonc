@@ -1,0 +1,42 @@
+{
+  "name": "vektario",
+  "main": "entry.js",
+  "compatibility_date": "2026-12-01",
+  "no_bundle": true,
+  "durable_objects": {
+    "bindings": [
+      { "name": "CALC_BUDGET", "class_name": "CalcBudget" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["CalcBudget"] }
+  ],
+  "services": [
+    {
+      "binding": "VECTOR",
+      "service": "vektario-dec6-app"
+    },
+    {
+      "binding": "VKCOV",
+      "service": "vector"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpZmZrZndibmhsbXd6aWFzeXBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTM4NTQsImV4cCI6MjExMTQ4OTg1NH0.m7CvjQ-OpYza_34FMCy2rAUMW4vux2eYtuzR0kFkLuQ",
+    "SUPABASE_URL": "https://biffkfwbnhlmwziasypq.supabase.co"
+  },
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  },
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": [
+        "**/*.js"
+      ]
+    }
+  ]
+}

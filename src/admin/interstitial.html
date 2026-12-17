@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>لوحة التحكم — دخول المدير | Vektario</title>
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>@font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/cairo-arabic-v1.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/cairo-latin-v1.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+20AC,U+2190,U+2192}</style>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#0b2a41 0,#050d16 60%);color:#e8f2fb;font:600 15px/1.7 Cairo,system-ui,sans-serif;padding:24px}
+.card{width:100%;max-width:430px;background:#0d1f31;border:1px solid #1b3a57;border-radius:18px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
+.brand img{height:36px;width:auto;display:block;margin:0 auto}
+h1{font:800 20px Cairo;margin:0 0 8px}
+p{color:#8ba5bd;font-size:13.5px;margin:0 0 20px;font-weight:600}
+a.btn{display:inline-block;background:linear-gradient(135deg,#1ab3f0,#0b7fb0);color:#fff;text-decoration:none;border-radius:12px;padding:12px 22px;font:700 14px Cairo;border:1px solid #1ab3f0}
+.note{margin-top:16px;font-size:12px;color:#6f8aa3}
+.warn{margin-top:14px;font-size:12.5px;color:#ffd991;background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.35);border-radius:10px;padding:10px 12px;display:none;line-height:1.6}
+</style></head><body>
+<div class="card">
+  <div class="brand"><img src="/brand/vektario-logo-sm.png" alt="Vektario"></div>
+  <h1 id="t"></h1>
+  <p id="s"></p>
+  <a class="btn" id="go" href="/auth"></a>
+  <div class="warn" id="w"></div>
+  <div class="note" id="n"></div>
+</div>
+<script>
+(function(){
+var ar=(navigator.language||'ar').toLowerCase().indexOf('ar')===0;
+var S={ar:{t:'لوحة التحكم',s:'هذه الصفحة للمدير فقط. سجّل الدخول بحساب المدير للمتابعة.',go:'تسجيل الدخول',n:'بعد تسجيل الدخول ارجع لنفس الرابط.',notadm:'الحساب المسجّل ليس حساب المدير.',exp:'انتهت الجلسة. سجّل الدخول من جديد.'},
+en:{t:'Admin console',s:'This page is for the admin only. Sign in with the admin account to continue.',go:'Sign in',n:'After signing in, come back to this link.',notadm:'The signed-in account is not the admin account.',exp:'Your session ended. Please sign in again.'}};
+var x=ar?S.ar:S.en;
+document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+document.getElementById('t').textContent=x.t;document.getElementById('s').textContent=x.s;
+document.getElementById('go').textContent=x.go;document.getElementById('n').textContent=x.n;
+function tok(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){var j=JSON.parse(localStorage.getItem(k));var a=j&&(j.access_token||(j.currentSession&&j.currentSession.access_token));if(a)return a}}}catch(e){}return null}
+var tk=tok();if(!tk)return;
+var w=document.getElementById('w');
+fetch('/api/admin/console-auth',{method:'POST',headers:{'authorization':'Bearer '+tk,'content-type':'application/json'},body:'{}'}).then(function(r){
+  if(r.ok){location.reload();return}
+  w.style.display='block';w.textContent=(r.status===403)?x.notadm:x.exp;
+}).catch(function(){});
+})();
+</script></body></html>

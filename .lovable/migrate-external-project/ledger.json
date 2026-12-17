@@ -1,0 +1,8 @@
+[
+  {"capability":"code","source":"zip","outcome":"migrate","status":"verified","next_action":null},
+  {"capability":"schema","source":"drizzle migrations","outcome":"migrate","status":"verified","next_action":null},
+  {"capability":"storage buckets","source":"avatars, community, vector-chat-images","outcome":"migrate (private, signed URLs)","status":"done","next_action":null},
+  {"capability":"records and users","source":"old Cloud backend","outcome":"migrate","status":"pending","next_action":"user exports CSV/JSON or skips"},
+  {"capability":"email auth","source":"Cloud auth","outcome":"migrate","status":"enabled","next_action":null},
+  {"capability":"Vector AI (Gemini)","source":"GEMINI_API_KEY","outcome":"preserve","status":"pending","next_action":"user adds GEMINI_API_KEY"}
+]

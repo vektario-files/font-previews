@@ -1,0 +1,1 @@
+ALTER FUNCTION public.profiles_guard() SECURITY INVOKER;
