@@ -1115,6 +1115,10 @@ export type Database = {
         Args: { _details?: string; _id: string; _reason: string; _type: string }
         Returns: string
       }
+      submit_resource_report: {
+        Args: { _details?: string; _id: string; _reason: string }
+        Returns: string
+      }
       submit_resource: {
         Args: {
           _category: string

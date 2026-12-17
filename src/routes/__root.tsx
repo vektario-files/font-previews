@@ -47,20 +47,21 @@ import {
 import { ChevronDown, ChevronLeft, ChevronRight, Mail, Send, Menu, Languages, Info, X, House, CircleQuestionMark, Calculator, Bot, Palette, Library, Lock, FileText, Shield, LifeBuoy } from "lucide-react";
 
 function NotFoundComponent() {
+  const { t } = useI18n();
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold">الصفحة غير موجودة</h2>
+        <h2 className="mt-4 text-xl font-semibold">{t("nf.title")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          الرابط الذي تبحث عنه لم يعد متاحاً أو تم نقله.
+          {t("nf.desc")}
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
           >
-            العودة للرئيسية
+            {t("nf.back")}
           </Link>
         </div>
       </div>
@@ -71,6 +72,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset?: () => void }) {
   console.error(error);
   const router = useRouter();
+  const { t } = useI18n();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -78,19 +80,19 @@ function ErrorComponent({ error, reset }: { error: Error; reset?: () => void }) 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold">حدث خطأ غير متوقع</h1>
+        <h1 className="text-xl font-semibold">{t("err.title")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          يمكنك إعادة المحاولة أو العودة للصفحة الرئيسية.
+          {t("err.desc")}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => { router.invalidate(); reset?.(); }}
             className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
           >
-            إعادة المحاولة
+            {t("err.retry")}
           </button>
           <a href="/" className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-semibold hover:bg-accent">
-            الرئيسية
+            {t("err.home")}
           </a>
         </div>
       </div>
@@ -157,7 +159,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <Scripts />
       </body>
     </html>
@@ -198,7 +200,7 @@ function MainHeader() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center justify-center gap-1 px-4 lg:flex">
+        <nav aria-label={t("nav.mainAria")} className="hidden min-w-0 flex-1 items-center justify-center gap-1 px-4 lg:flex">
           <Link
             to="/"
             className={`inline-flex h-10 items-center rounded-lg px-3 text-sm font-semibold text-foreground/85 transition hover:bg-accent hover:text-foreground ${pathname === "/" ? "text-cyan" : ""}`}
@@ -259,13 +261,13 @@ function MainHeader() {
             to="/privacy"
             className="inline-flex h-10 items-center rounded-lg px-3 text-sm font-semibold text-foreground/85 transition hover:bg-accent hover:text-foreground max-xl:hidden"
           >
-            {lang === "ar" ? "سياسة الخصوصية" : "Privacy"}
+            {t("nav.privacy")}
           </Link>
           <Link
             to="/terms"
             className="inline-flex h-10 items-center rounded-lg px-3 text-sm font-semibold text-foreground/85 transition hover:bg-accent hover:text-foreground max-xl:hidden"
           >
-            {lang === "ar" ? "شروط الاستخدام" : "Terms"}
+            {t("nav.terms")}
           </Link>
 
           <DropdownMenu>
@@ -275,10 +277,10 @@ function MainHeader() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="center" className="w-52 border-border/60 bg-surface/95 backdrop-blur-xl">
               <DropdownMenuItem asChild>
-                <Link to="/privacy" className="cursor-pointer">{lang === "ar" ? "سياسة الخصوصية" : "Privacy"}</Link>
+                <Link to="/privacy" className="cursor-pointer">{t("nav.privacy")}</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link to="/terms" className="cursor-pointer">{lang === "ar" ? "شروط الاستخدام" : "Terms"}</Link>
+                <Link to="/terms" className="cursor-pointer">{t("nav.terms")}</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -393,13 +395,13 @@ function MainHeader() {
                     <span className={menuIconClass}>
                       <Lock className="h-4 w-4 text-cyan" />
                     </span>
-                    {lang === "ar" ? "سياسة الخصوصية" : "Privacy"}
+                    {t("nav.privacy")}
                   </Link>
                   <Link to="/terms" onClick={() => setMenuOpen(false)} className={menuItemClass}>
                     <span className={menuIconClass}>
                       <FileText className="h-4 w-4 text-cyan" />
                     </span>
-                    {lang === "ar" ? "شروط الاستخدام" : "Terms"}
+                    {t("nav.terms")}
                   </Link>
                 </div>
               </nav>
@@ -479,8 +481,12 @@ function Footer() {
   const { t } = useI18n();
   return (
     <footer className="relative z-10 mt-24 border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
-      <div className="mx-auto max-w-6xl px-4">
-        {t("footer.rights")}
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4">
+        <nav aria-label={t("footer.navAria")} className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+          <Link to="/privacy" className="hover:text-foreground hover:underline focus-visible:underline">{t("nav.privacy")}</Link>
+          <Link to="/terms" className="hover:text-foreground hover:underline focus-visible:underline">{t("nav.terms")}</Link>
+        </nav>
+        <p>{t("footer.rights")}</p>
       </div>
     </footer>
   );
@@ -490,8 +496,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <LanguageProvider>
-        <AuthProvider>
+      <AuthProvider>
         <VisitTracker />
         <div className="relative z-10 flex min-h-screen flex-col">
           <Header />
@@ -503,8 +508,7 @@ function RootComponent() {
           <AuthModal />
           <ProfileGateDialog />
         </div>
-        </AuthProvider>
-      </LanguageProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

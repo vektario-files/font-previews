@@ -1,0 +1,14 @@
+.vk-rp-filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0}
+.vk-rp-field{display:grid;gap:5px;font-size:13px;color:var(--muted,#9fb6cc);min-width:0}
+.vk-rp-field[hidden]{display:none}
+.vk-rp-list,.vk-rp-form{display:grid;gap:12px}
+.vk-rp-card{display:grid;gap:8px;min-width:0;background:var(--bg2,#0d2135);border:1px solid var(--line,#294159);border-radius:14px;padding:12px}
+.vk-rp-head{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:10px;overflow-wrap:anywhere}
+.vk-rp-cover{height:48px;display:grid;place-items:center;border-radius:8px;background:var(--card,#0d2135);color:var(--pr,#1ab3f0);font-weight:800;overflow:hidden}
+.vk-rp-cover img{width:100%;height:48px;object-fit:contain}
+.vk-rp-details,.vk-rp-why{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.vk-rp-dialog{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line,#294159);border-radius:16px;padding:18px;color:var(--text,#eaf7ff);background:var(--card,#0d2135)}
+.vk-rp-dialog::backdrop{background:rgba(0,0,0,.7)}
+.vk-rp-dialog h3{margin:0 0 12px;overflow-wrap:anywhere}
+.vk-rp-feedback{margin:0;color:#ff9caa}
+.vk-rp-feedback:empty{display:none}

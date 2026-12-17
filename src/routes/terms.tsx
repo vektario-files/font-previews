@@ -3,7 +3,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: [{ title: "Terms of Service — Vektario" }] }),
+  head: () => ({
+    meta: [
+      { title: "شروط الاستخدام | Terms of Service | Vektario" },
+      { name: "description", content: "اقرأ شروط استخدام منصة فيكتاريو وقواعد الحساب والمحتوى المنشور." },
+    ],
+  }),
   component: Page,
 });
 

@@ -46,6 +46,7 @@ import { Route as ApiAdminConsoleAuthRouteImport } from './routes/api/admin/cons
 import { Route as ApiAdminResourceCreateRouteImport } from './routes/api/admin/resource-create'
 import { Route as ApiAdminResourceDeleteRouteImport } from './routes/api/admin/resource-delete'
 import { Route as ApiAdminResourceEditRouteImport } from './routes/api/admin/resource-edit'
+import { Route as ApiAdminResourceReportDecisionRouteImport } from './routes/api/admin/resource-report-decision'
 import { Route as ApiAdminSupportReplyRouteImport } from './routes/api/admin/support-reply'
 import { Route as ApiPlatformSettingsRouteImport } from './routes/api/platform/settings'
 import { Route as ApiSupportInboxRouteImport } from './routes/api/support/inbox'
@@ -238,6 +239,12 @@ const ApiAdminResourceEditRoute = ApiAdminResourceEditRouteImport.update({
   path: '/api/admin/resource-edit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminResourceReportDecisionRoute =
+  ApiAdminResourceReportDecisionRouteImport.update({
+    id: '/api/admin/resource-report-decision',
+    path: '/api/admin/resource-report-decision',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiAdminSupportReplyRoute = ApiAdminSupportReplyRouteImport.update({
   id: '/api/admin/support-reply',
   path: '/api/admin/support-reply',
@@ -307,6 +314,7 @@ export interface FileRoutesByFullPath {
   '/api/admin/resource-create': typeof ApiAdminResourceCreateRoute
   '/api/admin/resource-delete': typeof ApiAdminResourceDeleteRoute
   '/api/admin/resource-edit': typeof ApiAdminResourceEditRoute
+  '/api/admin/resource-report-decision': typeof ApiAdminResourceReportDecisionRoute
   '/api/admin/support-reply': typeof ApiAdminSupportReplyRoute
   '/api/platform/settings': typeof ApiPlatformSettingsRoute
   '/api/support/inbox': typeof ApiSupportInboxRoute
@@ -352,6 +360,7 @@ export interface FileRoutesByTo {
   '/api/admin/resource-create': typeof ApiAdminResourceCreateRoute
   '/api/admin/resource-delete': typeof ApiAdminResourceDeleteRoute
   '/api/admin/resource-edit': typeof ApiAdminResourceEditRoute
+  '/api/admin/resource-report-decision': typeof ApiAdminResourceReportDecisionRoute
   '/api/admin/support-reply': typeof ApiAdminSupportReplyRoute
   '/api/platform/settings': typeof ApiPlatformSettingsRoute
   '/api/support/inbox': typeof ApiSupportInboxRoute
@@ -398,6 +407,7 @@ export interface FileRoutesById {
   '/api/admin/resource-create': typeof ApiAdminResourceCreateRoute
   '/api/admin/resource-delete': typeof ApiAdminResourceDeleteRoute
   '/api/admin/resource-edit': typeof ApiAdminResourceEditRoute
+  '/api/admin/resource-report-decision': typeof ApiAdminResourceReportDecisionRoute
   '/api/admin/support-reply': typeof ApiAdminSupportReplyRoute
   '/api/platform/settings': typeof ApiPlatformSettingsRoute
   '/api/support/inbox': typeof ApiSupportInboxRoute
@@ -445,6 +455,7 @@ export interface FileRouteTypes {
     | '/api/admin/resource-create'
     | '/api/admin/resource-delete'
     | '/api/admin/resource-edit'
+    | '/api/admin/resource-report-decision'
     | '/api/admin/support-reply'
     | '/api/platform/settings'
     | '/api/support/inbox'
@@ -490,6 +501,7 @@ export interface FileRouteTypes {
     | '/api/admin/resource-create'
     | '/api/admin/resource-delete'
     | '/api/admin/resource-edit'
+    | '/api/admin/resource-report-decision'
     | '/api/admin/support-reply'
     | '/api/platform/settings'
     | '/api/support/inbox'
@@ -535,6 +547,7 @@ export interface FileRouteTypes {
     | '/api/admin/resource-create'
     | '/api/admin/resource-delete'
     | '/api/admin/resource-edit'
+    | '/api/admin/resource-report-decision'
     | '/api/admin/support-reply'
     | '/api/platform/settings'
     | '/api/support/inbox'
@@ -580,6 +593,7 @@ export interface RootRouteChildren {
   ApiAdminResourceCreateRoute: typeof ApiAdminResourceCreateRoute
   ApiAdminResourceDeleteRoute: typeof ApiAdminResourceDeleteRoute
   ApiAdminResourceEditRoute: typeof ApiAdminResourceEditRoute
+  ApiAdminResourceReportDecisionRoute: typeof ApiAdminResourceReportDecisionRoute
   ApiAdminSupportReplyRoute: typeof ApiAdminSupportReplyRoute
   ApiPlatformSettingsRoute: typeof ApiPlatformSettingsRoute
   ApiSupportInboxRoute: typeof ApiSupportInboxRoute
@@ -849,6 +863,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminResourceEditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/resource-report-decision': {
+      id: '/api/admin/resource-report-decision'
+      path: '/api/admin/resource-report-decision'
+      fullPath: '/api/admin/resource-report-decision'
+      preLoaderRoute: typeof ApiAdminResourceReportDecisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/support-reply': {
       id: '/api/admin/support-reply'
       path: '/api/admin/support-reply'
@@ -943,6 +964,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminResourceCreateRoute: ApiAdminResourceCreateRoute,
   ApiAdminResourceDeleteRoute: ApiAdminResourceDeleteRoute,
   ApiAdminResourceEditRoute: ApiAdminResourceEditRoute,
+  ApiAdminResourceReportDecisionRoute: ApiAdminResourceReportDecisionRoute,
   ApiAdminSupportReplyRoute: ApiAdminSupportReplyRoute,
   ApiPlatformSettingsRoute: ApiPlatformSettingsRoute,
   ApiSupportInboxRoute: ApiSupportInboxRoute,

@@ -134,6 +134,7 @@ const API_METHODS: Record<string, string[]> = {
   "/api/admin/resource-create": ["POST"],
   "/api/admin/resource-delete": ["POST"],
   "/api/admin/resource-edit": ["GET", "POST"],
+  "/api/admin/resource-report-decision": ["POST"],
   "/api/admin/support-reply": ["POST"],
 };
 

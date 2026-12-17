@@ -3,7 +3,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ meta: [{ title: "Privacy Policy — Vektario" }] }),
+  head: () => ({
+    meta: [
+      { title: "سياسة الخصوصية | Privacy Policy | Vektario" },
+      { name: "description", content: "تعرّف على البيانات التي تستخدمها فيكتاريو لتشغيل المنصة وكيف تدير بيانات حسابك." },
+    ],
+  }),
   component: Page,
 });
 

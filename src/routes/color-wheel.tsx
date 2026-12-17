@@ -96,8 +96,8 @@ const TXT = {
   },
   en: {
     badge: "Professional Color Wheel",
-    titleMain: "Color Wheel",
-    titleAccent: "Professional",
+    titleMain: "Professional",
+    titleAccent: "Color Wheel",
     sub: "Discover harmonious colors, build professional palettes, and turn any color into a complete set for your design projects.",
     generator: "Palette generator",
     generatorSub: "Ready-to-use harmonious color sets.",

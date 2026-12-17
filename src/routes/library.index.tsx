@@ -42,6 +42,7 @@ import { UserAvatar } from "@/components/community/parts";
 import { useAuth } from "@/lib/auth";
 import { useFavorites } from "@/lib/favorites";
 import { useI18n } from "@/lib/i18n";
+import { ResourceReportMenu } from "@/components/library/ResourceReportMenu";
 import { getResourcePage, type Resource } from "@/lib/resourceCatalog.functions";
 import { DEFAULT_LIBRARY_SORT, SortSelect } from "@/components/library/SortSelect";
 import { useResourceStats } from "@/lib/resourceStats";
@@ -364,13 +365,16 @@ export function ResourceCard({ r, index = 0, badge }: { r: Resource; index?: num
 
       <div className="flex min-w-0 flex-1 flex-col px-1.5 pb-1.5 pt-3">
         {badge ? <div className="mb-1.5">{badge}</div> : null}
-        <Link
-          to="/library/resource/$id"
-          params={{ id: r.id }}
-          className="line-clamp-2 text-[15px] font-extrabold leading-snug hover:text-primary"
-        >
-          {r.title}
-        </Link>
+        <div className="flex items-start justify-between gap-1">
+          <Link
+            to="/library/resource/$id"
+            params={{ id: r.id }}
+            className="min-w-0 flex-1 line-clamp-2 pt-1.5 text-[15px] font-extrabold leading-snug hover:text-primary"
+          >
+            {r.title}
+          </Link>
+          {r.ownerId && <ResourceReportMenu resourceId={r.id} resourceTitle={r.title} />}
+        </div>
 
         {r.category === "Textures" && typeof r.type === "string" && r.type.includes(":") ? (
           <p className="mt-1 text-[11px] font-medium tracking-widest text-muted-foreground" dir="ltr">

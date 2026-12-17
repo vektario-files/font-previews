@@ -994,6 +994,7 @@ export default {
       const init = { method: request.method, headers: request.headers };
       if (request.method !== "GET" && request.method !== "HEAD") init.body = request.body;
       const r = await env.VKCOV.fetch(new Request(target, init));
+      if (request.method === "POST" && r.ok && url.pathname === "/api/admin/resource-report-decision" && r.headers.get("x-vk-library-changed") === "1") ctx.waitUntil(bumpLibVersion());
       // The admin console is where a resource is actually created, edited or
       // removed, so those writes drop the library cache too.
       if (request.method !== "GET" && request.method !== "HEAD" && r.status < 300 && /\/api\/admin\/resource-(create|edit|delete)/.test(url.pathname)) ctx.waitUntil(bumpLibVersion());

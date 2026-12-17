@@ -14,6 +14,9 @@ const STORAGE_KEY = "vector.lang";
 
 const ar = {
   // ===== Navbar / menu =====
+  "nav.mainAria": "التنقل الرئيسي",
+  "nav.privacy": "سياسة الخصوصية",
+  "nav.terms": "شروط الاستخدام",
   "nav.menuAria": "القائمة",
   "nav.menu": "القائمة",
   "nav.home": "الرئيسية",
@@ -42,6 +45,7 @@ const ar = {
   "about.version": "Version 1.0 — Made with ❤️ for Designers",
 
   // ===== Footer / errors =====
+  "footer.navAria": "روابط التذييل",
   "footer.rights": "© 2026 فيكتاريو. جميع الحقوق محفوظة.",
   "footer.support": "الدعم وإزالة المحتوى",
   "nf.title": "الصفحة غير موجودة",
@@ -379,6 +383,9 @@ const ar = {
 };
 
 const en: Record<keyof typeof ar, string> = {
+  "nav.mainAria": "Main navigation",
+  "nav.privacy": "Privacy",
+  "nav.terms": "Terms",
   "nav.menuAria": "Menu",
   "nav.menu": "Menu",
   "nav.home": "Home",
@@ -404,6 +411,7 @@ const en: Record<keyof typeof ar, string> = {
   "about.d3": "The final decision — and its outcome — remains the user's responsibility.",
   "about.version": "Version 1.0 — Made with ❤️ for Designers",
 
+  "footer.navAria": "Footer links",
   "footer.rights": "© 2026 Vektario. All rights reserved.",
   "footer.support": "Support & content removal",
   "nf.title": "Page not found",

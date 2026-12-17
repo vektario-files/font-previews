@@ -80,7 +80,7 @@ select option{background:#0d1f31;color:#e8f2fb}
 .msg.in{background:var(--bg2);border:1px solid var(--line);align-self:flex-start}
 .msg.out{background:rgba(26,179,240,.12);border:1px solid rgba(26,179,240,.35);align-self:flex-end}
 .supg .btn.mini{margin-top:10px}
-</style><style>.form input[type=file]{width:100%;max-width:100%;font:600 12px Cairo;color:#8ba5bd;background:#12293f;border:1px solid #1b3a57;border-radius:10px;padding:8px 10px;cursor:pointer}.form input[type=file]::file-selector-button{font:700 12px Cairo;color:#04202e;background:#1ab3f0;border:0;border-radius:8px;padding:7px 12px;margin-inline-end:10px;cursor:pointer;font-family:Cairo}.form input[type=file]::-webkit-file-upload-button{font:700 12px Cairo;color:#04202e;background:#1ab3f0;border:0;border-radius:8px;padding:7px 12px;margin-inline-end:10px;cursor:pointer}.form label>div{flex-wrap:wrap;min-width:0}.form label>div>div{min-width:0}.form input,.form select,.form textarea{max-width:100%}<style id="upzcss">\n.modal .nbox{max-width:620px;max-height:88vh;overflow:auto;padding:0;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55)}\n.modal .nbox>h4{margin:0;padding:18px 22px 15px;border-bottom:1px solid var(--line);font-size:17px;letter-spacing:.2px;background:linear-gradient(180deg,rgba(26,179,240,.06),transparent)}\n.modal .nbox>.form{padding:18px 22px 6px}\n.modal .nbox>.act{margin:0;padding:14px 22px 16px;border-top:1px solid var(--line);background:var(--card);position:sticky;bottom:0}\n.form label>span{font-weight:600;font-size:12.5px;letter-spacing:.2px;color:#9fb6cc}\n.form .inp{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}\n.form .inp:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 3px rgba(26,179,240,.13)}\n.upz{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:14px;display:grid;gap:10px}\n.upmodes{display:flex;gap:8px;flex-wrap:wrap}\n.upmodes button{flex:1 1 0;min-width:88px;font:700 12.5px Cairo;color:#9fb6cc;background:#0d2135;border:1px solid var(--line);border-radius:11px;padding:9px 10px;cursor:pointer;transition:.15s}\n.upmodes button:hover{border-color:#2a5f86;color:#cfe6f5}\n.upmodes button.on{background:rgba(26,179,240,.16);border-color:var(--pr);color:#eaf7ff}\n.upf{position:relative;border:1px dashed #29506f;border-radius:12px;padding:18px 14px;text-align:center;background:rgba(7,21,36,.5);cursor:pointer}\n.upf:hover{border-color:var(--pr);background:rgba(26,179,240,.06)}\n.upf input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}\n.upf .upl{font:600 12.5px Cairo;color:#8ba5bd;pointer-events:none}\n.upf .upl b{color:#cfe6f5}\n.chipfile{display:flex;align-items:center;gap:8px;background:#0d2135;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:600 12px Cairo;color:#cfe6f5;margin-top:8px}\n.chipfile span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.chipfile button{background:transparent;border:0;color:#8ba5bd;cursor:pointer;font:700 14px Cairo;line-height:1}\n.uperr{font:600 12px Cairo;color:var(--er);background:rgba(239,91,107,.1);border:1px solid rgba(239,91,107,.35);border-radius:10px;padding:8px 10px}\n.uperr.ok{color:var(--ok);background:rgba(46,204,143,.1);border-color:rgba(46,204,143,.35)}\n#ntext{width:100%;resize:vertical;font:600 12.5px Cairo;line-height:1.9}.modal .nbox{display:flex;flex-direction:column;max-height:92vh}.modal .nbox>.form{overflow-y:auto;flex:1 1 auto;min-height:0}.modal .nbox{max-height:92vh}.form{gap:10px}.modal .nbox>.form textarea.inp{min-height:42px}.modal .nbox>h4{padding:15px 22px 13px}.upf{padding:14px 12px}.form #covz{position:relative;border:1px dashed #29506f;border-radius:12px;padding:14px;text-align:center;background:rgba(7,21,36,.5);cursor:pointer}.form #covz:hover{border-color:var(--pr)}.form #covz input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.form #covz .upl{font:600 12.5px Cairo;color:#8ba5bd}.form #covz .upl b{color:#cfe6f5}\n</style><script src="/vendor/pdf.min.js"></script><script>window.__vkPdfWorker="/vendor/pdf.worker.min.js";</script></head><body>
+</style><style>.form input[type=file]{width:100%;max-width:100%;font:600 12px Cairo;color:#8ba5bd;background:#12293f;border:1px solid #1b3a57;border-radius:10px;padding:8px 10px;cursor:pointer}.form input[type=file]::file-selector-button{font:700 12px Cairo;color:#04202e;background:#1ab3f0;border:0;border-radius:8px;padding:7px 12px;margin-inline-end:10px;cursor:pointer;font-family:Cairo}.form input[type=file]::-webkit-file-upload-button{font:700 12px Cairo;color:#04202e;background:#1ab3f0;border:0;border-radius:8px;padding:7px 12px;margin-inline-end:10px;cursor:pointer}.form label>div{flex-wrap:wrap;min-width:0}.form label>div>div{min-width:0}.form input,.form select,.form textarea{max-width:100%}<style id="upzcss">\n.modal .nbox{max-width:620px;max-height:88vh;overflow:auto;padding:0;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55)}\n.modal .nbox>h4{margin:0;padding:18px 22px 15px;border-bottom:1px solid var(--line);font-size:17px;letter-spacing:.2px;background:linear-gradient(180deg,rgba(26,179,240,.06),transparent)}\n.modal .nbox>.form{padding:18px 22px 6px}\n.modal .nbox>.act{margin:0;padding:14px 22px 16px;border-top:1px solid var(--line);background:var(--card);position:sticky;bottom:0}\n.form label>span{font-weight:600;font-size:12.5px;letter-spacing:.2px;color:#9fb6cc}\n.form .inp{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}\n.form .inp:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 3px rgba(26,179,240,.13)}\n.upz{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:14px;display:grid;gap:10px}\n.upmodes{display:flex;gap:8px;flex-wrap:wrap}\n.upmodes button{flex:1 1 0;min-width:88px;font:700 12.5px Cairo;color:#9fb6cc;background:#0d2135;border:1px solid var(--line);border-radius:11px;padding:9px 10px;cursor:pointer;transition:.15s}\n.upmodes button:hover{border-color:#2a5f86;color:#cfe6f5}\n.upmodes button.on{background:rgba(26,179,240,.16);border-color:var(--pr);color:#eaf7ff}\n.upf{position:relative;border:1px dashed #29506f;border-radius:12px;padding:18px 14px;text-align:center;background:rgba(7,21,36,.5);cursor:pointer}\n.upf:hover{border-color:var(--pr);background:rgba(26,179,240,.06)}\n.upf input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}\n.upf .upl{font:600 12.5px Cairo;color:#8ba5bd;pointer-events:none}\n.upf .upl b{color:#cfe6f5}\n.chipfile{display:flex;align-items:center;gap:8px;background:#0d2135;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:600 12px Cairo;color:#cfe6f5;margin-top:8px}\n.chipfile span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.chipfile button{background:transparent;border:0;color:#8ba5bd;cursor:pointer;font:700 14px Cairo;line-height:1}\n.uperr{font:600 12px Cairo;color:var(--er);background:rgba(239,91,107,.1);border:1px solid rgba(239,91,107,.35);border-radius:10px;padding:8px 10px}\n.uperr.ok{color:var(--ok);background:rgba(46,204,143,.1);border-color:rgba(46,204,143,.35)}\n#ntext{width:100%;resize:vertical;font:600 12.5px Cairo;line-height:1.9}.modal .nbox{display:flex;flex-direction:column;max-height:92vh}.modal .nbox>.form{overflow-y:auto;flex:1 1 auto;min-height:0}.modal .nbox{max-height:92vh}.form{gap:10px}.modal .nbox>.form textarea.inp{min-height:42px}.modal .nbox>h4{padding:15px 22px 13px}.upf{padding:14px 12px}.form #covz{position:relative;border:1px dashed #29506f;border-radius:12px;padding:14px;text-align:center;background:rgba(7,21,36,.5);cursor:pointer}.form #covz:hover{border-color:var(--pr)}.form #covz input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.form #covz .upl{font:600 12.5px Cairo;color:#8ba5bd}.form #covz .upl b{color:#cfe6f5}\n</style><link rel="stylesheet" href="/assets/vk-resource-reports-v1.css"><script src="/assets/vk-resource-reports-v1.js"></script><script src="/vendor/pdf.min.js"></script><script>window.__vkPdfWorker="/vendor/pdf.worker.min.js";</script></head><body>
 <div class="app">
 <aside><a class="brand" href="/" title="Vektario"><img class="lg" src="/brand/vektario-logo-sm.png" alt="Vektario"><small id="sub"></small></a><nav id="nav"></nav></aside>
 <main><div class="top"><div><h1 id="h1"></h1><p id="sp"></p></div>
@@ -190,7 +190,7 @@ const stPill=u=>{const s=u.status==='active'?'active':u.status;const lb=s==='act
 const act=u=>{if(u.is_admin)return '<span class="muted" style="font-size:12px">\u2014</span>';if(u.status&&u.status!=='active')return \`<button class="btn mini" data-unban="\${u.id}" data-nm="\${esc(u.display_name||'')}">\${t().rp.unban}</button>\`;return \`<input type="number" min="1" max="365" value="3" class="inp" style="width:60px;display:inline-block" data-days="\${u.id}"> <button class="btn dg mini" data-ban="\${u.id}" data-nm="\${esc(u.display_name||'')}">\${t().rp.banBtn}</button>\`};
 return card(t().nav.users,'real',\`<div class="tools" style="margin-bottom:12px"><input type="search" id="uq" placeholder="\${U.search}" value="\${esc(UQ)}"></div><p class="muted" style="font-size:13px">\${U.tot}: \${nf(r.total)}</p><table><thead><tr><th>\${U.name}</th><th>\${U.uname}</th><th>\${U.st}</th><th>\${U.role}</th><th>\${U.joined}</th><th>\${t().rs.act}</th></tr></thead><tbody>\${items.map(u=>\`<tr><td>\${esc(u.display_name||'-')}</td><td class="muted" dir="ltr">\${esc(u.username||'-')}</td><td>\${stPill(u)}</td><td class="muted">\${u.is_admin?U.admin:U.member}</td><td class="muted" dir="ltr">\${(u.created_at||'').slice(0,10)}</td><td style="white-space:nowrap">\${act(u)}</td></tr>\`).join('')||\`<tr><td colspan="6" class="empty">\u2014</td></tr>\`}</tbody></table><div class="pager"><button class="btn" id="uprev" \${UPAGE===0?'disabled':''}>\${t().rs.prev}</button><span></span><button class="btn" id="unext" \${items.length<50?'disabled':''}>\${t().rs.next}</button></div>\`)}
 
-async function reportsView(onlyComm){if(!isAdm())return lock();const P=t().rp;const r=await rpcA('admin_reports',{});let items=(r.items||[]).filter(x=>x.target_type==='resource');const comm=(r.items||[]).filter(x=>x.target_type!=='resource');
+async function reportsView(onlyComm){if(!isAdm())return lock();if(!onlyComm)return card(t().nav.reports,"real",'<section id="vkResourceReports" aria-label="'+esc(t().nav.reports)+'"></section>');const P=t().rp;const r=await rpcA('admin_reports',{});let items=(r.items||[]).filter(x=>x.target_type==='resource');const comm=(r.items||[]).filter(x=>x.target_type!=='resource');
 if(onlyComm)items=comm;
 const open=items.filter(x=>x.status==='open').length,vis=items.filter(x=>x.resource_status==='published').length,hid=items.filter(x=>x.resource_status&&x.resource_status!=='published').length;
 const stP=s=>\`<span class="pill \${s==='open'?'p-pen':'p-info'}">\${s==='open'?P.open:esc(s)}</span>\`;
@@ -246,6 +246,7 @@ else if(k==='notify')askF(P.notify,P.notP,fld(P.what,P.whatP,1),0,v=>run(()=>rpc
 else if(k==='ban')banFlow(own,nm)};
 const supReply=id=>{const S=t().sup;askF(S.reply,S.replyP,fld(S.replyP,'',1),0,v=>run(async()=>{const r=await fetch('/api/admin/support-reply',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok()},body:JSON.stringify({id:+id,text:v.v})});if(!r.ok)throw new Error('reply '+r.status)}))};
 function bind(){
+const reportRoot=$('#vkResourceReports');if(reportRoot){if(window.VKResourceReports){const reportPost=async(path,body)=>{const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok()},body:JSON.stringify(body)});if(!r.ok){const e=new Error('request failed');e.status=r.status;const b=await r.json().catch(()=>null);e.code=b&&b.error;throw e}return r.json()};window.VKResourceReports.mount(reportRoot,{lang:L,uuid:uuid,list:args=>rpcA('admin_resource_reports',args),decide:body=>reportPost('/api/admin/resource-report-decision',body),remove:id=>reportPost('/api/admin/resource-delete',{id:id})});}else{reportRoot.textContent=L==='ar'?'تعذر تحميل البلاغات. حدّث الصفحة.':'Could not load reports. Refresh the page.';}}
 document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>rpFlow(b.dataset.rp,b));
 document.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>banFlow(b.dataset.ban,b.dataset.nm));
 document.querySelectorAll('[data-unban]').forEach(b=>b.onclick=()=>unbanFlow(b.dataset.unban,b.dataset.nm));
@@ -289,7 +290,7 @@ $('#ems').disabled=true;$('#emmsg').textContent=S.wr;
 try{const res=await fetch('/api/admin/resource-edit',{method:'POST',headers:{Authorization:'Bearer '+(await freshTok()||'')},body:fd});let j={};try{j=await res.json()}catch(e){}if(!res.ok){$('#emmsg').textContent=S.er+' \xB7 '+((j&&j.error)||res.status);$('#ems').disabled=false;return}
 const kb=Math.round(((j&&j.added_bytes)||0)/1024);$('#emmsg').textContent=S.ok+' \xB7 +'+kb+' KB';setTimeout(()=>{md.classList.remove('on');DATA=null;render()},1000)}catch(e){$('#emmsg').textContent=String(e.message||e);$('#ems').disabled=false}}
 md.classList.add('on');}
-function vkSlug(s){return String(s||'prompt').trim().replace(/[^\w\u0600-\u06FF-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'prompt';}
+function vkSlug(s){return String(s||'prompt').trim().replace(/[^\\w\u0600-\u06FF-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'prompt';}
 function vkPromptPdf(title,text){
   var W=1240,H=1754,ML=110,MR=110,MT=120,MB=110,LH=44,FS=26;
   var c=document.createElement('canvas');c.width=W;c.height=H;
@@ -297,12 +298,12 @@ function vkPromptPdf(title,text){
   var font='600 '+FS+'px Cairo, "Noto Sans", sans-serif';
   x.font=font;
   var maxW=W-ML-MR;
-  var paras=String(text).replace(/\r\n/g,'\n').split('\n');
+  var paras=String(text).replace(/\\r\\n/g,'\\n').split('\\n');
   var lines=[];
   for(var pi=0;pi<paras.length;pi++){
     var p=paras[pi];
     if(!p.trim()){lines.push('');continue;}
-    var words=p.split(/\s+/),cur='';
+    var words=p.split(/\\s+/),cur='';
     for(var wi=0;wi<words.length;wi++){
       var t=cur?cur+' '+words[wi]:words[wi];
       if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[wi];}
@@ -343,31 +344,31 @@ function vkPromptPdf(title,text){
   for(var k=0;k<imgs.length;k++){
     pageObjs[pageIds[k]]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 '+imgIds[k]+' 0 R >> >> /Contents '+contentIds[k]+' 0 R >>';
     var stream='q 595 0 0 842 0 0 cm /Im0 Do Q';
-    contentObjs[contentIds[k]]='<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream';
+    contentObjs[contentIds[k]]='<< /Length '+stream.length+' >>\\nstream\\n'+stream+'\\nendstream';
     imgObjs[imgIds[k]]={dict:'<< /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ',data:bin(imgs[k])};
   }
   var out=[],offsets=[],pos=0;
   function push(str){out.push(str);pos+=str.length;}
   function pushBytes(u8){out.push(u8);pos+=u8.length;}
-  push('%PDF-1.4\n');
+  push('%PDF-1.4\\n');
   var total=next-1;
   for(var n=1;n<=total;n++){
     offsets[n]=pos;
-    if(n<=2)push(n+' 0 obj\n'+objs[n-1]+'\nendobj\n');
-    else if(pageObjs[n])push(n+' 0 obj\n'+pageObjs[n]+'\nendobj\n');
-    else if(contentObjs[n])push(n+' 0 obj\n'+contentObjs[n]+'\nendobj\n');
+    if(n<=2)push(n+' 0 obj\\n'+objs[n-1]+'\\nendobj\\n');
+    else if(pageObjs[n])push(n+' 0 obj\\n'+pageObjs[n]+'\\nendobj\\n');
+    else if(contentObjs[n])push(n+' 0 obj\\n'+contentObjs[n]+'\\nendobj\\n');
     else if(imgObjs[n]){
       var o=imgObjs[n];
-      push(n+' 0 obj\n'+o.dict+o.data.length+' >>\nstream\n');
+      push(n+' 0 obj\\n'+o.dict+o.data.length+' >>\\nstream\\n');
       pushBytes(o.data);
-      push('\nendstream\nendobj\n');
+      push('\\nendstream\\nendobj\\n');
     }
   }
   var xrefPos=pos;
-  var xref='xref\n0 '+total+'\n0000000000 65535 f \n';
-  for(var n2=1;n2<=total;n2++)xref+=('0000000000'+offsets[n2]).slice(-10)+' 00000 n \n';
+  var xref='xref\\n0 '+total+'\\n0000000000 65535 f \\n';
+  for(var n2=1;n2<=total;n2++)xref+=('0000000000'+offsets[n2]).slice(-10)+' 00000 n \\n';
   push(xref);
-  push('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF');
+  push('trailer\\n<< /Size '+total+' /Root 1 0 R >>\\nstartxref\\n'+xrefPos+'\\n%%EOF');
   var parts=[],len=0;
   for(var i3=0;i3<out.length;i3++){var p=out[i3];if(typeof p==='string'){var e=new TextEncoder().encode(p);parts.push(e);len+=e.length;}else{parts.push(p);len+=p.length;}}
   var all=new Uint8Array(len),off=0;
@@ -395,7 +396,7 @@ async function vkPdfText(file){
     if(line)out.push(line);
     if(p<doc.numPages)out.push('');
   }
-  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  return out.join('\\n').replace(/\\n{3,}/g,'\\n\\n').trim();
 }
 async function createFlow(){const AR=L==='ar';
 const S=AR?{t:'إضافة مورد',ti:'العنوان',da:'الوصف بالعربي',den:'الوصف بالإنجليزي',ct:'التصنيف',cv:'صورة المعاينة (اختياري)',fl:'الملف',hint:'الملف وصورة المعاينة بيترفعوا على المستودع (GitHub) وبينزلوا من نفس زر التحميل. المورد الجديد بيبدأ «قيد المراجعة» لحد ما تنشره من طلبات الرفع.',cr:'إنشاء',cn:'إلغاء',wr:'جاري الإنشاء…',ok:'تم الإنشاء · قيد المراجعة',er:'فشل الإنشاء',need:'العنوان والتصنيف وملف واحد على الأقل مطلوبين.',noimg:'صورة المعاينة لازم تكون PNG أو JPG أو WebP.',pick:'اختر ملف',drop:'اسحب الملف هنا أو اضغط للاختيار',phint:'البرومبت بيتحفظ زي ما هو بالظبط. لو اخترت PDF بنقرا النص ونوريه لك تراجعه قبل الحفظ، وبعدها المنصة بتعمل TXT و PDF من النص اللي وافقت عليه.',textph:'اكتب نص البرومبت هنا كما هو',mTxt:'ملف TXT',mPdf:'ملف PDF',mText:'كتابة النص',badpdf:'مقدرناش نقرا نص الـ PDF ده. الصق النص في الصندوق تحت.',reading:'بنقرا نص الـ PDF…',needtxt:'اختار ملف TXT الأول.',needpdf:'اختار ملف PDF الأول.',needtext:'اكتب نص البرومبت الأول.',confirm:'راجع النص اللي اتقرا من الـ PDF وعدّله لو محتاج، وبعدها اضغط إنشاء.'}:{t:'Add resource',ti:'Title',da:'Description (Arabic)',den:'Description (English)',ct:'Category',cv:'Preview image (optional)',fl:'File',hint:'The file and the preview image go to the repository (GitHub) and download from the same button. A new resource starts as pending review until you publish it from upload requests.',cr:'Create',cn:'Cancel',wr:'Creating…',ok:'Created · pending review',er:'Create failed',need:'Title, category and at least one file are required.',noimg:'The preview must be PNG, JPG or WebP.',pick:'Choose file',drop:'Drop the file here or click to choose',phint:'A prompt is stored exactly as written. Choose a PDF and the text is read out for you to review before saving; the TXT and PDF are then built from the text you approved.',textph:'Type the prompt text exactly as it should be stored',mTxt:'TXT file',mPdf:'PDF file',mText:'Type text',badpdf:'That PDF could not be read. Paste the text into the box below.',reading:'Reading the PDF…',needtxt:'Choose a TXT file first.',needpdf:'Choose a PDF file first.',needtext:'Type the prompt first.',confirm:'Review the text read from the PDF, fix it if needed, then press Create.'};
@@ -430,8 +431,8 @@ $('#nchipx').onclick=function(ev){ev.preventDefault();chosen=null;$('#nfile').va
 $('#nfile').onchange=async function(){
   var f=this.files&&this.files[0];if(!f){return}
   var p=isPrompt();
-  if(p&&upMode==='txt'&&!/\.txt$/i.test(f.name)){err(S.needtxt);chosen=null;paint();return}
-  if(p&&upMode==='pdf'&&!/\.pdf$/i.test(f.name)){err(S.needpdf);chosen=null;paint();return}
+  if(p&&upMode==='txt'&&!/\\.txt$/i.test(f.name)){err(S.needtxt);chosen=null;paint();return}
+  if(p&&upMode==='pdf'&&!/\\.pdf$/i.test(f.name)){err(S.needpdf);chosen=null;paint();return}
   chosen=f;pdfText=null;err('');paint();
   if(p&&upMode==='pdf'){
     pdfBusy=true;err(S.reading,true);
@@ -462,7 +463,7 @@ if(isPrompt()){
   files=[chosen];
 }
 if(!tv||!files.length){$('#nmsg').textContent=S.need;return}
-const cv=$('#ncover').files[0];if(cv&&!/^image\/(png|jpeg|webp)$/.test(cv.type)){$('#nmsg').textContent=S.noimg;return}
+const cv=$('#ncover').files[0];if(cv&&!/^image\\/(png|jpeg|webp)$/.test(cv.type)){$('#nmsg').textContent=S.noimg;return}
 const fd=new FormData();fd.append('title',tv);fd.append('category',ct);if(da)fd.append('description_ar',da);if(dn)fd.append('description_en',dn);if(cv)fd.append('cover',cv);files.forEach(f=>fd.append('files',f,f.name));
 $('#ns').disabled=true;$('#nmsg').textContent=S.wr;
 try{const res=await fetch('/api/admin/resource-create',{method:'POST',headers:{Authorization:'Bearer '+(await freshTok()||'')},body:fd});let j={};try{j=await res.json()}catch(e){}if(!res.ok){$('#nmsg').textContent=S.er+' · '+((j&&j.error)||res.status);$('#ns').disabled=false;return}

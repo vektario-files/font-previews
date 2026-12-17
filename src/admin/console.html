@@ -103,7 +103,7 @@ select option{background:#0d1f31;color:#e8f2fb}
 .uperr{font:600 12px Cairo;color:var(--er);background:rgba(239,91,107,.1);border:1px solid rgba(239,91,107,.35);border-radius:10px;padding:8px 10px}
 .uperr.ok{color:var(--ok);background:rgba(46,204,143,.1);border-color:rgba(46,204,143,.35)}
 #ntext{width:100%;resize:vertical;font:600 12.5px Cairo;line-height:1.9}.modal .nbox{display:flex;flex-direction:column;max-height:92vh}.modal .nbox>.form{overflow-y:auto;flex:1 1 auto;min-height:0}.modal .nbox{max-height:92vh}.form{gap:10px}.modal .nbox>.form textarea.inp{min-height:42px}.modal .nbox>h4{padding:15px 22px 13px}.upf{padding:14px 12px}.form #covz{position:relative;border:1px dashed #29506f;border-radius:12px;padding:14px;text-align:center;background:rgba(7,21,36,.5);cursor:pointer}.form #covz:hover{border-color:var(--pr)}.form #covz input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.form #covz .upl{font:600 12.5px Cairo;color:#8ba5bd}.form #covz .upl b{color:#cfe6f5}
-</style><script src="/vendor/pdf.min.js"></script><script>window.__vkPdfWorker="/vendor/pdf.worker.min.js";</script></head><body>
+</style><link rel="stylesheet" href="/assets/vk-resource-reports-v1.css"><script src="/assets/vk-resource-reports-v1.js"></script><script src="/vendor/pdf.min.js"></script><script>window.__vkPdfWorker="/vendor/pdf.worker.min.js";</script></head><body>
 <div class="app">
 <aside><a class="brand" href="/" title="Vektario"><img class="lg" src="/brand/vektario-logo-sm.png" alt="Vektario"><small id="sub"></small></a><nav id="nav"></nav></aside>
 <main><div class="top"><div><h1 id="h1"></h1><p id="sp"></p></div>
@@ -448,7 +448,7 @@ return `<p class="muted" style="font-size:13px">${U.tot}: ${nf(r.total)}</p><tab
 async function refreshUsers(){const el=$('#ulist');if(!el)return;const seq=String((+(el.dataset.seq||0))+1);el.dataset.seq=seq;
 try{const h=await usersList();if(!el.isConnected||el.dataset.seq!==seq)return;el.innerHTML=h;bind()}catch(e){}}
 
-async function reportsView(onlyComm){if(!isAdm())return lock();const P=t().rp;const r=await rpcA('admin_reports',{});let items=(r.items||[]).filter(x=>x.target_type==='resource');const comm=(r.items||[]).filter(x=>x.target_type!=='resource');
+async function reportsView(onlyComm){if(!isAdm())return lock();if(!onlyComm)return card(t().nav.reports,"real",'<section id="vkResourceReports" aria-label="'+esc(t().nav.reports)+'"></section>');const P=t().rp;const r=await rpcA('admin_reports',{});let items=(r.items||[]).filter(x=>x.target_type==='resource');const comm=(r.items||[]).filter(x=>x.target_type!=='resource');
 if(onlyComm)items=comm;
 const open=items.filter(x=>x.status==='open').length,vis=items.filter(x=>x.resource_status==='published').length,hid=items.filter(x=>x.resource_status&&x.resource_status!=='published').length;
 const stP=s=>`<span class="pill ${s==='open'?'p-pen':'p-info'}">${s==='open'?P.open:esc(s)}</span>`;
@@ -504,6 +504,7 @@ else if(k==='notify')askF(P.notify,P.notP,fld(P.what,P.whatP,1),0,v=>run(()=>rpc
 else if(k==='ban')banFlow(own,nm)};
 const supReply=id=>{const S=t().sup;askF(S.reply,S.replyP,fld(S.replyP,'',1),0,v=>run(async()=>{const r=await fetch('/api/admin/support-reply',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok()},body:JSON.stringify({id:+id,text:v.v})});if(!r.ok)throw new Error('reply '+r.status)}))};
 function bind(){
+const reportRoot=$('#vkResourceReports');if(reportRoot){if(window.VKResourceReports){const reportPost=async(path,body)=>{const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok()},body:JSON.stringify(body)});if(!r.ok){const e=new Error('request failed');e.status=r.status;const b=await r.json().catch(()=>null);e.code=b&&b.error;throw e}return r.json()};window.VKResourceReports.mount(reportRoot,{lang:L,uuid:uuid,list:args=>rpcA('admin_resource_reports',args),decide:body=>reportPost('/api/admin/resource-report-decision',body),remove:id=>reportPost('/api/admin/resource-delete',{id:id})});}else{reportRoot.textContent=L==='ar'?'تعذر تحميل البلاغات. حدّث الصفحة.':'Could not load reports. Refresh the page.';}}
 document.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>setPeriod(b.dataset.pd));
 document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>rpFlow(b.dataset.rp,b));
 document.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>banFlow(b.dataset.ban,b.dataset.nm));

@@ -28,7 +28,7 @@ import {
   UserRound,
 } from "lucide-react";
 
-import { ContentTools } from "@/components/admin/ContentTools";
+import { ResourceReportMenu } from "@/components/library/ResourceReportMenu";
 import { ResourceDownload } from "@/components/admin/ResourceDownload";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { UserAvatar } from "@/components/community/parts";
@@ -203,8 +203,7 @@ function ResourceDetails() {
 
         <div className="mt-5 flex flex-wrap items-start justify-between gap-3">
           <h1 className="min-w-0 flex-1 text-xl font-extrabold sm:text-2xl">{r.title}</h1>
-          {/* The owner sees report/remove controls on their own resource. */}
-          {r.ownerId && <ContentTools type="resource" id={r.id} />}
+          {r.ownerId && <ResourceReportMenu resourceId={r.id} resourceTitle={r.title} />}
           <div className="flex flex-wrap items-center gap-1.5">
             <span className={statChip}>
               <Download className="h-3.5 w-3.5" />
