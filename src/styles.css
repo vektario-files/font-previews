@@ -237,6 +237,25 @@
   animation: pulse-soft 2.4s ease-in-out infinite;
 }
 
+/* Vektario AI: three dots while the reply is on its way. Each dot rises and
+   brightens in turn, so the wave reads as someone typing rather than as a
+   generic spinner. The bubble keeps a text line's height, so nothing moves when
+   the first token replaces it. */
+@keyframes vai-typing {
+  0%, 62%, 100% { transform: translateY(0) scale(0.88); opacity: 0.4; }
+  30% { transform: translateY(-4px) scale(1); opacity: 1; }
+}
+.vai-dots > .vai-dot {
+  animation: vai-typing 1.25s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+  box-shadow: 0 0 6px rgba(26, 179, 240, 0.45);
+}
+.vai-dots > .vai-dot:nth-child(3) { animation-delay: 0.16s; }
+.vai-dots > .vai-dot:nth-child(4) { animation-delay: 0.32s; }
+@media (prefers-reduced-motion: reduce) {
+  .vai-dots > .vai-dot { animation: none; opacity: 0.7; transform: none; }
+}
+
 @keyframes fade-in-up {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }

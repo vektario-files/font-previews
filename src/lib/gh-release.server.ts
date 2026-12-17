@@ -1,3 +1,5 @@
+import { dualAssetWriteEnabled, verifyAndMirrorGitHubAsset } from "./dual-assets.server";
+
 /**
  * The library's file store: GitHub release assets, ported verbatim from the
  * production worker (034a6ed1, __vkAdminHandle in index.mjs).
@@ -149,16 +151,16 @@ async function createRelease(repo: string, tag: string, name: string): Promise<n
 }
 
 /** One asset's own metadata (name and size as GitHub stored it, not as a client claimed). */
-export async function ghAssetInfo(assetId: number | string): Promise<{ id: number; name: string; size: number } | null> {
+export async function ghAssetInfo(assetId: number | string): Promise<{ id: number; name: string; size: number; digest?: string } | null> {
   const s = sbEnv();
   if (!s.gh) return null;
   const r = await fetch(`https://api.github.com/repos/${s.repo}/releases/assets/${assetId}`, {
     headers: ghHeaders(),
   });
   if (!r.ok) return null;
-  const j = (await r.json()) as { id?: number; name?: string; size?: number };
+  const j = (await r.json()) as { id?: number; name?: string; size?: number; digest?: string };
   if (!j?.id) return null;
-  return { id: Number(j.id), name: String(j.name || ""), size: Number(j.size || 0) };
+  return { id: Number(j.id), name: String(j.name || ""), size: Number(j.size || 0), digest: j.digest };
 }
 
 export async function ghUpload(
@@ -186,7 +188,21 @@ export async function ghUpload(
     },
   );
   if (!r.ok) throw new Error("gh upload " + r.status);
-  return (await r.json()) as { id: number; size: number };
+  const asset = (await r.json()) as { id: number; size: number };
+  if (dualAssetWriteEnabled()) {
+    try {
+      if (!(buf instanceof Blob) && !(buf instanceof ArrayBuffer) && !(buf instanceof Uint8Array))
+        throw new Error("Backup source must have replayable bytes");
+      await verifyAndMirrorGitHubAsset(svc, s, asset.id, buf);
+    } catch (error) {
+      // Do not attach an unverified single-store asset to a resource. Roll back
+      // GitHub's new asset; a content-addressed GitLab object can be reused safely.
+      const cleanup = await ghDelete(asset.id);
+      if (cleanup !== 204 && cleanup !== 404) console.error("Unattached asset cleanup failed", asset.id, cleanup);
+      throw error;
+    }
+  }
+  return asset;
 }
 
 /** Which signed-in user this token belongs to, or "" when it is not a valid session. */

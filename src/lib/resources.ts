@@ -12,6 +12,9 @@ export type ResourceCategory =
   | "Illustrations"
   | "Presets"
   | "Prompts"
+  // Arabic calligraphy pieces: licensed source artwork, cleaned and published
+  // as transparent PNGs. Stored as an ASCII slug like every other category.
+  | "Calligraphy"
   | "png";
 
 export interface Resource {
@@ -58,6 +61,10 @@ export const CATEGORIES: ResourceCategory[] = [
   // sample image). They are a real category in the database, so the library
   // needs an entry for them or they can only be reached through "all".
   "Prompts",
+  // Arabic calligraphy. Empty until the first piece is published, and the
+  // sidebar only lists categories that hold something, so nothing appears
+  // before then.
+  "Calligraphy",
   // Raw transparent PNG cut-outs. The deployed build lists this category, and
   // it is excluded from "all" on purpose, so it is listed here too.
   "png",
@@ -73,6 +80,7 @@ export const CATEGORY_AR: Record<ResourceCategory, string> = {
   Illustrations: "رسومات",
   Presets: "بريستات",
   Prompts: "برومبتات",
+  Calligraphy: "مخطوطات",
   // Live build labels this category with the raw key, so it stays as-is.
   png: "png",
 };

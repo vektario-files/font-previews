@@ -104,7 +104,7 @@ const ar = {
   "lib.type": "الصيغة",
   "lib.category": "التصنيف",
   "lib.description": "الوصف",
-  "lib.download": "تحميل المورد",
+  "lib.download": "تحميل",
   "lib.preview": "معاينة",
   "lib.sort.oldest": "الأقدم",
   "lib.sort.likes": "الأكثر إعجابًا",
@@ -141,15 +141,19 @@ const ar = {
   "vai.send": "إرسال",
   "vai.upload": "رفع صورة",
   "vai.remove": "إزالة الصورة",
-  "vai.thinking": "Vektario بيفكر...",
-  "vai.error": "حصلت مشكلة وأنا بحاول أرد عليك 😅 جرّب تبعت الرسالة تاني.",
+  "vai.thinking": "فيكتاريو بيفكر…",
+  "vai.error": "حصلت مشكلة وأنا برد عليك 😅 جرّب تبعت الرسالة تاني.",
+  "vai.timeout": "الرد اتأخر أكتر من اللازم فوقفت الانتظار عشان ما أسيبكش مستني. جرّب تبعت الرسالة تاني.",
   "vai.retry": "إعادة المحاولة",
   "vai.copy": "نسخ الرد",
+  "vai.react": "إضافة إيموجي",
+  "vai.reacted": "الإيموجي بتاعك",
+  "vai.reactErr": "مش قادر أحفظ الإيموجي دلوقتي. جرّب تاني.",
   "vai.copied": "تم نسخ الرد",
   "vai.copyPrompt": "نسخ الـPrompt",
   "vai.promptCopied": "تم النسخ",
-  "vai.imgTooLarge": "الصورة كبيرة جدًا، الحد الأقصى 8 ميجابايت.",
-  "vai.imgOnly": "الملف المرفوع لازم يكون صورة.",
+  "vai.imgTooLarge": "الصورة كبيرة أوي، أقصى حجم 8 ميجابايت.",
+  "vai.imgOnly": "الملف اللي رفعته لازم يكون صورة.",
   "vai.you": "أنت",
   "vai.noteImg": "Vektario يحلل الصور ولا يقوم بتوليدها.",
 
@@ -462,7 +466,7 @@ const en: Record<keyof typeof ar, string> = {
   "lib.type": "Format",
   "lib.category": "Category",
   "lib.description": "Description",
-  "lib.download": "Download resource",
+  "lib.download": "Download",
   "lib.preview": "Preview",
   "lib.sort.oldest": "Oldest",
   "lib.sort.likes": "Most liked",
@@ -501,8 +505,12 @@ const en: Record<keyof typeof ar, string> = {
   "vai.remove": "Remove image",
   "vai.thinking": "Vektario is thinking...",
   "vai.error": "Something went wrong while replying 😅 Try sending your message again.",
+  "vai.timeout": "That reply took too long, so I stopped waiting. Try sending it again.",
   "vai.retry": "Retry",
   "vai.copy": "Copy reply",
+  "vai.react": "Add a reaction",
+  "vai.reacted": "Your reaction",
+  "vai.reactErr": "Could not save the reaction. Try again.",
   "vai.copied": "Reply copied",
   "vai.copyPrompt": "Copy prompt",
   "vai.promptCopied": "Copied",
@@ -729,6 +737,12 @@ const en: Record<keyof typeof ar, string> = {
 };
 
 export type TKey = keyof typeof ar;
+
+/** A translator bound to one language, for a surface that must not follow the
+ *  site toggle (the Vektario AI chat is Arabic always). */
+export function tFor(lang: Lang) {
+  return (key: TKey): string => DICT[lang][key] ?? DICT.ar[key] ?? key;
+}
 
 const DICT: Record<Lang, Record<TKey, string>> = { ar, en };
 

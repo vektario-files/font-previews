@@ -23,6 +23,8 @@ export type VectorStreamEvent =
   | { type: "part-end" }
   | { type: "sources"; sources: VectorSource[] }
   | { type: "done" }
+  | { type: "meta"; finish: string; rounds: number; chars: number }
+  | { type: "reaction"; emoji: string }
   | { type: "error"; status?: number; message: string };
 
 const OPEN_PREFIX = "<vector-part";

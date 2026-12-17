@@ -568,9 +568,8 @@ function LibraryPage() {
   };
 
   const savedLabel = lang === "ar" ? "المحفوظات" : "Saved";
-  // Every category the upload form offers is filterable, even before it holds
-  // anything: an empty shelf with a name is clearer than a missing one.
-  const visibleCategories = CATEGORIES;
+  // Both layouts use catalog counts, not the current search result.
+  const visibleCategories = CATEGORIES.filter((c) => (catCounts[c] ?? 0) > 0);
 
   return (
     <div className="relative mx-auto max-w-4xl px-4 pb-20 pt-10 xl:max-w-6xl xl:px-8 2xl:max-w-[96rem]">

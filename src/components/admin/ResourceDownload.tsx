@@ -25,15 +25,6 @@ export function ResourceDownload({ resource: r }: { resource: Resource }) {
   const isFormatPair =
     txtFiles.length > 0 && pdfFiles.length > 0 && txtFiles.length + pdfFiles.length === files.length;
 
-  /* The button name follows the files the resource carries, never its type
-     label: a resource holding one format says which format it is. A mixed set
-     that is not a TXT+PDF pair has no single name, so it stays generic. */
-  const extOf = (name: string) => {
-    const m = /\.([A-Za-z0-9]{1,6})$/.exec(name);
-    return m ? m[1].toUpperCase() : "";
-  };
-  const exts = [...new Set(files.map((f) => extOf(f.name)).filter(Boolean))];
-  const singleFormat = !isFormatPair && exts.length === 1 ? exts[0] : "";
 
   const run = async (list: ResFile[], key: string) => {
     if (!requireAuth()) return;
@@ -110,13 +101,7 @@ export function ResourceDownload({ resource: r }: { resource: Resource }) {
   return (
     <Button className="w-full" disabled={!!busy || !files.length} onClick={() => void run(files, 'all')}>
       {busy ? <Loader2 className="animate-spin" /> : <Download />}
-      {singleFormat
-        ? ar
-          ? `تحميل ${singleFormat}`
-          : `Download ${singleFormat}`
-        : ar
-          ? 'تحميل المورد'
-          : 'Download resource'}
+      {ar ? 'تحميل' : 'Download'}
     </Button>
   );
 }

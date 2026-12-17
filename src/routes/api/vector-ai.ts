@@ -22,6 +22,17 @@ const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai";
 // The model the live worker runs. The GEMINI_MODEL secret can override it without
 // a code change; unset, this is what production uses.
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+/** Room for a long answer, and up to three automatic carry-on turns when the
+ *  provider stops at the cap instead of ending the reply. */
+const MAX_OUTPUT_TOKENS = 8192;
+const MAX_CONTINUATIONS = 3;
+
+/** True when the text stops on a bare letter, i.e. mid-word. A reply that ends
+ *  that way was cut, whatever finish reason the provider reported. */
+function endsMidWord(text: string): boolean {
+  const trimmed = text.replace(/\s+$/, "");
+  return /[\u0600-\u06FFa-zA-Z]$/.test(trimmed);
+}
 
 /** Per-user allowance, enforced by the vector_ai_check RPC. */
 const USER_PER_MINUTE = 5;
@@ -62,14 +73,14 @@ function friendlyMessage(error: { status: number; message: string }, lang: "ar" 
   if (error.status === 429)
     return en
       ? "Vektario AI is under heavy load right now. Please try again in a moment."
-      : "Vektario AI عليه ضغط كبير دلوقتي. جرّب تاني بعد لحظات.";
+      : "فيكتاريو AI عليه ضغط كبير دلوقتي. جرّب تاني بعد لحظات.";
   if (error.status === 503 || error.status >= 500)
     return en
       ? "Vektario AI is under heavy load right now. Please try again in a moment."
-      : "Vektario AI عليه ضغط كبير دلوقتي. جرّب تاني بعد لحظات.";
+      : "فيكتاريو AI عليه ضغط كبير دلوقتي. جرّب تاني بعد لحظات.";
   return en
     ? "Sorry, Vektario AI couldn't complete your request. Please try again."
-    : "عذرًا، Vektario AI ماقدرش يكمل طلبك. حاول مرة تانية.";
+    : "عذرًا، فيكتاريو AI مقدرش يكمل طلبك. جرّب تاني.";
 }
 
 export const Route = createFileRoute("/api/vector-ai")({
@@ -243,27 +254,16 @@ export const Route = createFileRoute("/api/vector-ai")({
           }
           return message.role === "user"
             ? { role: "user", content: message.content }
-            : { role: "assistant", content: message.content };
+            : {
+                role: "assistant",
+                content: message.reaction
+                  ? `${message.content}\n\n[المستخدم حط رياكشن ${message.reaction} على الرد ده]`
+                  : message.content,
+              };
         });
 
         // Gemini via its OpenAI-compatible endpoint; key stays server-side.
         const provider = createOpenAI({ baseURL: GEMINI_URL, apiKey: key });
-
-        // streamText reports provider failures through onError and then ends textStream quietly,
-        // so keep the real error and forward it as a terminal event instead of an empty reply.
-        let streamFailure: { status: number; message: string } | null = null;
-        const result = streamText({
-          model: provider.chat(modelName),
-          system,
-          messages,
-          abortSignal: request.signal,
-          maxRetries: 1,
-          onError: ({ error }) => {
-            const safeError = safeGatewayError(error);
-            streamFailure = safeError;
-            console.error("Vektario AI stream error:", safeError.status, safeError.message);
-          },
-        });
 
         const encoder = new TextEncoder();
         const encodeEvent = (event: VectorStreamEvent) =>
@@ -275,11 +275,70 @@ export const Route = createFileRoute("/api/vector-ai")({
                 controller.enqueue(encodeEvent(event)),
               );
               let answer = "";
-              for await (const delta of result.textStream) {
-                answer += delta;
-                parser.push(delta);
+              let convo = messages;
+              let lastFinish = "unknown";
+              let rounds = 0;
+              let failure: { status: number; message: string } | null = null;
+              // A reply must finish. Gemini stops at its output cap and reports
+              // finishReason "length"; that used to end the reply mid-word and the
+              // client showed it as a complete answer. Now the partial answer goes
+              // back to the model with a "carry on" turn, up to MAX_CONTINUATIONS
+              // rounds, so a long answer arrives whole.
+              for (let round = 0; round <= MAX_CONTINUATIONS; round++) {
+                // streamText reports provider failures through onError and then ends
+                // textStream quietly, so keep the real error and forward it as a
+                // terminal event instead of an empty reply.
+                let roundFailure: { status: number; message: string } | null = null;
+                const result = streamText({
+                  model: provider.chat(modelName),
+                  system,
+                  messages: convo,
+                  abortSignal: request.signal,
+                  maxRetries: 1,
+                  maxOutputTokens: MAX_OUTPUT_TOKENS,
+                  onError: ({ error }) => {
+                    const safeError = safeGatewayError(error);
+                    roundFailure = safeError;
+                    console.error("Vektario AI stream error:", safeError.status, safeError.message);
+                  },
+                });
+                for await (const delta of result.textStream) {
+                  answer += delta;
+                  parser.push(delta);
+                }
+                const roundErr = roundFailure as { status: number; message: string } | null;
+                if (roundErr) {
+                  failure = roundErr;
+                  break;
+                }
+                const finish = await result.finishReason;
+                lastFinish = String(finish);
+                rounds = round + 1;
+                console.log("Vektario AI round", round, "finishReason", finish, "chars", answer.length);
+                if (request.signal.aborted) break;
+                // Two ways a reply stops early: the provider hits the output cap
+                // ("length"), or its stream ends while the last word is still being
+                // written. Both used to reach the reader as a finished answer.
+                // Gemini's OpenAI-compatible stream often ends without a finish
+                // reason at all ("interrupted"), and sometimes ends mid-word. Only a
+                // clean "stop" is a finished answer; anything else is carried on.
+                const clean = finish === "stop";
+                const cut = !clean || endsMidWord(answer);
+                if (!cut) break;
+                if (round === MAX_CONTINUATIONS) break;
+                console.log("Vektario AI continuing after", String(finish), "round", round);
+                const carryOn: ModelMessage[] = [
+                  { role: "assistant", content: answer },
+                  {
+                    role: "user",
+                    content:
+                      input.lang === "en"
+                        ? "Continue exactly where you stopped. Do not repeat anything and do not start over."
+                        : "كمّل من حيث وقفت بالظبط. متكررش أي حاجة ومتبدأش من الأول.",
+                  },
+                ];
+                convo = [...convo, ...carryOn];
               }
-              const failure = streamFailure as { status: number; message: string } | null;
               if (failure && !request.signal.aborted) {
                 controller.enqueue(
                   encodeEvent({
@@ -288,8 +347,35 @@ export const Route = createFileRoute("/api/vector-ai")({
                     message: friendlyMessage(failure, input.lang),
                   }),
                 );
+              } else if (!answer.trim()) {
+                // Nothing came back and nothing failed: say so instead of closing
+                // an empty reply the reader would show as a blank answer.
+                console.error("Vektario AI empty reply", lastFinish, rounds);
+                controller.enqueue(
+                  encodeEvent({
+                    type: "error",
+                    status: 502,
+                    message: friendlyMessage({ status: 502, message: "" }, input.lang),
+                  }),
+                );
               } else {
+                // The assistant may close its reply with <react>😄</react>: that is
+                // its own reaction on the user's message, not part of the answer.
+                const reactMatch = answer.match(/<react>\s*([^<]{1,8}?)\s*<\/react>/);
+                if (reactMatch) {
+                  controller.enqueue(encodeEvent({ type: "reaction", emoji: reactMatch[1] }));
+                  answer = answer.replace(/<react>[\s\S]*?<\/react>/g, "").trimEnd();
+                }
                 parser.finish();
+                // What the provider actually said, for the client and for logs.
+                controller.enqueue(
+                  encodeEvent({
+                    type: "meta",
+                    finish: lastFinish,
+                    rounds,
+                    chars: answer.length,
+                  } as VectorStreamEvent),
+                );
                 // Only the items the model actually named, and only from the
                 // search result, so a card always opens the resource it names.
                 const cited = citedHits(answer, hits);

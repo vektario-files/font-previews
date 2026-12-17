@@ -62,7 +62,7 @@ const CSP = [
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://accounts.google.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: blob: https://*.githubusercontent.com https://*.googleusercontent.com https://i.ytimg.com https://avatars.githubusercontent.com",
+  "img-src 'self' data: blob: https://*.supabase.co https://*.githubusercontent.com https://*.googleusercontent.com https://i.ytimg.com https://avatars.githubusercontent.com",
   "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com https://accounts.google.com",
   "frame-src https://challenges.cloudflare.com https://accounts.google.com",
   "worker-src 'self' blob:",

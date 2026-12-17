@@ -75,7 +75,7 @@ export const Route = createFileRoute("/api/admin/resource-edit")({
           if (cover instanceof File && cover.size > 0) {
             if (cover.size > 20971520) return json({ error: "cover too large (max 20 MB)" }, 413);
             if (!/^image\//.test(cover.type || "")) return json({ error: "cover must be an image" }, 415);
-            const asset = await ghUpload(`cover-${id.slice(0, 8)}-${cover.name || "image.png"}`, await cover.arrayBuffer(), cover.type || "image/png");
+            const asset = await ghUpload(`cover-${id.slice(0, 8)}-${cover.name || "image.png"}`, cover, cover.type || "image/png");
             patch.preview_path = `/api/vk-cover?a=${asset.id}&r=${id}`;
             out.cover = { asset_id: asset.id, size: asset.size, url: patch.preview_path };
             out.added_bytes = (out.added_bytes as number) + (asset.size || 0);
@@ -85,7 +85,7 @@ export const Route = createFileRoute("/api/admin/resource-edit")({
           const file = fd.get("file");
           if (file instanceof File && file.size > 0) {
             if (file.size > FILE_MAX_BYTES) return json({ error: "file too large (max 250 MB)" }, 413);
-            const asset = await ghUpload(file.name || "file", await file.arrayBuffer(), file.type || "application/octet-stream");
+            const asset = await ghUpload(file.name || "file", file, file.type || "application/octet-stream");
             const path = "gh:" + asset.id;
             const fpatch = {
               name: file.name || "file",

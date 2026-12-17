@@ -17,9 +17,10 @@ import { createFileRoute } from '@tanstack/react-router';
 import type {} from '@tanstack/react-start';
 
 import { jsonResponse } from '@/lib/api-response';
-import { sbEnv, svc } from '@/lib/gh-release.server';
+import { ghAssetInfo, sbEnv, svc } from '@/lib/gh-release.server';
 import { ghIds } from '@/lib/upload-parts';
 import { gitlabDownload } from '@/lib/gitlab-files.server';
+import { downloadVerifiedReplica, dualAssetWriteEnabled, findReplica } from '@/lib/dual-assets.server';
 import { FILE_RECORDS } from "@/lib/file-records.generated";
 
 /** ASCII fallback for the plain `filename=` part; the real name goes in filename*. */
@@ -254,16 +255,24 @@ export const Route = createFileRoute('/api/resource-download')({
           return new Response(up.body, { status: 200, headers: hu });
         }
 
-        // The library's files live on GitLab now. Try that first, and only when
-        // the row is a release-asset path (the ones that were migrated); anything
-        // GitLab cannot answer falls through to GitHub below, so a file with no
-        // GitLab copy keeps serving exactly as it did before.
-        if (ghIds(path).length) {
+        const partIds = ghIds(path);
+        // For a new file use receipts for the current immutable GitHub asset IDs,
+        // never a legacy object looked up by an editable file ID/name. A missing
+        // receipt on an existing, unmigrated row retains legacy reads. A failed
+        // receipt lookup is not evidence that it is legacy.
+        const copies = dualAssetWriteEnabled() && partIds.length && !recordFromCache
+          ? await Promise.all(partIds.map((pid) => findReplica(svc, `gh:${pid}`))) : [];
+        const dual = dualAssetWriteEnabled();
+        const legacyMeta = dual && !recordFromCache && partIds.length === 1 && copies[0]?.status === 'absent'
+          ? await ghAssetInfo(partIds[0]).catch(() => null) : null;
+        const legacyHash = /^sha256:([a-f0-9]{64})$/.exec(legacyMeta?.digest || '')?.[1];
+        // Old GitLab objects are looked up by a reusable file ID. If the current
+        // GitHub locator has changed, its digest won't match the old object.
+        const isLegacyMatchable = Boolean(legacyHash && legacyMeta?.size);
+        if (partIds.length && (!dual || isLegacyMatchable)) {
           const gl = await gitlabDownload({
-            resourceId: String((rec as { resource_id?: string }).resource_id || ""),
-            fileId: id,
-            name,
-          });
+            resourceId: String(rec.resource_id || ''), fileId: id, name,
+          }, legacyHash && legacyMeta ? { sha256: legacyHash, size: legacyMeta.size } : undefined);
           if (gl) {
             if (recordFromCache) gl.headers.set('x-vk-record', 'cached');
             return gl;
@@ -271,7 +280,6 @@ export const Route = createFileRoute('/api/resource-download')({
         }
 
         // A real bucket object: hand back a short-lived signed URL, as before.
-        const partIds = ghIds(path);
         if (!partIds.length) {
           const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
           const { data } = await supabaseAdmin.storage
@@ -310,7 +318,14 @@ export const Route = createFileRoute('/api/resource-download')({
           'user-agent': 'vektario-admin',
         };
         let sliceTotal = 0;
-        for (const pid of partIds) {
+        const rangeHeader = partIds.length === 1 ? request.headers.get('range') : null;
+        for (const [i, pid] of partIds.entries()) {
+          const backup = copies[i];
+          if (i === 0 && legacyMeta?.size) { sliceTotal += legacyMeta.size; continue; }
+          if (backup?.status === 'found' && !rangeHeader) {
+            sliceTotal += backup.receipt.size_bytes;
+            continue;
+          }
           const meta = await fetch(
             `https://api.github.com/repos/${s.repo}/releases/assets/${pid}`,
             { headers: metaHeaders },
@@ -348,12 +363,16 @@ export const Route = createFileRoute('/api/resource-download')({
         // resumed instead of restarted. Joined slices cannot: a range would land
         // inside one part and the client would get the wrong bytes, so those keep
         // the whole-file answer.
-        const rangeHeader = partIds.length === 1 ? request.headers.get('range') : null;
-        const firstHeaders: Record<string, string> = rangeHeader
-          ? { ...ghHeaders, range: rangeHeader }
-          : ghHeaders;
-
-        const first = await fetch(assetUrl(partIds[0]), { headers: firstHeaders, redirect: 'follow' });
+        async function fetchPart(i: number): Promise<Response> {
+          const backup = copies[i];
+          if (backup?.status === 'found' && !rangeHeader) {
+            const gl = await downloadVerifiedReplica(backup.receipt);
+            if (gl) return gl;
+          }
+          const headers = i === 0 && rangeHeader ? { ...ghHeaders, range: rangeHeader } : ghHeaders;
+          return fetch(assetUrl(partIds[i]), { headers, redirect: 'follow' });
+        }
+        const first = await fetchPart(0);
         if (!first.ok || !first.body) return unavailable();
 
         const h = new Headers();
@@ -371,6 +390,8 @@ export const Route = createFileRoute('/api/resource-download')({
         );
         h.set('cache-control', 'private, no-store');
         h.set('x-robots-tag', 'noindex');
+        const provider = first.headers.get('x-vk-source');
+        if (provider) h.set('x-vk-source',provider);
         if (recordFromCache) h.set('x-vk-record', 'cached');
         // The auth service could not be reached, so the token was not checked and the
         // file was served from the record kept for it. Countable on purpose: more than
@@ -437,7 +458,7 @@ export const Route = createFileRoute('/api/resource-download')({
                 const g =
                   i === 0
                     ? first
-                    : await fetch(assetUrl(partIds[i]), { headers: ghHeaders, redirect: 'follow' });
+                    : await fetchPart(i);
                 if (!g.ok || !g.body) throw new Error('part ' + partIds[i] + ' ' + g.status);
                 const partLen = Number(g.headers.get('content-length') || 0);
                 let partSent = 0;

@@ -107,7 +107,7 @@ select option{background:#0d1f31;color:#e8f2fb}
 <div class="app">
 <aside><a class="brand" href="/" title="Vektario"><img class="lg" src="/brand/vektario-logo-sm.png" alt="Vektario"><small id="sub"></small></a><nav id="nav"></nav></aside>
 <main><div class="top"><div><h1 id="h1"></h1><p id="sp"></p></div>
-<div class="tools"><a class="btn" id="gos" href="/">المنصة</a><select id="period"><option value="7">7</option><option value="14">14</option><option value="30" selected>30</option></select><button class="btn" id="lang">EN</button><button class="btn" id="refresh">↻</button></div></div>
+<div class="tools"><a class="btn" id="gos" href="/">المنصة</a><button class="btn" id="lang">EN</button><button class="btn" id="refresh">↻</button></div></div>
 <div id="view"></div></main></div>
 <div class="modal" id="nmodal" style="padding:14px"><div class="box nbox"><h4 id="nt"></h4><div class="form" style="max-width:none"><label><span id="nl1"></span><input type="text" id="ntitle" class="inp" maxlength="200"></label><label><span id="nl2"></span><textarea id="ndara" class="inp" rows="2"></textarea></label><label><span id="nl3"></span><textarea id="nden" class="inp" rows="2"></textarea></label><label><span id="nl4"></span><select id="ncat" class="inp"></select></label><label><span id="nl5"></span><div class="upf" id="covz"><input type="file" id="ncover" accept="image/png,image/jpeg,image/webp"><div class="upl" id="covl"></div></div></label><label><span id="nl6"></span><div id="nup" class="upz"><div id="nupmode" class="upmodes" hidden><button type="button" data-mode="txt">TXT</button><button type="button" data-mode="pdf">PDF</button><button type="button" data-mode="text">نص</button></div><div id="nupfile" class="upf"><input type="file" id="nfile"><div class="upl" id="nupl"></div></div><div id="nchip" class="chipfile" hidden><span id="nchipn"></span><button type="button" id="nchipx">✕</button></div><textarea id="ntext" class="inp" rows="7" hidden></textarea><div id="nuperr" class="uperr" hidden></div></div></label><p class="muted" id="nhint" style="font-size:12px;margin:6px 0 0"></p><p id="nmsg" style="font-size:12.5px;margin:8px 0 0"></p><div class="act" style="margin-top:10px;position:sticky;bottom:-22px;background:var(--card);padding:10px 0 4px"><button type="button" class="btn" id="nc"></button><button type="button" class="btn pr" id="ns"></button></div></div></div></div>
 <div class="modal" id="emodal" style="padding:14px"><div class="box" style="max-width:560px;max-height:88vh;overflow:auto"><h4 id="emt"></h4><div class="form" style="max-width:none"><label><span id="eml1"></span><input type="text" id="emtitle" class="inp" maxlength="200"></label><label><span id="eml2"></span><textarea id="emdara" class="inp" rows="2"></textarea></label><label><span id="eml3"></span><textarea id="emden" class="inp" rows="2"></textarea></label><label><span id="eml4"></span><input type="file" id="emcover" accept="image/png,image/jpeg,image/webp"></label><label><span id="eml5"></span><input type="file" id="emfile"></label><p class="muted" id="emhint" style="font-size:12px;margin:6px 0 0"></p><p id="emmsg" style="font-size:12.5px;margin:8px 0 0"></p><div class="act" style="margin-top:10px;position:sticky;bottom:-22px;background:var(--card);padding:10px 0 4px"><button type="button" class="btn" id="emc"></button><button type="button" class="btn pr" id="ems"></button></div></div></div></div>
@@ -119,7 +119,7 @@ const T={ar:{
 sub:'لوحة التحكم',nav:{overview:'نظرة عامة',resources:'الموارد',users:'المستخدمون',community:'المجتمع',reports:'البلاغات',notif:'الإشعارات',support:'الدعم',subs:'طلبات الرفع',audit:'سجل العمليات',settings:'الإعدادات'},
 sp:'التوقيت: القاهرة',period:'يوم',
 real:'حقيقي',needAdm:'يحتاج دخول المدير',lockT:'هذه اللوحة للمدير فقط',lockP:'سجّل دخول بحساب المدير (vektario) من صفحة الدخول ثم ارجع هنا.',login:'تسجيل الدخول',
-kv:{res:'إجمالي الموارد المنشورة',fonts:'خطوط',mock:'موك أب',pending:'بلاغات مفتوحة',vis:'الزوار',dl:'التنزيلات',su:'التسجيلات',tick:'رسائل الدعم',acc:'الحسابات',banned:'محظورين'},
+kv:{res:'إجمالي الموارد المنشورة',fonts:'خطوط',mock:'موك أب',pending:'بلاغات مفتوحة',vis:'الزيارات',dl:'التنزيلات',su:'التسجيلات',tick:'رسائل الدعم',acc:'حسابات جديدة',banned:'محظورين'},
 c:{cat:'الموارد حسب التصنيف',up:'الموارد المضافة يوميًا',st:'حالة الموارد',typ:'أنواع الملفات',vis:'الزوار يوميًا',dl:'التنزيلات يوميًا',su:'التسجيلات يوميًا',sup:'رسائل الدعم يوميًا',top:'الأكثر تنزيلًا',recent:'آخر الموارد المضافة'},
 rs:{search:'ابحث بالاسم',all:'الكل',title:'الاسم',cat:'التصنيف',type:'النوع',status:'الحالة',date:'التاريخ',act:'إجراء',view:'عرض',hide:'إخفاء من المكتبة',show:'إظهار في المكتبة',of:'من',prev:'السابق',next:'التالي'},
 rp:{note:'البلاغ على مورد مابيخفيهوش. المورد يفضل ظاهر في المكتبة لحد ما إنت تاخد إجراء.',res:'المورد',by:'المُبلِّغ',why:'السبب',up:'صاحب المورد',open:'مفتوح',keep:'إبقاء (لا مخالفة)',hide:'إخفاء المورد',notify:'إشعار الرافع بالتعديل',ban:'حظر الحساب',days:'عدد الأيام',what:'المطلوب تعديله',whatP:'اكتب بالتحديد اللي يعدله (مثلا: الرخصة ناقصة)',vis:'ظاهر',hidden:'مخفي',cnt:'البلاغات',keepP:'هيتقفل البلاغ بدون مخالفة والمورد يفضل ظاهر، والمُبلِّغ هيوصله إشعار بالنتيجة.',hideP:'المورد هيتخفى من المكتبة (مش حذف) ويمكن إرجاعه، والمُبلِّغ وصاحب المورد هيوصلهم إشعار.',notP:'هيوصل للرافع إشعار بالتعديل المطلوب والمورد يفضل ظاهر.',banP:'الحساب هيتحظر عدد الأيام المحدد وبعدها يرجع تلقائيا.',banBtn:'حظر',unban:'رفع الحظر',until:'محظور حتى',none:'لا توجد بلاغات.',rsn:'السبب',rsnP:'سبب القرار (يظهر في السجل)',keepT:'تمت مراجعة البلاغ',keepB:'شكرًا لك. راجعنا بلاغك ولم نجد مخالفة، والمحتوى ما زال متاحًا.',hideT:'تم تأكيد البلاغ',hideB:'راجعنا بلاغك وتم اتخاذ إجراء على المحتوى المخالف.',ownT:'تم إخفاء موردك مؤقتًا',ownB:'بعد مراجعة بلاغ، تم إخفاء موردك من المكتبة مؤقتًا. السبب: ',fixT:'مطلوب تعديل على موردك',st:'حالة البلاغ'},
@@ -137,7 +137,7 @@ err:'تعذر تحميل البيانات',loading:'…'},
 en:{sub:'Admin console',nav:{overview:'Overview',resources:'Resources',users:'Users',community:'Community',reports:'Reports',notif:'Notifications',support:'Support',subs:'Submissions',audit:'Audit log',settings:'Settings'},
 sp:'Time zone: Cairo',period:'days',
 real:'Real',needAdm:'Needs admin sign-in',lockT:'This panel is admin-only',lockP:'Sign in with the admin account (vektario) on the sign-in page, then come back here.',login:'Sign in',
-kv:{res:'Published resources',fonts:'Fonts',mock:'Mockups',pending:'Open reports',vis:'Visitors',dl:'Downloads',su:'Signups',tick:'Support messages',acc:'Accounts',banned:'Banned'},
+kv:{res:'Published resources',fonts:'Fonts',mock:'Mockups',pending:'Open reports',vis:'Visits',dl:'Downloads',su:'Signups',tick:'Support messages',acc:'New accounts',banned:'Banned'},
 c:{cat:'Resources by category',up:'Resources added per day',st:'Resource status',typ:'File types',vis:'Visitors per day',dl:'Downloads per day',su:'Signups per day',sup:'Support messages per day',top:'Most downloaded',recent:'Recently added'},
 rs:{search:'Search by title',all:'All',title:'Title',cat:'Category',type:'Type',status:'Status',date:'Date',act:'Action',view:'View',hide:'Hide from library',show:'Show in library',of:'of',prev:'Prev',next:'Next'},
 rp:{note:'A report does not hide a resource. It stays visible in the library until you act.',res:'Resource',by:'Reported by',why:'Reason',up:'Uploader',open:'Open',keep:'Keep (no violation)',hide:'Hide resource',notify:'Ask uploader to fix',ban:'Ban account',days:'Days',what:'What must be fixed',whatP:'Be specific (e.g. licence info is missing)',vis:'Visible',hidden:'Hidden',cnt:'Reports',keepP:'The report is closed with no violation, the resource stays visible, and the reporter is notified.',hideP:'The resource is hidden from the library (not deleted) and can be restored. Reporter and uploader are notified.',notP:'The uploader gets a notification with the requested fix. The resource stays visible.',banP:'The account is banned for the set number of days, then returns automatically.',banBtn:'Ban',unban:'Lift ban',until:'Banned until',none:'No reports.',rsn:'Reason',rsnP:'Decision reason (kept in the log)',keepT:'Report reviewed',keepB:'Thank you. We reviewed your report and found no violation; the content stays available.',hideT:'Report confirmed',hideB:'We reviewed your report and took action on the reported content.',ownT:'Your resource was hidden',ownB:'After a report review, your resource was temporarily hidden from the library. Reason: ',fixT:'A fix is needed on your resource',st:'Report status'},
@@ -152,8 +152,18 @@ sub2:{note:'Pending and rejected resources from the live database.',none:'No res
 set:{logo:'Platform logo',logoH:'Pick a PNG, SVG or JPG (max ~300KB). Saved in the database.',name:'Platform name',contact:'Telegram link (contact button)',maint:'Maintenance mode',maintOn:'On',maintOff:'Off',save:'Save settings',saveT:'Save platform settings?',saveP:'Values are saved to the database right away and appear in the audit log. Applying the logo to the site itself needs a small app update.',saved:'Saved to the database',big:'File too large (max ~300KB)',pick:'Choose file',cur:'Currently saved'},
 aud:{when:'Time',admin:'Admin',what:'Action',target:'Target',why:'Reason',none:'No actions logged yet.'},
 err:'Could not load data',loading:'…'}};
-let L=localStorage.getItem('vk_admin_lang')||'ar',view='overview',DATA=null,period=30,rpage=0,rq='',rcat='all',rst='all';
+let L=localStorage.getItem('vk_admin_lang')||'ar',view='overview',DATA=null,period='30d',rpage=0,rq='',rcat='all',rst='all';
+const PER={k:['24h','7d','30d','365d','all'],d:{'24h':1,'7d':7,'30d':30,'365d':365,'all':3650},w:{'24h':1,'7d':7,'30d':30,'365d':90,'all':90}};
+const PERL={ar:{'24h':'آخر 24 ساعة','7d':'آخر أسبوع','30d':'آخر شهر','365d':'آخر سنة','all':'كل الفترة'},en:{'24h':'Last 24h','7d':'Last week','30d':'Last month','365d':'Last year','all':'All time'}};
+function pdays(){return PER.d[period]||30}
+function pwin(){return PER.w[period]||30}
+function plabel(){return (PERL[L]||PERL.ar)[period]||''}
+function chart(vals,labels,color){return vals.length>1?line(vals,labels,color):bars([[labels[0]||'-',vals[0]||0]],color)}
+function syncPeriodUrl(){try{const u=new URL(location.href);if(period==='30d')u.searchParams.delete('period');else u.searchParams.set('period',period);history.replaceState(null,'',u)}catch(e){}}
+function setPeriod(k){if(PER.k.indexOf(k)<0||period===k)return;period=k;DATA=null;syncPeriodUrl();render()}
+try{const p0=new URLSearchParams(location.search).get('period');if(p0&&PER.k.indexOf(p0)>=0)period=p0}catch(e){}
 let ADM=undefined,UPAGE=0,UQ='',NTUID=null,NTUNAME='',SETV=null;
+try{const q0=new URLSearchParams(location.search).get('q');if(q0){rq=q0;view='resources'}}catch(e){}
 const $=s=>document.querySelector(s),t=()=>T[L];
 
 const ICON={overview:'<path d="M3 3v18h18M7 15l4-4 3 3 5-6"/>',resources:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 0 0 0-6M22 20c0-3-2-5-4-5.5"/>',reports:'<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',notif:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',community:'<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/>',support:'<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v5H5a1 1 0 0 1-1-1zM20 13h-3v5h2a1 1 0 0 0 1-1z"/>',subs:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',audit:'<path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12l2-1-1-3-2 .5-1.5-1.5.5-2-3-1-1 2h-2l-1-2-3 1 .5 2L6 8.5 4 8l-1 3 2 1v0l-2 1 1 3 2-.5L7.5 17l-.5 2 3 1 1-2h2l1 2 3-1-.5-2 1.5-1.5 2 .5 1-3z"/>'};
@@ -173,7 +183,7 @@ const card=(title,b,body,cls)=>`<div class="card ${cls||''}"><h3><span>${title}<
 const kpi=(lb,v,b,d,dn)=>`<div class="card kpi"><div class="lb"><span>${lb}</span>${b?bg(b):''}</div><div class="v">${v}</div><div class="d ${dn?'dn':''}">${d||'&nbsp;'}</div></div>`;
 const lock=()=>`<div class="lock"><b>${t().lockT}</b><br>${t().lockP}<br><br><a class="btn pr" href="/auth">${t().login}</a></div>`;
 const stLabel=s=>t().st[s]||s,stCls=s=>s==='published'?'p-pub':s==='pending'?'p-pen':s==='rejected'?'p-rej':'p-info';
-async function rest(path,extra){const r=await fetch(SB+'/'+path,{headers:Object.assign({apikey:KEY,Authorization:'Bearer '+KEY},extra||{})});if(!r.ok)throw new Error(r.status);return r}
+async function rest(path,extra){const h=t=>({headers:Object.assign({apikey:KEY,Authorization:'Bearer '+t},extra||{})});let r=await fetch(SB+'/'+path,h(tok()||KEY));if((r.status===401||r.status===403)&&tok()){const r2=await fetch(SB+'/'+path,h(KEY));if(r2.ok)return r2}if(!r.ok)throw new Error(r.status);return r}
 async function cnt(q){const r=await rest('resources?select=id'+(q?'&'+q:''),{Prefer:'count=exact',Range:'0-0'});return +(r.headers.get('content-range')||'0/0').split('/')[1]}
 
 /* ---- date range + true counts ---- */
@@ -197,10 +207,10 @@ function listQuery(){let q='resources?select=id,title,category,type,status,creat
  if(rcat!=='all')q+='&category=eq.'+encodeURIComponent(rcat);
  if(rst!=='all')q+='&status=eq.'+rst;return q}
 
-async function load(){if(DATA)return DATA;const WIN=Math.max(1,+(period||30)),since=new Date(Date.now()-WIN*864e5).toISOString();
+async function load(){if(DATA&&DATA.pk===period)return DATA;const WIN=pdays(),all=period==='all';const since=all?null:new Date(Date.now()-WIN*864e5).toISOString();
 const [tot,pub,fonts,mock]=await Promise.all([cnt(''),cnt('status=eq.published'),cnt('category=eq.Fonts'),cnt('category=eq.Mockups')]);
-const r=await rest('resources?select=id,title,category,type,status,created_at&created_at=gte.'+since+'&order=created_at.desc&limit=1000');
-const rows=await r.json();DATA={rows,tot,pub,fonts,mock,since,WIN};return DATA}
+const r=await rest('resources?select=id,title,category,type,status,created_at'+(since?'&created_at=gte.'+since:'')+'&order=created_at.desc&limit=1000');
+const rows=await r.json();DATA={rows,tot,pub,fonts,mock,since,WIN,pk:period};return DATA}
 function count(rows,k){const m={};rows.forEach(r=>m[r[k]||'-']=(m[r[k]||'-']||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function perDay(rows,n){const m={};rows.forEach(r=>{const d=r.created_at.slice(0,10);m[d]=(m[d]||0)+1});const out=[],lab=[];for(let i=n-1;i>=0;i--){const d=new Date(Date.now()-i*864e5),k=d.toISOString().slice(0,10);out.push(m[k]||0);lab.push((d.getMonth()+1)+'/'+d.getDate())}return[out,lab]}
 function tok(){try{for(const k of Object.keys(localStorage)){if(/^sb-.*-auth-token$/.test(k)){const j=JSON.parse(localStorage.getItem(k));const a=j&&(j.access_token||(j.currentSession&&j.currentSession.access_token));if(a)return a}}}catch(e){}return null}
@@ -211,21 +221,39 @@ function admBar(){return ''}
 function uuid(){return crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}
 async function reportExec(action,type,id,reason,title,body,dest){const pv=await rpcA('admin_action_preview',{_action:action,_type:type,_id:id});return rpcA('admin_execute_action',{_request:uuid(),_action:action,_type:type,_id:id,_reason:reason,_recipient:pv.recipientId,_destinations:dest||['platform'],_title:title,_body:body})}
 
-async function overview(D){const rows=D.rows,pd=perDay(rows,period),up=pd[0],ul=pd[1];const lab=dayLabels(period);let cats=count(rows,'category'),stt=count(rows,'status'),ty=count(rows,'type');try{const oc=await rpcAnon('admin_resource_counts',{_from:new Date(Date.now()-Math.max(1,period)*864e5).toISOString(),_to:null});cats=(oc.category||[]).map(x=>[x.k,x.n]);stt=(oc.status||[]).map(x=>[x.k,x.n]);ty=(oc.type||[]).map(x=>[x.k,x.n])}catch(e){}
-const pub=(D.pub!==undefined?D.pub:rows.filter(r=>r.status==='published').length),f=(D.fonts!==undefined?D.fonts:rows.filter(r=>r.category==='Fonts').length),m=(D.mock!==undefined?D.mock:rows.filter(r=>r.category==='Mockups').length);
-let h=isAdm()?`<div class="tools" style="justify-content:flex-end;margin-bottom:12px"><button class="btn pr" id="apdf">${RGT[L].pdf}</button></div>`:'';
-h+=`<div class="grid g4">${kpi(t().kv.res,nf(pub),'real')}${kpi(t().kv.fonts,nf(f),'real')}${kpi(t().kv.mock,nf(m),'real')}`;
-if(isAdm()){const ov=await rpcA('admin_overview',{_days:period});const tt=ov.totals,days=ov.days||[];
-const sm=k=>days.reduce((a,d)=>a+(d[k]||0),0);
-h+=`${kpi(t().kv.pending,nf(tt.reports_open),'real')}</div><div class="grid g4" style="margin-top:14px">${kpi(t().kv.vis,nf(tt.visitors),'real')}${kpi(t().kv.dl,nf(tt.downloads),'real')}${kpi(t().kv.acc,nf(tt.accounts),'real')}${kpi(t().kv.banned,nf(tt.banned),'real')}</div>`;
-h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.vis,'real',line(days.map(d=>d.visitors),days.map(d=>d.d.slice(5)),'#8b7cf6'))}${card(t().c.dl,'real',line(days.map(d=>d.downloads),days.map(d=>d.d.slice(5)),'#2ecc8f'))}</div>`;
-h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.su,'real',line(days.map(d=>d.signups),days.map(d=>d.d.slice(5)),'#f5b942'))}${card(t().c.sup,'real',line(days.map(d=>d.support),days.map(d=>d.d.slice(5)),'#ef5b6b'))}</div>`;
-h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.top,'real',bars((ov.top||[]).map(x=>[x.title,x.n])))}${card(t().c.recent,'real','<table><tbody>'+rows.slice(0,7).map(r=>`<tr><td>${esc(r.title)}</td><td class="muted">${esc(r.category)}</td><td class="muted" dir="ltr">${r.created_at.slice(0,10)}</td></tr>`).join('')+'</tbody></table>')}</div>`;
-h+=`<div class="grid g3" style="margin-top:14px">${card(t().c.cat,'real',donut(cats))}${card(t().c.st,'real',donut(stt))}${card(t().c.typ,'real',bars(ty))}</div><p class="muted" style="font-size:12px;margin:6px 2px 0">${L==='ar'?'آخر '+period+' يوم':'last '+period+' days'}</p>`;
-h+=`<div class="grid g2" style="margin-top:14px">${card(t().kv.tick,nf(tt.support_in),'real')} ${card(t().kv.su,nf(tt.accounts),'real')}</div>`;
-}else{h+=`${kpi(t().kv.pending,'—','need')}</div><div class="grid g4" style="margin-top:14px">${kpi(t().kv.vis,'—','need')}${kpi(t().kv.dl,'—','need')}${kpi(t().kv.acc,'—','need')}${kpi(t().kv.banned,'—','need')}</div>`;
-h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.up,'real',line(up,ul,'#1ab3f0'))}${card(t().c.recent,'real','<table><tbody>'+rows.slice(0,7).map(r=>`<tr><td>${esc(r.title)}</td><td class="muted">${esc(r.category)}</td><td class="muted" dir="ltr">${r.created_at.slice(0,10)}</td></tr>`).join('')+'</tbody></table>')}</div>`;
-h+=`<div class="grid g3" style="margin-top:14px">${card(t().c.cat,'real',donut(cats))}${card(t().c.st,'real',donut(stt))}${card(t().c.typ,'real',bars(ty))}</div><p class="muted" style="font-size:12px;margin:6px 2px 0">${L==='ar'?'آخر '+period+' يوم':'last '+period+' days'}</p>`}
+async function overview(D){
+const win=pwin(),all=period==='all';
+const since=all?null:new Date(Date.now()-win*864e5).toISOString();
+const rows=D.rows,pd=perDay(rows,win),up=pd[0],ul=pd[1];
+let cats=count(rows,'category'),stt=count(rows,'status'),ty=count(rows,'type');
+let pub=(D.pub!==undefined?D.pub:rows.filter(r=>r.status==='published').length),f=(D.fonts!==undefined?D.fonts:rows.filter(r=>r.category==='Fonts').length),m=(D.mock!==undefined?D.mock:rows.filter(r=>r.category==='Mockups').length);
+try{const oc=await rpcAnon('admin_resource_counts',{_from:since,_to:null});
+ cats=(oc.category||[]).map(x=>[x.k,x.n]);stt=(oc.status||[]).map(x=>[x.k,x.n]);ty=(oc.type||[]).map(x=>[x.k,x.n]);
+ const sN=k=>{const e=(oc.status||[]).find(x=>x.k===k);return e?e.n:0},cN=k=>{const e=(oc.category||[]).find(x=>x.k===k);return e?e.n:0};
+ pub=sN('published');f=cN('Fonts');m=cN('Mockups');
+}catch(e){}
+const PL=plabel(),nowTag=L==='ar'?'الآن':'now';
+const rangeTxt=all?(L==='ar'?'كل الفترة المسجلة':'all recorded time'):((L==='ar'?'من ':'from ')+fmtD(since)+' · '+(L==='ar'?'لحد الآن':'to now'));
+const pbar=`<div class="rngbar" style="margin:0 0 8px">${PER.k.map(k=>`<button class="btn ${period===k?'pr':''}" data-pd="${k}">${PERL[L][k]}</button>`).join('')}</div>`;
+let h=`<div class="tools" style="justify-content:space-between;align-items:flex-start;margin-bottom:10px"><div>${pbar}<p class="muted" style="font-size:12px;margin:0 2px 4px">${PL} · ${rangeTxt}</p></div>${isAdm()?`<button class="btn pr" id="apdf">${RGT[L].pdf}</button>`:''}</div>`;
+h+=`<div class="grid g4">${kpi(t().kv.res,nf(pub),'real',PL)}${kpi(t().kv.fonts,nf(f),'real',PL)}${kpi(t().kv.mock,nf(m),'real',PL)}`;
+if(isAdm()){
+ const ov=await rpcA('admin_overview',{_days:pdays()});const tt=ov.totals||{};let days=(ov.days||[]).slice();
+ while(days.length>1&&!days[0].visitors&&!days[0].downloads&&!days[0].signups&&!days[0].support)days=days.slice(1);
+ const sm=k=>days.reduce((a,d)=>a+(d[k]||0),0);const L5=days.map(d=>d.d.slice(5));
+ h+=`${kpi(t().kv.pending,nf(tt.reports_open),'real',nowTag)}</div>`;
+ h+=`<div class="grid g4" style="margin-top:14px">${kpi(t().kv.vis,nf(sm('visitors')),'real',PL)}${kpi(t().kv.dl,nf(sm('downloads')),'real',PL)}${kpi(t().kv.acc,nf(sm('signups')),'real',PL)}${kpi(t().kv.banned,nf(tt.banned),'real',nowTag)}</div>`;
+ h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.vis,'real',chart(days.map(d=>d.visitors),L5,'#8b7cf6'))}${card(t().c.dl,'real',chart(days.map(d=>d.downloads),L5,'#2ecc8f'))}</div>`;
+ h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.su,'real',chart(days.map(d=>d.signups),L5,'#f5b942'))}${card(t().c.sup,'real',chart(days.map(d=>d.support),L5,'#ef5b6b'))}</div>`;
+ h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.top,'real',bars((ov.top||[]).map(x=>[x.title,x.n])))}${card(t().c.recent,'real','<table><tbody>'+rows.slice(0,7).map(r=>`<tr><td>${esc(r.title)}</td><td class="muted">${esc(r.category)}</td><td class="muted" dir="ltr">${r.created_at.slice(0,10)}</td></tr>`).join('')+'</tbody></table>')}</div>`;
+ h+=`<div class="grid g3" style="margin-top:14px">${card(t().c.cat,'real',donut(cats))}${card(t().c.st,'real',donut(stt))}${card(t().c.typ,'real',bars(ty))}</div>`;
+ h+=`<p class="muted" style="font-size:12px;margin:8px 2px 0">${L==='ar'?'كل الأرقام والرسوم فوق بتتحسب على الفترة المختارة. بلاغات مفتوحة والحظر حالة لحظية دلوقتي.':'Every number and chart above follows the selected period. Open reports and bans are the current state.'}</p>`;
+}else{
+ h+=`${kpi(t().kv.pending,'—','need')}</div>`;
+ h+=`<div class="grid g4" style="margin-top:14px">${kpi(t().kv.vis,'—','need')}${kpi(t().kv.dl,'—','need')}${kpi(t().kv.acc,'—','need')}${kpi(t().kv.banned,'—','need')}</div>`;
+ h+=`<div class="grid g2" style="margin-top:14px">${card(t().c.up,'real',chart(up,ul,'#1ab3f0'))}${card(t().c.recent,'real','<table><tbody>'+rows.slice(0,7).map(r=>`<tr><td>${esc(r.title)}</td><td class="muted">${esc(r.category)}</td><td class="muted" dir="ltr">${r.created_at.slice(0,10)}</td></tr>`).join('')+'</tbody></table>')}</div>`;
+ h+=`<div class="grid g3" style="margin-top:14px">${card(t().c.cat,'real',donut(cats))}${card(t().c.st,'real',donut(stt))}${card(t().c.typ,'real',bars(ty))}</div>`;
+}
 return h}
 /* ---- PDF export: laid out and rendered by the browser so Arabic is shaped ---- */
 async function exportCsv(btn){const R=RGT[L],old=btn.textContent;btn.disabled=true;btn.textContent=R.pdfW;
@@ -257,7 +285,7 @@ async function exportPdf(btn){const R=RGT[L],old=btn.textContent;btn.disabled=tr
  finally{btn.disabled=false;btn.textContent=old}}
 /* ---- aggregate report: real figures + newest 60, follows the console period ---- */
 const VISIT_SINCE='2026-12-09';
-async function aggData(){const WIN=Math.max(1,+(period||30)),from=new Date(Date.now()-WIN*864e5);
+async function aggData(){const WIN=pdays(),from=new Date(Date.now()-WIN*864e5);
  const [c,ov]=await Promise.all([rpcAnon('admin_resource_counts',{_from:from.toISOString(),_to:null}),rpcA('admin_overview',{_days:WIN})]);
  const rr=await rest('resources?select=id,title,category,type,status,created_at&created_at=gte.'+encodeURIComponent(from.toISOString())+'&order=created_at.desc,id.asc',{Range:'0-59',Prefer:'count=exact'});
  const inRange=+(rr.headers.get('content-range')||'0/0').split('/')[1];const rows=await rr.json();
@@ -379,9 +407,6 @@ async function resourcesView(){const PS=15,R=RGT[L];
 const c=await resCounts();
 const cats=(c.category||[]).map(x=>[x.k,x.n]),sts=(c.status||[]).map(x=>[stLabel(x.k),x.n]),tys=(c.type||[]).map(x=>[x.k,x.n]);
 const catNames=(c.category||[]).map(x=>x.k);
-const r=await rest(listQuery(),{Prefer:'count=exact',Range:(rpage*PS)+'-'+(rpage*PS+PS-1)});
-const tot=+(r.headers.get('content-range')||'0/0').split('/')[1],rows=await r.json();
-const acts=x=>{if(!isAdm())return '';const EB=` <button class="btn mini" data-edit="${esc(x.id)}" data-ti="${esc(x.title)}">${L==='ar'?'تعديل':'Edit'}</button>`;return EB+(x.status==='published'?` <button class="btn dg mini" data-hide="${esc(x.id)}" data-ti="${esc(x.title)}">${t().rs.hide}</button>`:` <button class="btn mini" data-show="${esc(x.id)}" data-ti="${esc(x.title)}">${t().rs.show}</button>`);}
 const pres=[['day',R.day],['week',R.week],['month',R.month],['year',R.year],['all',R.all],['custom',R.custom]].map(([k,lab])=>`<button class="btn ${rng.p===k?'pr':''}" data-rp="${k}">${lab}</button>`).join('');
 const cust=rng.p==='custom'?`<span style="display:inline-flex;gap:6px;align-items:center"><input type="date" id="rfrom" value="${esc(rng.f)}"><span class="muted">→</span><input type="date" id="rto" value="${esc(rng.t)}"></span>`:'';
 return card(t().nav.resources,'real',`<div class="rngbar">${pres}${cust}</div>
@@ -390,14 +415,38 @@ return card(t().nav.resources,'real',`<div class="rngbar">${pres}${cust}</div>
 <div><div class="muted" style="font-size:12px;margin-bottom:8px">${R.byCat}</div>${bars(cats)}</div>
 <div><div class="muted" style="font-size:12px;margin-bottom:8px">${R.byStatus}</div>${bars(sts)}</div>
 <div><div class="muted" style="font-size:12px;margin-bottom:8px">${R.byType}</div>${bars(tys)}</div></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin:0 2px 12px"><b style="font-size:22px" dir="ltr">${nf(c.total||0)}</b><span class="muted" style="font-size:12.5px">${R.rows} · ${R.totals} · ${R.range}: ${esc(rngLabel())}</span></div>
+<div id="rlist">${await resourcesList()}</div>`)}
+
+async function resourcesList(){const PS=15,R=RGT[L];
+const r=await rest(listQuery(),{Prefer:'count=exact',Range:(rpage*PS)+'-'+(rpage*PS+PS-1)});
+const tot=+(r.headers.get('content-range')||'0/0').split('/')[1],rows=await r.json();
+const acts=x=>{if(!isAdm())return '';const EB=` <button class="btn mini" data-edit="${esc(x.id)}" data-ti="${esc(x.title)}">${L==='ar'?'تعديل':'Edit'}</button>`;return EB+(x.status==='published'?` <button class="btn dg mini" data-hide="${esc(x.id)}" data-ti="${esc(x.title)}">${t().rs.hide}</button>`:` <button class="btn mini" data-show="${esc(x.id)}" data-ti="${esc(x.title)}">${t().rs.show}</button>`);}
+return `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin:0 2px 12px"><b style="font-size:22px" dir="ltr">${nf(tot||0)}</b><span class="muted" style="font-size:12.5px">${R.rows} · ${R.totals} · ${R.range}: ${esc(rngLabel())}</span></div>
 <table><thead><tr><th>${t().rs.title}</th><th>${t().rs.cat}</th><th>${t().rs.status}</th><th>${t().rs.date}</th><th>${t().rs.act}</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.title)}</td><td class="muted">${esc(x.category)}</td><td><span class="pill ${stCls(x.status)}">${stLabel(x.status)}</span></td><td class="muted" dir="ltr">${x.created_at.slice(0,10)}</td><td style="white-space:nowrap"><a class="btn mini" href="/library/resource/${encodeURIComponent(x.id)}" target="_blank">${t().rs.view}</a>${acts(x)}</td></tr>`).join('')||`<tr><td colspan="5" class="empty">—</td></tr>`}</tbody></table>
 <div class="pager"><button class="btn" id="pp" ${rpage===0?'disabled':''}>${t().rs.prev}</button><span>${nf(tot)} · ${t().rs.of} ${Math.max(1,Math.ceil(tot/PS))} · ${rpage+1}</span><button class="btn" id="np" ${(rpage+1)*PS>=tot?'disabled':''}>${t().rs.next}</button></div>
-<p class="muted" style="font-size:11.5px;margin:8px 2px 0">${R.note}</p>`)}
+<p class="muted" style="font-size:11.5px;margin:8px 2px 0">${R.note}</p>`}
+
+/* Search and filtering repaint the list only. Re-rendering the whole view on
+   every keystroke blanked it, showed a spinner and dropped the caret, which read
+   as the page reloading. The input, the toolbar and the charts stay mounted. */
+async function refreshResources(){const el=$('#rlist');if(!el)return;const seq=String((+(el.dataset.seq||0))+1);el.dataset.seq=seq;
+try{const h=await resourcesList();if(!el.isConnected||el.dataset.seq!==seq)return;el.innerHTML=h;bind()}catch(e){}}
+
+function syncSearchUrl(){try{const u=new URL(location.href);if(rq)u.searchParams.set('q',rq);else u.searchParams.delete('q');history.replaceState(null,'',u)}catch(e){}}
+
 async function usersView(){if(!isAdm())return lock();const U=t().users;const r=await rpcA('admin_users',{_search:UQ,_offset:UPAGE*50});const items=r.items||[];
 const stPill=u=>{const s=u.status==='active'?'active':u.status;const lb=s==='active'?U.active:s==='suspended'?U.susp:U.disab;const cl=s==='active'?'p-pub':s==='suspended'?'p-pen':'p-rej';return `<span class="pill ${cl}">${lb}</span>${u.until&&s!=='active'?` <span class="muted" style="font-size:11px" dir="ltr">${t().rp.until} ${String(u.until).slice(0,10)}</span>`:''}`};
 const act=u=>{if(u.is_admin)return '<span class="muted" style="font-size:12px">—</span>';if(u.status&&u.status!=='active')return `<button class="btn mini" data-unban="${u.id}" data-nm="${esc(u.display_name||'')}">${t().rp.unban}</button>`;return `<input type="number" min="1" max="365" value="3" class="inp" style="width:60px;display:inline-block" data-days="${u.id}"> <button class="btn dg mini" data-ban="${u.id}" data-nm="${esc(u.display_name||'')}">${t().rp.banBtn}</button>`};
-return card(t().nav.users,'real',`<div class="tools" style="margin-bottom:12px"><input type="search" id="uq" placeholder="${U.search}" value="${esc(UQ)}"></div><p class="muted" style="font-size:13px">${U.tot}: ${nf(r.total)}</p><table><thead><tr><th>${U.name}</th><th>${U.uname}</th><th>${U.st}</th><th>${U.role}</th><th>${U.joined}</th><th>${t().rs.act}</th></tr></thead><tbody>${items.map(u=>`<tr><td>${esc(u.display_name||'-')}</td><td class="muted" dir="ltr">${esc(u.username||'-')}</td><td>${stPill(u)}</td><td class="muted">${u.is_admin?U.admin:U.member}</td><td class="muted" dir="ltr">${(u.created_at||'').slice(0,10)}</td><td style="white-space:nowrap">${act(u)}</td></tr>`).join('')||`<tr><td colspan="6" class="empty">—</td></tr>`}</tbody></table><div class="pager"><button class="btn" id="uprev" ${UPAGE===0?'disabled':''}>${t().rs.prev}</button><span></span><button class="btn" id="unext" ${items.length<50?'disabled':''}>${t().rs.next}</button></div>`)}
+return card(t().nav.users,'real',`<div class="tools" style="margin-bottom:12px"><input type="search" id="uq" placeholder="${U.search}" value="${esc(UQ)}"></div><div id="ulist">${await usersList()}</div>`)}
+
+
+async function usersList(){const U=t().users;const r=await rpcA('admin_users',{_search:UQ,_offset:UPAGE*50});const items=r.items||[];
+const stPill=u=>{const s=u.status==='active'?'active':u.status;const lb=s==='active'?U.active:s==='suspended'?U.susp:U.disab;const cl=s==='active'?'p-pub':s==='suspended'?'p-pen':'p-rej';return `<span class="pill ${cl}">${lb}</span>${u.until&&s!=='active'?` <span class="muted" style="font-size:11px" dir="ltr">${t().rp.until} ${String(u.until).slice(0,10)}</span>`:''}`};
+const act=u=>{if(u.is_admin)return '<span class="muted" style="font-size:12px">—</span>';if(u.status&&u.status!=='active')return `<button class="btn mini" data-unban="${u.id}" data-nm="${esc(u.display_name||'')}">${t().rp.unban}</button>`;return `<input type="number" min="1" max="365" value="3" class="inp" style="width:60px;display:inline-block" data-days="${u.id}"> <button class="btn dg mini" data-ban="${u.id}" data-nm="${esc(u.display_name||'')}">${t().rp.banBtn}</button>`};
+return `<p class="muted" style="font-size:13px">${U.tot}: ${nf(r.total)}</p><table><thead><tr><th>${U.name}</th><th>${U.uname}</th><th>${U.st}</th><th>${U.role}</th><th>${U.joined}</th><th>${t().rs.act}</th></tr></thead><tbody>${items.map(u=>`<tr><td>${esc(u.display_name||'-')}</td><td class="muted" dir="ltr">${esc(u.username||'-')}</td><td>${stPill(u)}</td><td class="muted">${u.is_admin?U.admin:U.member}</td><td class="muted" dir="ltr">${(u.created_at||'').slice(0,10)}</td><td style="white-space:nowrap">${act(u)}</td></tr>`).join('')||`<tr><td colspan="6" class="empty">—</td></tr>`}</tbody></table><div class="pager"><button class="btn" id="uprev" ${UPAGE===0?'disabled':''}>${t().rs.prev}</button><span></span><button class="btn" id="unext" ${items.length<50?'disabled':''}>${t().rs.next}</button></div>`}
+
+async function refreshUsers(){const el=$('#ulist');if(!el)return;const seq=String((+(el.dataset.seq||0))+1);el.dataset.seq=seq;
+try{const h=await usersList();if(!el.isConnected||el.dataset.seq!==seq)return;el.innerHTML=h;bind()}catch(e){}}
 
 async function reportsView(onlyComm){if(!isAdm())return lock();const P=t().rp;const r=await rpcA('admin_reports',{});let items=(r.items||[]).filter(x=>x.target_type==='resource');const comm=(r.items||[]).filter(x=>x.target_type!=='resource');
 if(onlyComm)items=comm;
@@ -455,6 +504,7 @@ else if(k==='notify')askF(P.notify,P.notP,fld(P.what,P.whatP,1),0,v=>run(()=>rpc
 else if(k==='ban')banFlow(own,nm)};
 const supReply=id=>{const S=t().sup;askF(S.reply,S.replyP,fld(S.replyP,'',1),0,v=>run(async()=>{const r=await fetch('/api/admin/support-reply',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok()},body:JSON.stringify({id:+id,text:v.v})});if(!r.ok)throw new Error('reply '+r.status)}))};
 function bind(){
+document.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>setPeriod(b.dataset.pd));
 document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>rpFlow(b.dataset.rp,b));
 document.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>banFlow(b.dataset.ban,b.dataset.nm));
 document.querySelectorAll('[data-unban]').forEach(b=>b.onclick=()=>unbanFlow(b.dataset.unban,b.dataset.nm));
@@ -472,8 +522,8 @@ nto.onchange=()=>{$('#nuw').style.display=nto.value==='one'?'':'none'};
 const nu=$('#nu');let tm2;nu.oninput=()=>{clearTimeout(tm2);tm2=setTimeout(async()=>{const q=nu.value.trim();const box=$('#nus');if(q.length<2){box.innerHTML='';return}try{const r=await rpcA('admin_users',{_search:q,_offset:0});box.innerHTML=(r.items||[]).slice(0,6).map(u=>`<button class="btn mini" data-uid="${u.id}" data-unm="${esc(u.display_name||'')}">${esc(u.display_name||'-')} <span class="muted" dir="ltr">${esc(u.username||'')}</span></button>`).join('');box.querySelectorAll('[data-uid]').forEach(x=>x.onclick=()=>{NTUID=x.dataset.uid;NTUNAME=x.dataset.unm;box.querySelectorAll('button').forEach(y=>y.classList.remove('pr'));x.classList.add('pr')})}catch(e){box.innerHTML=''}},400)};
 $('#nsend').onclick=()=>{const all=nto.value==='all';const title=ntt.value.trim(),body=nm.value.trim();if(!title||!body)return;if(!all&&!NTUID){$('#nmsg').textContent=N.noUser;$('#nmsg').className='errline';return}
 askF(all?N.confAll:N.confOne,all?N.confAllP:N.confOneP,all?`<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="tick"> ${N.tick}</label>`:'',all,()=>run(async()=>{const r=all?await rpcA('admin_broadcast',{_title:title,_body:body}):await rpcA('admin_notify_user',{_user:NTUID,_title:title,_body:body});$('#nmsg').textContent=N.sent+(r&&r.recipients?' ('+nf(r.recipients)+')':'');$('#nmsg').className='okline'}))}}
-const q=$('#rq');if(q){let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{rq=q.value;rpage=0;render().then(()=>{const e=$('#rq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}})},400)};$('#rcat').onchange=e=>{rcat=e.target.value;rpage=0;render()};const rs=$('#rst');if(rs)rs.onchange=e=>{rst=e.target.value;rpage=0;render()};$('#pp').onclick=()=>{rpage--;render()};$('#np').onclick=()=>{rpage++;render()};document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{rng.p=b.dataset.rp;rpage=0;render()});const rf=$('#rfrom');if(rf)rf.onchange=()=>{rng.f=rf.value;rpage=0;render()};const rt2=$('#rto');if(rt2)rt2.onchange=()=>{rng.t=rt2.value;rpage=0;render()};const cb=$('#rcsv');if(cb)cb.onclick=()=>exportCsv(cb)}const apb=$('#apdf');if(apb)apb.onclick=()=>exportAggPdf(apb);
-const uq=$('#uq');if(uq){let tm3;uq.oninput=()=>{clearTimeout(tm3);tm3=setTimeout(()=>{UQ=uq.value;UPAGE=0;render().then(()=>{const e=$('#uq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}})},400)};$('#uprev').onclick=()=>{UPAGE--;render()};$('#unext').onclick=()=>{UPAGE++;render()}}
+const q=$('#rq');if(q){let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{rq=q.value;rpage=0;syncSearchUrl();refreshResources()},250)};$('#rcat').onchange=e=>{rcat=e.target.value;rpage=0;refreshResources()};const rs=$('#rst');if(rs)rs.onchange=e=>{rst=e.target.value;rpage=0;refreshResources()};$('#pp').onclick=()=>{rpage--;refreshResources()};$('#np').onclick=()=>{rpage++;refreshResources()};document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{rng.p=b.dataset.rp;rpage=0;render()});const rf=$('#rfrom');if(rf)rf.onchange=()=>{rng.f=rf.value;rpage=0;render()};const rt2=$('#rto');if(rt2)rt2.onchange=()=>{rng.t=rt2.value;rpage=0;render()};const cb=$('#rcsv');if(cb)cb.onclick=()=>exportCsv(cb)}const apb=$('#apdf');if(apb)apb.onclick=()=>exportAggPdf(apb);
+const uq=$('#uq');if(uq){let tm3;uq.oninput=()=>{clearTimeout(tm3);tm3=setTimeout(()=>{UQ=uq.value;UPAGE=0;refreshUsers()},250)};$('#uprev').onclick=()=>{UPAGE--;refreshUsers()};$('#unext').onclick=()=>{UPAGE++;refreshUsers()}}
 const lf=$('#lf');if(lf){let logoData=null;lf.onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>300000){$('#smsg').textContent=t().set.big;$('#smsg').className='errline';lf.value='';return}const rd=new FileReader();rd.onload=()=>{logoData=rd.result;$('#lp').innerHTML='<img alt="" src="'+logoData+'">'};rd.readAsDataURL(f)};
 $('#sv').onclick=()=>{const S=t().set;ask(S.saveT,S.saveP,()=>run(async()=>{const jobs=[['platform_name',$('#sname').value.trim()],['telegram_url',$('#stg').value.trim()],['maintenance',$('#smaint').value]];if(logoData)jobs.push(['logo_data',logoData]);for(const[k,vv]of jobs)if((SETV[k]||'')!==vv){try{await rpcA('admin_set_setting',{_key:k,_value:vv})}catch(_e){}}try{await fetch('/api/platform/settings',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+(tok()||'')},body:JSON.stringify({platform_name:$('#sname').value.trim(),telegram_url:$('#stg').value.trim(),maintenance:$('#smaint').value,logo_data:logoData||(SETV&&SETV.logo_data)||''})})}catch(e){}SETV=null;$('#smsg').textContent=S.saved;$('#smsg').className='okline'}))}}}
 let RT=0;
@@ -486,7 +536,7 @@ if(my!==RT)return;clearTimeout(SP);V.dataset.ready='1';V.innerHTML=h;bind()}catc
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;render()}};
 $('#lang').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('vk_admin_lang',L);render()};
 $('#refresh').onclick=()=>{DATA=null;render()};
-$('#period').onchange=e=>{period=+e.target.value;render()};
+
 async function freshTok(){try{const k=Object.keys(localStorage).find(x=>/^sb-.*-auth-token$/.test(x));if(!k)return tok();let s=JSON.parse(localStorage.getItem(k)||'{}');const c=s.currentSession||s;if(!c||!c.access_token)return tok();if(!c.expires_at||c.expires_at>Math.floor(Date.now()/1000)+120)return c.access_token;const r=await fetch(SB.replace('/rest/v1','')+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'content-type':'application/json'},body:JSON.stringify({refresh_token:c.refresh_token})});const nb=await r.json().catch(()=>null);if(!nb||!nb.access_token)return c.access_token;const ns=Object.assign({},c,nb);if(s.currentSession)s.currentSession=ns;else s=ns;localStorage.setItem(k,JSON.stringify(s));return ns.access_token}catch(e){return tok()}}
 async function editFlow(id){const AR=L==='ar';const S=AR?{t:'تعديل المورد',ti:'العنوان',da:'الوصف بالعربي',den:'الوصف بالإنجليزي',cv:'الغلاف (صورة)',fl:'الملف',hint:'سيب الحقل فاضي لو مش عايز تغيّره. الملف القديم بيفضل محفوظ في المستودع.',sv:'حفظ',cn:'إلغاء',wr:'جاري الحفظ…',no:'مفيش حاجة اتغيّرت.',ok:'تم الحفظ',er:'فشل الحفظ',op:'مش قادر أفتح المورد',noimg:'الغلاف لازم يكون صورة.'}:{t:'Edit resource',ti:'Title',da:'Description (Arabic)',den:'Description (English)',cv:'Cover (image)',fl:'File',hint:'Leave a field empty to keep the current value. The previous file stays in the repository.',sv:'Save',cn:'Cancel',wr:'Saving…',no:'Nothing changed.',ok:'Saved',er:'Save failed',op:'Could not open the resource',noimg:'The cover must be an image.'};
 const md=$('#emodal');let d;try{const r=await fetch('/api/admin/resource-edit?id='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+(await freshTok()||'')}});if(!r.ok)throw new Error('HTTP '+r.status);d=await r.json()}catch(e){ask(S.op,String(e.message||e),null);return}
@@ -609,7 +659,7 @@ async function vkPdfText(file){
 }
 async function createFlow(){const AR=L==='ar';
 const S=AR?{t:'إضافة مورد',ti:'العنوان',da:'الوصف بالعربي',den:'الوصف بالإنجليزي',ct:'التصنيف',cv:'صورة المعاينة (اختياري)',fl:'الملف',hint:'الملف وصورة المعاينة بيترفعوا على المستودع (GitHub) وبينزلوا من نفس زر التحميل. المورد الجديد بيبدأ «قيد المراجعة» لحد ما تنشره من طلبات الرفع.',cr:'إنشاء',cn:'إلغاء',wr:'جاري الإنشاء…',ok:'تم الإنشاء · قيد المراجعة',er:'فشل الإنشاء',need:'العنوان والتصنيف وملف واحد على الأقل مطلوبين.',noimg:'صورة المعاينة لازم تكون PNG أو JPG أو WebP.',pick:'اختر ملف',drop:'اسحب الملف هنا أو اضغط للاختيار',phint:'البرومبت بيتحفظ زي ما هو بالظبط. لو اخترت PDF بنقرا النص ونوريه لك تراجعه قبل الحفظ، وبعدها المنصة بتعمل TXT و PDF من النص اللي وافقت عليه.',textph:'اكتب نص البرومبت هنا كما هو',mTxt:'ملف TXT',mPdf:'ملف PDF',mText:'كتابة النص',badpdf:'مقدرناش نقرا نص الـ PDF ده. الصق النص في الصندوق تحت.',reading:'بنقرا نص الـ PDF…',needtxt:'اختار ملف TXT الأول.',needpdf:'اختار ملف PDF الأول.',needtext:'اكتب نص البرومبت الأول.',confirm:'راجع النص اللي اتقرا من الـ PDF وعدّله لو محتاج، وبعدها اضغط إنشاء.'}:{t:'Add resource',ti:'Title',da:'Description (Arabic)',den:'Description (English)',ct:'Category',cv:'Preview image (optional)',fl:'File',hint:'The file and the preview image go to the repository (GitHub) and download from the same button. A new resource starts as pending review until you publish it from upload requests.',cr:'Create',cn:'Cancel',wr:'Creating…',ok:'Created · pending review',er:'Create failed',need:'Title, category and at least one file are required.',noimg:'The preview must be PNG, JPG or WebP.',pick:'Choose file',drop:'Drop the file here or click to choose',phint:'A prompt is stored exactly as written. Choose a PDF and the text is read out for you to review before saving; the TXT and PDF are then built from the text you approved.',textph:'Type the prompt text exactly as it should be stored',mTxt:'TXT file',mPdf:'PDF file',mText:'Type text',badpdf:'That PDF could not be read. Paste the text into the box below.',reading:'Reading the PDF…',needtxt:'Choose a TXT file first.',needpdf:'Choose a PDF file first.',needtext:'Type the prompt first.',confirm:'Review the text read from the PDF, fix it if needed, then press Create.'};
-const md=$('#nmodal'),CATS=['Prompts','Fonts','Mockups','Icons','Textures','Templates','UI Kits','Illustrations','Presets'];
+const md=$('#nmodal'),CATS=['Prompts','Calligraphy','Fonts','Mockups','Icons','Textures','Templates','UI Kits','Illustrations','Presets'];
 $('#nt').textContent=S.t;$('#nl1').textContent=S.ti;$('#nl2').textContent=S.da;$('#nl3').textContent=S.den;$('#nl4').textContent=S.ct;$('#nl5').textContent=S.cv;$('#nl6').textContent=S.fl;$('#nhint').textContent=S.hint;$('#nc').textContent=S.cn;$('#ns').textContent=S.cr;$('#nmsg').textContent='';
 $('#ncat').innerHTML=CATS.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
 $('#ntitle').value='';$('#ndara').value='';$('#nden').value='';$('#ncover').value='';$('#nfile').value='';$('#ntext').value='';$('#ns').disabled=false;

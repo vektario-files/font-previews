@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -7,8 +7,14 @@ import { CommunityBell } from "@/components/community/CommunityBell";
 import { BackToTop, Composer, SignInGate, UserAvatar, useCT } from "@/components/community/parts";
 import { useAuth } from "@/lib/auth";
 import type { FeedSort } from "@/lib/community";
+import { COMMUNITY_ENABLED } from "@/lib/features";
 
 export const Route = createFileRoute("/community")({
+  // Closed until launch. The page and its components stay exactly as they are;
+  // this one flag is what keeps anyone from reaching them. See src/lib/features.ts.
+  beforeLoad: () => {
+    if (!COMMUNITY_ENABLED) throw redirect({ to: "/" });
+  },
   head: () => ({
     meta: [
       { title: "مجتمع المصممين — Vektario" },

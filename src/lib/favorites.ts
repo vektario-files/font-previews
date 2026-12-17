@@ -107,7 +107,17 @@ export function useFavorites() {
   useEffect(() => {
     const sync = () => setState(snapshot);
     listeners.add(sync);
-    if (ready) { setSnapshot({ liked: [], counts: snapshot.counts }); ensureLoaded(user?.id ?? null); }
+    if (ready) {
+      const uid = user?.id ?? null;
+      // Only a change of account clears what is known. Mounting one more
+      // component for the same account must keep it: the detail page used to
+      // clear the list on mount and then skip the reload because the account was
+      // already loaded, so a like made on the card was gone on the detail page.
+      if (loadedFor !== uid) {
+        setSnapshot({ liked: [], counts: snapshot.counts });
+        ensureLoaded(uid);
+      }
+    }
     void loading?.then(sync);
     sync();
     return () => {

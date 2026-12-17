@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
 import { sbEnv, svc } from "@/lib/gh-release.server";
+import { downloadVerifiedReplica, dualAssetWriteEnabled, findReplica } from "@/lib/dual-assets.server";
 
 /**
  * The type of the bytes themselves. GitHub serves release assets back as
@@ -42,7 +43,10 @@ export const Route = createFileRoute("/api/vk-cover")({
         if (!pp.includes("a=" + a)) return new Response("not found", { status: 404 });
 
         const s = sbEnv();
-        const g = await fetch(`https://api.github.com/repos/${s.repo}/releases/assets/${a}`, {
+        // Only an exact receipt for the requested, current asset ID can provide the fallback.
+        const backup = dualAssetWriteEnabled() ? await findReplica(svc, `gh:${a}`) : null;
+        const gitlab = backup?.status === 'found' ? await downloadVerifiedReplica(backup.receipt) : null;
+        const g = gitlab || await fetch(`https://api.github.com/repos/${s.repo}/releases/assets/${a}`, {
           headers: {
             authorization: "Bearer " + s.gh,
             accept: "application/octet-stream",

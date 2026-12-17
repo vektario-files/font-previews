@@ -76,7 +76,7 @@ function disposition(name: string): string {
 }
 
 /** The pointer file, or null when this project does not have this path. */
-async function readPointer(project: Project, path: string): Promise<{ pointer: Pointer; raw: Response } | null> {
+async function readPointer(project: Project, path: string): Promise<{ pointer: Pointer | null; raw: Response } | null> {
   const url =
     `https://gitlab.com/api/v4/projects/${project.id}/repository/files/` +
     `${encodeURIComponent(path)}/raw?ref=main`;
@@ -84,9 +84,29 @@ async function readPointer(project: Project, path: string): Promise<{ pointer: P
     headers: { "PRIVATE-TOKEN": token(), "user-agent": "vektario-worker" },
   });
   if (!res.ok) return null;
-  const text = await res.text();
-  const pointer = parsePointer(text);
-  return { pointer: pointer as Pointer, raw: res };
+  // Never consume the Response we may need to stream as a plain blob. The
+  // raw endpoint can return a chunked response without a content-length.
+  const n = Number(res.headers.get('content-length') || 0);
+  if (n > 2048 || !res.body) return { pointer: null, raw: res };
+  const reader = res.clone().body?.getReader();
+  if (!reader) return { pointer: null, raw: res };
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let text = '';
+  try {
+    while (bytes <= 2048) {
+      const { done, value } = await reader.read();
+      if (done) { text += decoder.decode(); return { pointer: parsePointer(text), raw: res }; }
+      bytes += value.byteLength;
+      if (bytes > 2048) break;
+      text += decoder.decode(value, { stream: true });
+      if (text.length >= 23 && !text.startsWith('version https://git-lfs')) break;
+    }
+  } finally {
+    // Do not await tee cancellation: the other branch is intentionally unread.
+    void reader.cancel().catch(() => {});
+  }
+  return { pointer: null, raw: res };
 }
 
 /** Ask LFS for the object behind one pointer. */
@@ -126,7 +146,7 @@ async function objectHref(
  * The declared length comes from the pointer, which is the length of the object
  * itself, so a wrong number in our own table can never truncate a download.
  */
-export async function gitlabDownload(t: GitlabTarget): Promise<Response | null> {
+export async function gitlabDownload(t: GitlabTarget, expected?: { sha256: string; size: number }): Promise<Response | null> {
   if (!gitlabConfigured() || !t.resourceId || !t.fileId) return null;
   const path = gitlabPath(t);
 
@@ -146,10 +166,20 @@ export async function gitlabDownload(t: GitlabTarget): Promise<Response | null> 
       // small file looks like after a plain commit. Stream it as it is.
       if (!found.pointer) {
         const bytes = await found.raw.arrayBuffer();
+        if (expected) {
+          if (bytes.byteLength !== expected.size) continue;
+          const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+          if (Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('') !== expected.sha256) continue;
+        }
         headers.set("content-length", String(bytes.byteLength));
         return new Response(bytes, { status: 200, headers });
       }
 
+      if (expected && (found.pointer.oid !== expected.sha256 || found.pointer.size !== expected.size)) {
+        await found.raw.body?.cancel();
+        continue;
+      }
+      await found.raw.body?.cancel();
       const target = await objectHref(project, found.pointer);
       if (!target) return null;
 

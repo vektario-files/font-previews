@@ -1,10 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Camera, Globe, Instagram, Facebook, Loader2, Mail, Pencil, Phone, Trash2, Link2, UserRound, MapPin, CalendarDays } from "lucide-react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/lib/auth";
+import { avatarColor, useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { resolveAvatar } from "@/lib/community";
 import {
@@ -125,10 +125,43 @@ function ProfilePage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [editOpen, setEditOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const isMe = user?.id === userId;
-  // The profile is private to its owner (staff can still open it).
-  const allowed = isMe || isAdmin;
+  // A profile page opens for its owner and nobody else: not another member, not
+  // staff, not a signed-out visitor. Everyone else lands on the home page, the
+  // same place /community sends them (owner's instruction, 2026-12-17).
+  const navigate = useNavigate();
+  const isMe = authReady && !!user && user.id === userId;
+  const allowed = isMe;
+  useEffect(() => {
+    if (authReady && !isMe) void navigate({ to: "/", replace: true });
+  }, [authReady, isMe, navigate]);
   const cover = useSigned(profile?.cover_url);
+
+  // Uploading a photo or a cover is offered right on the page, not only inside
+  // the edit dialog: the empty avatar and the empty banner are exactly where a
+  // person looks first.
+  const avatarInput = useRef<HTMLInputElement>(null);
+  const coverInput = useRef<HTMLInputElement>(null);
+  const [uploadingKind, setUploadingKind] = useState<null | "avatar" | "cover">(null);
+  const uploadImage = async (file: File | undefined, kind: "avatar" | "cover") => {
+    if (!file || !profile) return;
+    if (validateImage(file)) return toast.error(t.badImg);
+    setUploadingKind(kind);
+    try {
+      const path = await uploadProfileImage(profile.id, file, kind);
+      const patch = kind === "avatar" ? { avatar_url: path } : { cover_url: path };
+      const { error } = await supabase.from("profiles").update(patch).eq("id", profile.id);
+      if (error) throw error;
+      void removeStoredImage(kind === "avatar" ? profile.avatar_url : profile.cover_url);
+      toast.success(t.saved);
+      await refreshAll();
+    } catch {
+      toast.error(t.failed);
+    } finally {
+      setUploadingKind(null);
+      if (avatarInput.current) avatarInput.current.value = "";
+      if (coverInput.current) coverInput.current.value = "";
+    }
+  };
 
   const load = async () => {
     const { data } = await supabase.from("profiles").select(COLS).eq("id", userId).maybeSingle();
@@ -141,8 +174,7 @@ function ProfilePage() {
 
   useEffect(() => { setProfile(undefined); if (allowed) void load(); }, [userId, user?.id, allowed]);
 
-  if (!authReady) return <Loader2 className="mx-auto mt-24 h-6 w-6 animate-spin text-muted-foreground" />;
-  if (!allowed) return <p className="mt-24 text-center text-muted-foreground">{t.notFound}</p>;
+  if (!authReady || !allowed) return <Loader2 className="mx-auto mt-24 h-6 w-6 animate-spin text-muted-foreground" />;
   if (profile === undefined) return <Loader2 className="mx-auto mt-24 h-6 w-6 animate-spin text-muted-foreground" />;
   if (profile === null) return <p className="mt-24 text-center text-muted-foreground">{t.notFound}</p>;
 
@@ -153,6 +185,18 @@ function ProfilePage() {
       <section className="glass overflow-hidden sm:rounded-2xl">
         <div className="relative z-0 aspect-[3/1] max-h-72 w-full bg-gradient-to-br from-primary/45 via-surface to-cyan/35">
           {cover && <img src={cover} alt="" className="h-full w-full object-cover" />}
+          {isMe && (
+            <>
+              <input ref={coverInput} type="file" accept="image/*" hidden onChange={(e) => void uploadImage(e.target.files?.[0], "cover")} />
+              <button
+                type="button"
+                onClick={() => coverInput.current?.click()}
+                className="absolute end-3 top-3 inline-flex h-9 items-center gap-1.5 rounded-lg border border-border/60 bg-background/70 px-3 text-xs font-bold backdrop-blur transition hover:bg-accent"
+              >
+                {uploadingKind === "cover" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Camera className="h-3.5 w-3.5 text-cyan" />} {t.changeCover}
+              </button>
+            </>
+          )}
         </div>
         <div className="relative z-10 px-4 pb-5 sm:px-6">
           <div className="-mt-12 flex flex-col items-center gap-2 text-center sm:-mt-16">
@@ -162,9 +206,26 @@ function ProfilePage() {
                   <UserAvatar id={profile.id} name={profile.display_name} value={profile.avatar_url} size={128} />
                 </span>
               ) : (
-                <span className="grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-primary/40 to-cyan/35 text-foreground sm:h-32 sm:w-32">
-                  <UserRound className="h-12 w-12" />
+                <span
+                  style={{ backgroundColor: avatarColor(profile.id) }}
+                  className="grid h-24 w-24 place-items-center rounded-full text-3xl font-extrabold text-foreground sm:h-32 sm:w-32 sm:text-4xl"
+                >
+                  {Array.from((profile.display_name || "?").trim())[0]?.toUpperCase() ?? "?"}
                 </span>
+              )}
+              {isMe && (
+                <>
+                  <input ref={avatarInput} type="file" accept="image/*" hidden onChange={(e) => void uploadImage(e.target.files?.[0], "avatar")} />
+                  <button
+                    type="button"
+                    aria-label={t.changeAvatar}
+                    title={t.changeAvatar}
+                    onClick={() => avatarInput.current?.click()}
+                    className="absolute -bottom-1 -end-1 grid h-9 w-9 place-items-center rounded-full border border-border/60 bg-surface shadow transition hover:bg-accent"
+                  >
+                    {uploadingKind === "avatar" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4 text-cyan" />}
+                  </button>
+                </>
               )}
             </div>
             <h1 className="mt-1 text-2xl font-extrabold">{profile.display_name || "—"}</h1>

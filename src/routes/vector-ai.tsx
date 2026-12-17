@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate, useParams } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   ArrowDown,
@@ -47,7 +47,7 @@ import {
 } from "@/components/ui/sheet";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { useI18n } from "@/lib/i18n";
+import { tFor, useI18n, type Lang } from "@/lib/i18n";
 import { type VectorChatMessage } from "@/lib/vector-ai.functions";
 import {
   formatDeveloperNamesForDisplay,
@@ -94,7 +94,36 @@ type ChatRow = { id: string; title: string; updated_at: string };
 type PendingImage = { base64: string; mime: string; url: string; file: File };
 type ChatPhase = "idle" | "submitted" | "streaming" | "error";
 
+/** Three dots, Messenger style, shown from the moment a message is sent until
+ *  the first token of the reply lands. Sized to one line of reply text so the
+ *  swap to the answer does not move anything. */
+function TypingDots({ label }: { label: string }) {
+  return (
+    <span
+      className="vai-dots flex h-[1.375rem] items-center gap-[5px]"
+      role="status"
+      aria-live="polite"
+    >
+      <span className="sr-only">{label}</span>
+      <span aria-hidden className="vai-dot h-2 w-2 rounded-full bg-primary" />
+      <span aria-hidden className="vai-dot h-2 w-2 rounded-full bg-primary" />
+      <span aria-hidden className="vai-dot h-2 w-2 rounded-full bg-primary" />
+    </span>
+  );
+}
+
+
 const uid = () => crypto.randomUUID?.() ?? Math.random().toString(36).slice(2, 10);
+
+/** The assistant may end a reply with <react>😄</react>; that is a reaction on the
+ *  user's message, never part of the answer. Strip it, including a half-streamed
+ *  tag, so it never shows in the bubble. */
+/** The chat is Arabic always; the module-level binding keeps the wide type so
+ *  the existing language checks still read normally. */
+const CHAT_LANG: Lang = "ar";
+
+const stripReactTag = (text: string) =>
+  text.replace(/<react>[\s\S]*?<\/react>/g, "").replace(/<react>[\s\S]*$/, "").trimEnd();
 
 function VectorAvatar({ size = "sm" }: { size?: "sm" | "lg" }) {
   return (
@@ -177,7 +206,13 @@ function AssistantResponse({
 }
 
 export function VectorAiPage() {
-  const { t, lang, dir, locale } = useI18n();
+  const { lang: siteLang, t: siteT } = useI18n();
+  // The Vektario AI chat is Arabic always, on both site languages: its own
+  // strings, its direction, and the language the assistant answers in.
+  const t = useMemo(() => tFor("ar"), []);
+  const lang = CHAT_LANG;
+  const dir = "rtl" as const;
+  const locale = "ar-EG";
   const { requireAuth, user, session } = useAuth();
   const params = useParams({ strict: false }) as { chatId?: string };
   const chatId = params.chatId;
@@ -192,8 +227,16 @@ export function VectorAiPage() {
   const [streamText, setStreamText] = useState("");
   const [streamParts, setStreamParts] = useState<VectorResponsePart[]>([]);
   const [failed, setFailed] = useState<ChatMsg[] | null>(null);
+  // message id -> the emoji each side left on it
+  const [rx, setRx] = useState<Record<string, { user?: string; assistant?: string }>>({});
+  const [pickerFor, setPickerFor] = useState<string | null>(null);
+  const lastUserMsgIdRef = useRef<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
+  // No token within this window means the upstream is not coming back; stop
+  // waiting so the dots can never sit there forever.
+  const firstTokenTimer = useRef<number | null>(null);
+  const timedOutRef = useRef(false);
   const accRef = useRef("");
   const partsRef = useRef<VectorResponsePart[]>([]);
   const loadedChatRef = useRef<string | null>(null);
@@ -336,6 +379,19 @@ export function VectorAiPage() {
         })),
       );
       setLoadState("ready");
+      const { data: rxRows } = await supabase
+        .from("vector_message_reactions")
+        .select("message_id,by_role,emoji")
+        .eq("chat_id", chatId);
+      if (cancelled) return;
+      const map: Record<string, { user?: string; assistant?: string }> = {};
+      (rxRows ?? []).forEach((row) => {
+        const slot = map[row.message_id] ?? {};
+        if (row.by_role === "user") slot.user = row.emoji;
+        else slot.assistant = row.emoji;
+        map[row.message_id] = slot;
+      });
+      setRx(map);
     })();
 
     return () => {
@@ -366,9 +422,50 @@ export function VectorAiPage() {
     [t],
   );
 
+  // One emoji per side per message: tapping the same one again removes it.
+  const reactTo = useCallback(
+    async (messageId: string, emoji: string) => {
+      if (!user || !chatId) return;
+      const current = rx[messageId]?.user;
+      const clear = current === emoji;
+      setRx((prev) => {
+        const next = { ...prev };
+        const slot = { ...(next[messageId] ?? {}) };
+        if (clear) delete slot.user;
+        else slot.user = emoji;
+        if (slot.user || slot.assistant) next[messageId] = slot;
+        else delete next[messageId];
+        return next;
+      });
+      setPickerFor(null);
+      const query = clear
+        ? supabase
+            .from("vector_message_reactions")
+            .delete()
+            .eq("message_id", messageId)
+            .eq("by_role", "user")
+        : supabase.from("vector_message_reactions").upsert(
+            {
+              message_id: messageId,
+              chat_id: chatId,
+              user_id: user.id,
+              by_role: "user",
+              emoji,
+            },
+            { onConflict: "message_id,by_role" },
+          );
+      const { error } = await query;
+      if (error) {
+        console.error("reaction failed", error);
+        toast.error(t("vai.reactErr"));
+      }
+    },
+    [chatId, rx, t, user],
+  );
+
   const persistReply = useCallback(
     async (cid: string, text: string, stopped: boolean, responseParts?: VectorResponsePart[]) => {
-      const clean = text.trim();
+      const clean = stripReactTag(text).trim();
       if (!clean || !user) return false;
       const content = stopped
         ? `${clean}\n\n_${lang === "en" ? "Stopped." : "تم الإيقاف."}_`
@@ -390,13 +487,18 @@ export function VectorAiPage() {
         stopped,
         parts,
       };
-      const { error } = await supabase.from("vector_messages").insert({
-        chat_id: cid,
-        user_id: user.id,
-        role: "assistant",
-        content,
-        response_parts: parts ?? null,
-      });
+      const { data: savedReply, error } = await supabase
+        .from("vector_messages")
+        .insert({
+          chat_id: cid,
+          user_id: user.id,
+          role: "assistant",
+          content,
+          response_parts: parts ?? null,
+        })
+        .select("id")
+        .single();
+      if (savedReply?.id) local.id = savedReply.id;
       if (error) {
         console.error("save reply failed", error);
         toast.error(t("vai.error"));
@@ -412,6 +514,12 @@ export function VectorAiPage() {
   const runChat = useCallback(
     async (history: ChatMsg[], cid: string) => {
       const controller = new AbortController();
+      timedOutRef.current = false;
+      if (firstTokenTimer.current) window.clearTimeout(firstTokenTimer.current);
+      firstTokenTimer.current = window.setTimeout(() => {
+        timedOutRef.current = true;
+        controller.abort();
+      }, 45000);
       abortRef.current = controller;
       accRef.current = "";
       partsRef.current = [];
@@ -425,6 +533,7 @@ export function VectorAiPage() {
         const payload = history.slice(-24).map((message) => ({
           role: message.role,
           content: message.content || (message.imageUrl ? "[image]" : ""),
+          ...(rx[message.id]?.user ? { reaction: rx[message.id].user } : {}),
           ...(message.imageBase64
             ? { imageBase64: message.imageBase64, imageMime: message.imageMime }
             : {}),
@@ -463,6 +572,31 @@ export function VectorAiPage() {
             return;
           }
           if (event.type === "error") throw new Error(event.message);
+          if (event.type === "reaction") {
+            const target = lastUserMsgIdRef.current;
+            if (target && user && cid) {
+              setRx((prev) => ({
+                ...prev,
+                [target]: { ...(prev[target] ?? {}), assistant: event.emoji },
+              }));
+              void supabase
+                .from("vector_message_reactions")
+                .upsert(
+                  {
+                    message_id: target,
+                    chat_id: cid,
+                    user_id: user.id,
+                    by_role: "assistant",
+                    emoji: event.emoji,
+                  },
+                  { onConflict: "message_id,by_role" },
+                )
+                .then(({ error }) => {
+                  if (error) console.error("assistant reaction failed", error);
+                });
+            }
+            return;
+          }
           if (event.type === "sources") {
             partsRef.current = [
               ...partsRef.current,
@@ -478,6 +612,7 @@ export function VectorAiPage() {
                 : { type: "text", content: "" };
             partsRef.current = [...partsRef.current, next];
             setStreamParts(partsRef.current);
+            if (firstTokenTimer.current) { window.clearTimeout(firstTokenTimer.current); firstTokenTimer.current = null; }
             setPhase("streaming");
             return;
           }
@@ -504,9 +639,10 @@ export function VectorAiPage() {
                 : part,
             );
           }
-          accRef.current = responsePartsToText(partsRef.current);
+          accRef.current = stripReactTag(responsePartsToText(partsRef.current));
           setStreamText(accRef.current);
           setStreamParts(partsRef.current);
+          if (firstTokenTimer.current) { window.clearTimeout(firstTokenTimer.current); firstTokenTimer.current = null; }
           setPhase("streaming");
         };
         for (;;) {
@@ -520,13 +656,27 @@ export function VectorAiPage() {
         buffered += decoder.decode();
         if (buffered) consumeLine(buffered);
 
-        if (!accRef.current.trim()) throw new Error("empty response");
+        if (!accRef.current.trim()) throw new Error(t("vai.error"));
         const saved = await persistReply(cid, accRef.current, false, partsRef.current);
         if (!saved) throw new Error(t("vai.error"));
         setPhase("idle");
       } catch (error) {
         const stopped = controller.signal.aborted;
-        if (stopped && accRef.current.trim()) {
+        const timedOut = timedOutRef.current;
+        if (timedOut) {
+          const message = t("vai.timeout");
+          const partialSaved = accRef.current.trim()
+            ? await persistReply(cid, accRef.current, false, partsRef.current)
+            : false;
+          if (partialSaved) {
+            setPhase("idle");
+          } else {
+            setFailed(history);
+            setErrorText(message);
+            setPhase("error");
+          }
+          toast.error(message);
+        } else if (stopped && accRef.current.trim()) {
           const saved = await persistReply(cid, accRef.current, true, partsRef.current);
           if (saved) {
             setPhase("idle");
@@ -553,6 +703,7 @@ export function VectorAiPage() {
           toast.error(message);
         }
       } finally {
+        if (firstTokenTimer.current) { window.clearTimeout(firstTokenTimer.current); firstTokenTimer.current = null; }
         if (abortRef.current === controller) abortRef.current = null;
         accRef.current = "";
         setStreamText("");
@@ -640,14 +791,19 @@ export function VectorAiPage() {
         imagePath = path;
       }
 
-      const { error: messageError } = await supabase.from("vector_messages").insert({
-        chat_id: cid,
-        user_id: user.id,
-        role: "user",
-        content: text,
-        image_path: imagePath,
-        image_mime: pending?.mime ?? null,
-      });
+      const { data: savedUser, error: messageError } = await supabase
+        .from("vector_messages")
+        .insert({
+          chat_id: cid,
+          user_id: user.id,
+          role: "user",
+          content: text,
+          image_path: imagePath,
+          image_mime: pending?.mime ?? null,
+        })
+        .select("id")
+        .single();
+      if (savedUser?.id) lastUserMsgIdRef.current = savedUser.id;
       if (messageError) {
         console.error("save message failed", messageError);
         setMessages(messages);
@@ -849,6 +1005,50 @@ export function VectorAiPage() {
                       minute: "2-digit",
                     })}
                   </time>
+                  {rx[message.id] && (
+                    <span className="flex items-center gap-1">
+                      {rx[message.id]?.user && (
+                        <span
+                          className="rounded-full border border-border/60 bg-muted/60 px-1.5 py-0.5 text-[12px] leading-none"
+                          title={t("vai.reacted")}
+                        >
+                          {rx[message.id]?.user}
+                        </span>
+                      )}
+                      {rx[message.id]?.assistant && (
+                        <span className="rounded-full border border-primary/40 bg-primary/10 px-1.5 py-0.5 text-[12px] leading-none">
+                          {rx[message.id]?.assistant}
+                        </span>
+                      )}
+                    </span>
+                  )}
+                  {message.role === "assistant" && (
+                    <span className="relative">
+                      <button
+                        type="button"
+                        aria-label={t("vai.react")}
+                        title={t("vai.react")}
+                        className="flex h-6 w-6 items-center justify-center rounded-full text-[13px] leading-none text-muted-foreground hover:bg-muted"
+                        onClick={() => setPickerFor(pickerFor === message.id ? null : message.id)}
+                      >
+                        🙂
+                      </button>
+                      {pickerFor === message.id && (
+                        <span className="absolute bottom-7 z-20 flex items-center gap-0.5 rounded-full border border-border/60 bg-card px-1.5 py-1 shadow-lg">
+                          {["❤️", "😂", "👍", "🔥", "🙏", "😮"].map((e) => (
+                            <button
+                              key={e}
+                              type="button"
+                              className="rounded-full px-1 text-[15px] leading-none hover:bg-muted"
+                              onClick={() => void reactTo(message.id, e)}
+                            >
+                              {e}
+                            </button>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                  )}
                   {message.role === "assistant" && (
                     <MessageActions>
                       <MessageAction
@@ -875,7 +1075,9 @@ export function VectorAiPage() {
                 dir="ltr"
                 className="!ml-auto !mr-0 max-w-[92%] gap-1.5 sm:max-w-[86%]"
               >
-                <div className="flex min-w-0 flex-row-reverse items-start gap-2.5">
+                <div
+                  className={`flex min-w-0 flex-row-reverse gap-2.5 ${streamText ? "items-start" : "items-center"}`}
+                >
                   <VectorAvatar />
                   <MessageContent
                     dir={dir}
@@ -890,7 +1092,7 @@ export function VectorAiPage() {
                         streaming
                       />
                     ) : (
-                      <Shimmer className="py-1 text-xs">{t("vai.thinking")}</Shimmer>
+                      <TypingDots label={t("vai.thinking")} />
                     )}
                   </MessageContent>
                 </div>

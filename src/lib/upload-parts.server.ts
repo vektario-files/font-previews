@@ -8,6 +8,7 @@
  * slice prefix, and the size comes from GitHub rather than from the page.
  */
 import { ghAssetInfo, sbEnv, svc } from "./gh-release.server";
+import { dualAssetWriteEnabled, findReplica } from "./dual-assets.server";
 import { FILE_MAX_BYTES, MAX_PARTS, TOTAL_MAX_BYTES, ghPath, isOwnPart } from "./upload-parts";
 
 export type PartFile = { name: string; mime: string; size: number; ids: number[]; path: string };
@@ -44,6 +45,22 @@ export async function resolveParts(userId: string, raw: string): Promise<PartsRe
       // somebody else's asset: only this user's slices carry this prefix.
       if (!info || !isOwnPart(info.name, userId)) {
         return { ok: false, status: 400, error: `slice not yours: ${id}` };
+      }
+      // With the dual-provider rule on, a slice uploaded before the rule has no
+      // verified second copy. Attaching it would create exactly the single-store
+      // asset the rule exists to prevent, so it is refused rather than silently
+      // accepted; the upload has to be made again.
+      if (dualAssetWriteEnabled()) {
+        const receipt = await findReplica(svc, `gh:${id}`);
+        if (receipt.status !== "found") {
+          return {
+            ok: false,
+            status: 409,
+            error: receipt.status === "absent"
+              ? `unverified slice, upload again: ${id}`
+              : `backup receipt unavailable, try again: ${id}`,
+          };
+        }
       }
       size += info.size;
     }

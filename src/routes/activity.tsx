@@ -1,12 +1,18 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { useCT } from "@/components/community/parts";
+import { COMMUNITY_ENABLED } from "@/lib/features";
 
 export const Route = createFileRoute("/activity")({
+  // This page is the community's notification log, so it closes with the
+  // community itself. Same switch as /community: src/lib/features.ts.
+  beforeLoad: () => {
+    if (!COMMUNITY_ENABLED) throw redirect({ to: "/" });
+  },
   head: () => ({
     meta: [
       { title: "سجل النشاطات — Vektario" },
@@ -84,11 +90,13 @@ function ActivityPage() {
           ))}
         </div>
       )}
-      <div className="mt-6 text-center">
-        <Link to="/community" className="text-sm font-semibold text-primary hover:opacity-80">
-          {t.title}
-        </Link>
-      </div>
+      {COMMUNITY_ENABLED && (
+        <div className="mt-6 text-center">
+          <Link to="/community" className="text-sm font-semibold text-primary hover:opacity-80">
+            {t.title}
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

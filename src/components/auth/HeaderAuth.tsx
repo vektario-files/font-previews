@@ -16,8 +16,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { avatarColor, avatarUrl, displayName, useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { useMyProfileQuery } from "@/lib/profile";
+import { VektarioIdentity } from "@/components/notifications/VektarioIdentity";
 
-type Notif = { id: string; title: string; body: string | null; read: boolean; created_at: string; kind: string | null; actor: { display_name: string } | null };
+type Notif = { id: string; title: string; body: string | null; read: boolean; created_at: string; kind: string | null; admin_action_id?: string | null; actor: { display_name: string } | null };
 
 const KIND_TEXT: Record<string, { ar: string; en: string }> = {
   like: { ar: "أعجب بمنشورك", en: "liked your post" },
@@ -75,7 +76,7 @@ export function NotificationBell() {
   const load = useCallback(async () => {
     if (!user) return setItems([]);
     const { data } = await supabase.from("notifications")
-      .select("id,title,body,read,created_at,kind,actor:profiles!notifications_actor_id_fkey(display_name)")
+      .select("id,title,body,read,created_at,kind,admin_action_id,actor:profiles!notifications_actor_id_fkey(display_name)")
       .order("created_at", { ascending: false })
       .limit(30);
     let list = (data ?? []) as Notif[];
@@ -163,6 +164,9 @@ export function NotificationBell() {
                 <div key={n.id} className="flex gap-3 border-b border-border/40 px-4 py-3 last:border-0">
                   <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.read ? "bg-transparent" : "bg-primary"}`} />
                   <div className="min-w-0 flex-1">
+                    {/* An approval or rejection comes from the platform itself, so it
+                        carries the Vektario name, picture and verified mark. */}
+                    {n.admin_action_id && <VektarioIdentity className="mb-1" />}
                     <p className="text-sm font-semibold">
                       {n.kind && KIND_TEXT[n.kind] ? `${n.actor?.display_name || "—"} ${KIND_TEXT[n.kind][lang]}` : n.title}
                     </p>

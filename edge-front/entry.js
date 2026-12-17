@@ -388,7 +388,7 @@ const VKCOV_PATHS = ["/api/upload-slice", "/api/resource-submit", "/api/resource
 // VK_RELEASE: bump it on any deploy that changes what /library renders and the
 // old entry is never read again. The signed storage URLs inside the HTML expire
 // after an hour, so the TTL stays well under that.
-const VK_RELEASE = "c-lib-13a1af7c6b4fa007";
+const VK_RELEASE = "c-lib-ef8296623428b15e";
 const VK_LIB_TTL = 86400;
 // A resource published through the app is not a deploy, so VK_RELEASE alone would
 // leave a new card invisible for the whole TTL. Every write to a resource bumps
@@ -704,7 +704,7 @@ function fixHtml(t) {
 // left bare. Sealing at the single outermost return covers the snapshot, the
 // rewritten pages, the API proxy and the error answers alike.
 const SECURITY_HEADERS = {
-  "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.githubusercontent.com https://*.googleusercontent.com https://i.ytimg.com https://avatars.githubusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com https://accounts.google.com; frame-src https://challenges.cloudflare.com https://accounts.google.com; worker-src 'self' blob:; upgrade-insecure-requests",
+  "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.supabase.co https://*.githubusercontent.com https://*.googleusercontent.com https://i.ytimg.com https://avatars.githubusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com https://accounts.google.com; frame-src https://challenges.cloudflare.com https://accounts.google.com; worker-src 'self' blob:; upgrade-insecure-requests",
   "strict-transport-security": "max-age=31536000; includeSubDomains",
   "x-content-type-options": "nosniff",
   "x-frame-options": "DENY",
